@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body></head><body>
+<title>요기쯤</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: survey map fills the screen; a field-notebook panel sits to the right (below on phones) */
+:root {
+  --sea: #d6e2e6;
+  --land: #fbfcf8;
+  --line: #b4c0bf;
+  --line-strong: #6f8187;
+  --ink: #1b2930;
+  --muted: #5d6e74;
+  --panel: #f2f5f3;
+  --panel-2: #e6ecea;
+  --accent: #d4501c;
+  --accent-ink: #ffffff;
+  --hot: #d7301f;
+  --warm: #ee8a26;
+  --mild: #e3bd37;
+  --cool: #5f8fc4;
+  --cold: #aab7c0;
+  --f-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #0d171c; --land: #1a272e; --line: #31424b; --line-strong: #7e939b;
+    --ink: #e3ebe8; --muted: #93a5aa; --panel: #111c22; --panel-2: #1a2930;
+    --accent: #f26a35; --accent-ink: #1b0d06;
+    --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #0d171c; --land: #1a272e; --line: #31424b; --line-strong: #7e939b;
+  --ink: #e3ebe8; --muted: #93a5aa; --panel: #111c22; --panel-2: #1a2930;
+  --accent: #f26a35; --accent-ink: #1b0d06;
+  --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 14px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: flex; height: 100%; }
+.map-wrap { position: relative; flex: 1; min-width: 0; background: var(--sea); overflow: hidden; }
+#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.panel { width: 380px; flex: none; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); min-height: 0; }
+
+.map-tools { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 6px; }
+.map-tools button { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--land); font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.map-tools button:hover { border-color: var(--line-strong); }
+.scale-note { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); padding: 5px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; transform: translate(12px, -50%); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+
+.head { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; letter-spacing: -0.01em; }
+.no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lede { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+
+.picker { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
+.search { position: relative; }
+.search input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); color: var(--ink); font: inherit; }
+.search input::placeholder { color: var(--muted); }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--land); border: 1px solid var(--line); border-radius: 8px; list-style: none; margin: 0; padding: 4px; z-index: 5; max-height: 260px; overflow: auto; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.sugg li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.sugg li small { color: var(--muted); }
+.sugg li[aria-selected="true"], .sugg li:hover { background: var(--panel-2); }
+.sel { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sel-name { flex: 1; min-width: 0; line-height: 1.35; }
+.sel-name b { display: block; font-size: 15px; }
+.sel-name span { color: var(--muted); font-size: 12px; }
+.go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 11px 16px; font-weight: 700; white-space: nowrap; }
+.go:disabled { opacity: 0.4; cursor: default; }
+
+.list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
+.list-head { display: grid; grid-template-columns: 28px 1fr 90px; gap: 8px; padding: 8px 8px 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.row { display: grid; grid-template-columns: 28px 1fr 90px; gap: 8px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
+.row:hover { background: var(--panel-2); }
+.row.latest { background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
+.row .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .nm { min-width: 0; }
+.row .nm b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .nm span { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.row .km { font-family: var(--f-mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.empty { padding: 18px 10px; color: var(--muted); line-height: 1.7; font-size: 13px; }
+.empty ol { margin: 6px 0 0; padding-left: 18px; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; }
+.legend span { display: inline-flex; gap: 5px; align-items: center; }
+
+.foot { padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+.foot a { color: inherit; }
+.giveup { border: 0; background: none; text-decoration: underline; color: var(--muted); font-size: 12px; padding: 4px; }
+
+.result { margin: 14px 20px 0; padding: 16px; border-radius: 10px; background: var(--ink); color: var(--panel); display: grid; gap: 10px; }
+.result h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
+.result p { margin: 0; line-height: 1.5; font-size: 13px; }
+.result .emo { font-size: 15px; letter-spacing: 1px; word-break: break-all; line-height: 1.5; }
+.result .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.result .next { font-family: var(--f-mono); font-size: 12px; opacity: 0.8; }
+.result .go { padding: 9px 14px; }
+
+@media (max-width: 760px) {
+  .app { flex-direction: column; height: auto; min-height: 100%; }
+  .map-wrap { flex: none; height: 58vh; min-height: 320px; }
+  .panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+  .list-wrap { overflow: visible; }
+  .head, .picker, .foot { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .list-wrap { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .result { margin-left: max(16px, env(safe-area-inset-left, 0px)); margin-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size: 26px; }
+}
+</style>
+
+<div class="app">
+  <div class="map-wrap">
+    <canvas id="map" aria-label="대한민국 행정동 지도. 동네를 눌러 선택하세요."></canvas>
+    <div class="loading" id="loading">지도를 펼치는 중…</div>
+    <div class="map-tools">
+      <button id="zin" aria-label="확대">+</button>
+      <button id="zout" aria-label="축소">−</button>
+      <button id="zreset" aria-label="전국 보기" style="font-size:14px">⌂</button>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="scale-note" id="scaleNote"></div>
+  </div>
+
+  <aside class="panel">
+    <header class="head">
+      <div class="brand"><h1>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
+      <p class="lede">전국 <b id="total">3,559</b>개 행정동 가운데 오늘 숨겨진 동네 하나를 찾으세요. 지도에서 동네를 고르면 정답까지의 거리를 알려 드립니다.</p>
+    </header>
+
+    <div id="resultBox" hidden></div>
+
+    <div class="picker" id="picker">
+      <div class="search">
+        <input id="q" type="text" autocomplete="off" placeholder="동 이름으로 찾기 (예: 역삼1동)" aria-label="동 이름 검색" aria-controls="sugg">
+        <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+      </div>
+      <div class="sel">
+        <div class="sel-name" id="selName"><span>지도에서 동네를 눌러 고르세요</span></div>
+        <button class="go" id="go" disabled>여기다!</button>
+      </div>
+    </div>
+
+    <div class="list-wrap">
+      <div id="list"></div>
+    </div>
+
+    <footer class="foot">
+      <span>경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS</span>
+      <button class="giveup" id="giveup">포기하기</button>
+    </footer>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+(() => {
+  const EPOCH = Date.UTC(2026, 11, 2);           // 1번 문제 날짜 (KST 기준)
+  const R_KM = 6371;
+  const TIERS = [
+    { max: 5,   key: 'hot',  emo: '🟥', name: '코앞' },
+    { max: 20,  key: 'warm', emo: '🟧', name: '뜨거움' },
+    { max: 60,  key: 'mild', emo: '🟨', name: '따뜻함' },
+    { max: 150, key: 'cool', emo: '🟦', name: '쌀쌀함' },
+    { max: Infinity, key: 'cold', emo: '⬜', name: '꽁꽁' },
+  ];
+  const tierOf = km => TIERS.find(t => km < t.max);
+
+  // ---------- 날짜 (KST) ----------
+  function kstToday() {
+    const now = new Date(Date.now() + 9 * 3600e3);
+    return { y: now.getUTCFullYear(), m: now.getUTCMonth(), d: now.getUTCDate() };
+  }
+  const T = kstToday();
+  const dateStr = `${T.y}.${String(T.m + 1).padStart(2, '0')}.${String(T.d).padStart(2, '0')}`;
+  const dayIdx = Math.round((Date.UTC(T.y, T.m, T.d) - EPOCH) / 86400e3);
+  const storeKey = 'odn2:' + dateStr;   // 정답 순서를 바꾸면 접두어도 바꿔서 예전 기록을 버림
+
+  // ---------- 상태 ----------
+  let feats = [], N = 0, answer = -1;
+  let state = { guesses: [], hints: [], status: 'play' }; // play | won | gave
+  try { const s = JSON.parse(localStorage.getItem(storeKey)); if (s && Array.isArray(s.guesses)) state = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {} };
+
+  let selected = -1, hover = -1;
+
+  // ---------- 캔버스 ----------
+  const canvas = document.getElementById('map');
+  const ctx = canvas.getContext('2d');
+  const hitCtx = document.createElement('canvas').getContext('2d');
+  const wrap = canvas.parentElement;
+  let W = 0, H = 0, dpr = 1;
+  const BASE = 1000;
+  let fit = { s: 1, ox: 0, oy: 0 };
+  let tz = d3.zoomIdentity;
+  let baseBounds;
+  let meshSido, meshSgg, meshCoast;
+  const projection = d3.geoMercator();
+  const geoPath = d3.geoPath(projection);
+
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let C = {};
+  const readColors = () => {
+    C = {};
+    ['--sea','--land','--line','--line-strong','--ink','--muted','--accent','--hot','--warm','--mild','--cool','--cold','--panel']
+      .forEach(n => C[n.slice(2)] = css(n));
+  };
+
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    if (baseBounds) {
+      const [[x0, y0], [x1, y1]] = baseBounds;
+      const pad = 24;
+      const s = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
+      fit = { s, ox: (W - (x1 - x0) * s) / 2 - x0 * s, oy: (H - (y1 - y0) * s) / 2 - y0 * s };
+    }
+    draw();
+  }
+
+  // base → screen
+  const toScreen = ([x, y]) => [tz.k * (fit.s * x + fit.ox) + tz.x, tz.k * (fit.s * y + fit.oy) + tz.y];
+  const toBase = ([sx, sy]) => [((sx - tz.x) / tz.k - fit.ox) / fit.s, ((sy - tz.y) / tz.k - fit.oy) / fit.s];
+
+  function colorFor(i) {
+    if (i === answer && state.status !== 'play') return C.accent;
+    const g = state.guesses.indexOf(i);
+    if (g >= 0) return C[tierOf(feats[i].km).key];
+    return null;
+  }
+
+  let raf = 0;
+  const draw = () => { if (!raf) raf = requestAnimationFrame(render); };
+
+  function render() {
+    raf = 0;
+    if (!feats.length) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.sea; ctx.fillRect(0, 0, W, H);
+    const k = tz.k * fit.s;
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tz.k * fit.ox + tz.x), dpr * (tz.k * fit.oy + tz.y));
+
+    // 화면에 보이는 영역 (base 좌표)
+    const [vx0, vy0] = toBase([0, 0]), [vx1, vy1] = toBase([W, H]);
+    const visible = [];
+    for (let i = 0; i < N; i++) {
+      const b = feats[i].b;
+      if (b[1][0] < vx0 || b[0][0] > vx1 || b[1][1] < vy0 || b[0][1] > vy1) continue;
+      visible.push(i);
+    }
+
+    ctx.fillStyle = C.land;
+    for (const i of visible) if (!colorFor(i)) ctx.fill(feats[i].p);
+    for (const i of visible) {
+      const c = colorFor(i);
+      if (c) { ctx.fillStyle = c; ctx.fill(feats[i].p); }
+    }
+    if (hover >= 0 && hover !== selected) {
+      ctx.globalAlpha = 0.18; ctx.fillStyle = C.ink; ctx.fill(feats[hover].p); ctx.globalAlpha = 1;
+    }
+
+    // 동 경계: 확대할수록 진하게
+    const dongAlpha = Math.min(1, Math.max(0.25, (tz.k - 1) / 4 + 0.3));
+    ctx.globalAlpha = dongAlpha;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 0.5 / k;
+    for (const i of visible) ctx.stroke(feats[i].p);
+    ctx.globalAlpha = 1;
+    if (tz.k > 1.6) { ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.8, (tz.k - 1.6) / 3 + 0.25); ctx.lineWidth = 0.8 / k; ctx.stroke(meshSgg); ctx.globalAlpha = 1; }
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.3 / k; ctx.stroke(meshSido);
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1 / k; ctx.stroke(meshCoast);
+
+    if (selected >= 0) {
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4 / k; ctx.stroke(feats[selected].p);
+    }
+
+    // 라벨과 핀 (화면 좌표)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+
+    ctx.font = '600 11px "IBM Plex Sans KR", sans-serif';
+    const labelled = new Set(state.guesses.slice(-6));
+    if (selected >= 0) labelled.add(selected);
+    if (state.status !== 'play') labelled.add(answer);
+    for (const i of labelled) {
+      const [x, y] = toScreen(feats[i].c);
+      if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
+      const isAns = i === answer && state.status !== 'play';
+      ctx.fillStyle = isAns ? C.accent : C.ink;
+      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = C.panel; ctx.stroke();
+      ctx.fillStyle = isAns ? C.accent : C.ink;
+      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
+      const txt = feats[i].short + (state.guesses.includes(i) && i !== answer ? ` ${fmtKm(feats[i].km)}` : '');
+      ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
+      ctx.fillText(txt, x, y - 7);
+    }
+
+    document.getElementById('scaleNote').textContent = `×${tz.k.toFixed(1)}`;
+  }
+
+  // ---------- 히트 테스트 ----------
+  function hitAt(sx, sy) {
+    const [bx, by] = toBase([sx, sy]);
+    for (let i = 0; i < N; i++) {
+      const b = feats[i].b;
+      if (bx < b[0][0] || bx > b[1][0] || by < b[0][1] || by > b[1][1]) continue;
+      if (hitCtx.isPointInPath(feats[i].p, bx, by)) return i;
+    }
+    return -1;
+  }
+
+  // ---------- 줌 ----------
+  // 휠 이벤트는 핀치(ctrl+휠)일 때만 확대. 두 손가락 스크롤은 아래에서 이동으로 처리
+  const zoom = d3.zoom().scaleExtent([1, 300])
+    .filter(e => e.type === 'wheel' ? e.ctrlKey : !e.ctrlKey && !e.button)
+    .on('zoom', e => { tz = e.transform; draw(); });
+  const sel = d3.select(canvas).call(zoom).on('dblclick.zoom', null);
+  canvas.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+    sel.call(zoom.translateBy, -e.deltaX * f / tz.k, -e.deltaY * f / tz.k);
+  }, { passive: false });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tr = () => reduce ? sel : sel.transition().duration(650);
+  document.getElementById('zin').onclick = () => tr().call(zoom.scaleBy, 2);
+  document.getElementById('zout').onclick = () => tr().call(zoom.scaleBy, 0.5);
+  document.getElementById('zreset').onclick = () => tr().call(zoom.transform, d3.zoomIdentity);
+
+  function zoomTo(i, minK) {
+    const b = feats[i].b;
+    const qx0 = fit.s * b[0][0] + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
+    const qx1 = fit.s * b[1][0] + fit.ox, qy1 = fit.s * b[1][1] + fit.oy;
+    let k = Math.min(0.35 * W / Math.max(qx1 - qx0, 1e-3), 0.35 * H / Math.max(qy1 - qy0, 1e-3));
+    k = Math.max(minK || 1, Math.min(k, 120));
+    const cx = (qx0 + qx1) / 2, cy = (qy0 + qy1) / 2;
+    tr().call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k));
+  }
+
+  // ---------- 포인터 ----------
+  const tip = document.getElementById('tip');
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) { tip.hidden = true; return; }
+    const r = canvas.getBoundingClientRect();
+    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    if (i !== hover) { hover = i; draw(); }
+    if (i >= 0) {
+      tip.hidden = false;
+      tip.textContent = feats[i].sggnm + ' ' + feats[i].short;
+      tip.style.left = (e.clientX - r.left) + 'px';
+      tip.style.top = (e.clientY - r.top) + 'px';
+    } else tip.hidden = true;
+  });
+  canvas.addEventListener('pointerleave', () => { hover = -1; tip.hidden = true; draw(); });
+  sel.on('click', e => {
+    const r = canvas.getBoundingClientRect();
+    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    if (i >= 0) select(i);
+  });
+  canvas.addEventListener('dblclick', e => {
+    const r = canvas.getBoundingClientRect();
+    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    if (i >= 0 && state.status === 'play') { select(i); guess(); }
+  });
+
+  // ---------- 선택 & 추측 ----------
+  const selName = document.getElementById('selName');
+  const goBtn = document.getElementById('go');
+  function select(i) {
+    selected = i;
+    const f = feats[i];
+    const done = state.guesses.includes(i);
+    selName.innerHTML = `<b></b><span></span>`;
+    selName.querySelector('b').textContent = f.short;
+    selName.querySelector('span').textContent = `${f.sidonm} ${f.sggnm}` + (done ? ' · 이미 고른 동네' : '');
+    goBtn.disabled = done || state.status !== 'play';
+    draw();
+  }
+  goBtn.onclick = () => guess();
+
+  function guess() {
+    if (selected < 0 || state.status !== 'play' || state.guesses.includes(selected)) return;
+    state.guesses.push(selected);
+    if (selected === answer) state.status = 'won';
+    save();
+    select(selected);
+    renderAll();
+    if (state.status === 'won') zoomTo(answer, 4);
+  }
+
+  // ---------- 목록 ----------
+  const fmtKm = km => km < 1 ? `${Math.round(km * 1000)}m` : km < 100 ? `${km.toFixed(1)}km` : `${Math.round(km)}km`;
+  const listEl = document.getElementById('list');
+  function renderList() {
+    const gs = state.guesses;
+    if (!gs.length) {
+      listEl.innerHTML = `<div class="empty">
+        <b>이렇게 찾아요</b>
+        <ol>
+          <li>지도를 눌러 동네를 고르고 <b>여기다!</b>를 누르세요. 더블클릭하면 바로 추측해요.</li>
+          <li>고른 동네 중심에서 정답 동네 중심까지의 거리(km)를 알려 줘요. 방향은 알려 주지 않아요.</li>
+          <li>거리가 지도에서 얼마쯤인지 직접 가늠해서 좁혀 보세요.</li>
+        </ol>
+        <div class="legend">${TIERS.map((t, i) => `<span><i class="dot" style="background:var(--${t.key})"></i>${t.name} ${i < 4 ? '~' + t.max + 'km' : ''}</span>`).join('')}</div>
+        <p style="margin:12px 0 0">문제는 매일 자정(한국 시간)에 바뀌어요.</p>
+      </div>`;
+      return;
+    }
+    const latest = gs[gs.length - 1];
+    const order = gs.map((g, n) => ({ g, n })).sort((a, b) => feats[a.g].km - feats[b.g].km);
+    listEl.innerHTML = `<div class="list-head"><span>#</span><span>동네</span><span style="text-align:right">거리</span></div>`;
+    for (const { g, n } of order) {
+      const f = feats[g], a = feats[answer];
+      const row = document.createElement('div');
+      row.className = 'row' + (g === latest ? ' latest' : '');
+      const win = g === answer;
+      const t = tierOf(f.km);
+      row.innerHTML = `<span class="n">${n + 1}</span>
+        <span class="nm"><b></b><span><em style="font-style:normal"></em></span></span>
+        <span class="km"><i class="dot" style="background:${win ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : fmtKm(f.km)}</span>`;
+      row.querySelector('b').textContent = f.short;
+      row.querySelector('em').textContent = f.sggnm;
+      row.onclick = () => { select(g); zoomTo(g, tz.k); };
+      listEl.appendChild(row);
+    }
+  }
+
+  // ---------- 결과 ----------
+  const resultBox = document.getElementById('resultBox');
+  function shareText() {
+    const gs = state.guesses;
+    const emo = gs.map(g => g === answer ? '🎯' : tierOf(feats[g].km).emo).join('');
+    const head = state.status === 'won' ? `${gs.length}번 만에 찾음` : `포기 (${gs.length}번 시도)`;
+    return `요기쯤 #${dayIdx + 1} ${head}\n${emo}`;
+  }
+  function renderResult() {
+    const p = document.getElementById('picker');
+    if (state.status === 'play') { resultBox.hidden = true; p.hidden = false; return; }
+    const a = feats[answer];
+    resultBox.hidden = false;
+    resultBox.innerHTML = `<div class="result">
+      <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
+      <p><b class="ans"></b></p>
+      <div class="emo"></div>
+      <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
+    </div>`;
+    resultBox.querySelector('.ans').textContent = a.name;
+    resultBox.querySelector('.emo').textContent = state.guesses.map(g => g === answer ? '🎯' : tierOf(feats[g].km).emo).join('') || '—';
+    const btn = resultBox.querySelector('#share');
+    btn.onclick = async () => {
+      const txt = shareText();
+      try { await navigator.clipboard.writeText(txt); btn.textContent = '복사했어요'; }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'width:100%;height:80px;margin-top:6px;font:inherit;color:var(--ink)';
+        btn.parentElement.after(ta); ta.select(); btn.textContent = '아래 글을 복사하세요';
+      }
+    };
+    p.hidden = true;
+    tick();
+  }
+  function tick() {
+    const el = document.getElementById('next');
+    if (!el) return;
+    const now = Date.now() + 9 * 3600e3;
+    const left = 86400e3 - (now % 86400e3);
+    const h = Math.floor(left / 3600e3), m = Math.floor(left / 60e3) % 60, s = Math.floor(left / 1e3) % 60;
+    el.textContent = `다음 동네까지 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+  setInterval(tick, 1000);
+
+  // ---------- 포기 ----------
+  const giveBtn = document.getElementById('giveup');
+  let giveArmed = false;
+  giveBtn.onclick = () => {
+    if (state.status !== 'play') return;
+    if (!giveArmed) { giveArmed = true; giveBtn.textContent = '정말 포기할까요? 한 번 더 누르기'; setTimeout(() => { giveArmed = false; renderFoot(); }, 4000); return; }
+    state.status = 'gave'; save(); renderAll(); zoomTo(answer, 4);
+  };
+  const renderFoot = () => { giveBtn.hidden = state.status !== 'play'; giveBtn.textContent = '포기하기'; };
+
+  function renderAll() {
+    document.getElementById('puzzleNo').textContent = `#${dayIdx + 1} · ${dateStr}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
+    renderList(); renderResult(); renderFoot(); draw();
+  }
+
+  // ---------- 검색 ----------
+  const q = document.getElementById('q'), sugg = document.getElementById('sugg');
+  let matches = [], active = 0;
+  const norm = s => s.replace(/[\s·.]/g, '');
+  q.addEventListener('input', () => {
+    const v = norm(q.value);
+    if (!v) { sugg.hidden = true; return; }
+    matches = [];
+    for (let i = 0; i < N && matches.length < 40; i++) if (feats[i].key.includes(v)) matches.push(i);
+    matches.sort((a, b) => (feats[b].short.startsWith(q.value.trim()) - feats[a].short.startsWith(q.value.trim())));
+    matches = matches.slice(0, 10);
+    active = 0; paintSugg();
+  });
+  function paintSugg() {
+    if (!matches.length) { sugg.innerHTML = '<li style="cursor:default"><small>찾는 동네가 없어요</small></li>'; sugg.hidden = false; return; }
+    sugg.innerHTML = '';
+    matches.forEach((i, n) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.setAttribute('aria-selected', n === active);
+      li.innerHTML = '<span></span><small></small>';
+      li.firstChild.textContent = feats[i].short;
+      li.lastChild.textContent = `${feats[i].sidonm.replace(/특별자치|특별|광역|자치/g, '')} ${feats[i].sggnm}`;
+      li.onmousedown = e => { e.preventDefault(); pick(i); };
+      sugg.appendChild(li);
+    });
+    sugg.hidden = false;
+  }
+  function pick(i) { q.value = ''; sugg.hidden = true; select(i); zoomTo(i, 3); }
+  q.addEventListener('keydown', e => {
+    if (sugg.hidden || !matches.length) { if (e.key === 'Enter') guess(); return; }
+    if (e.key === 'ArrowDown') { active = (active + 1) % matches.length; paintSugg(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { active = (active - 1 + matches.length) % matches.length; paintSugg(); e.preventDefault(); }
+    else if (e.key === 'Enter') { pick(matches[active]); e.preventDefault(); }
+    else if (e.key === 'Escape') { sugg.hidden = true; }
+  });
+  q.addEventListener('blur', () => setTimeout(() => sugg.hidden = true, 100));
+
+  // ---------- 테마 ----------
+  const rethem = () => { readColors(); draw(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rethem);
+  new MutationObserver(rethem).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------- 데이터 ----------
+  fetch('data/dong.topo.json').then(r => r.json()).then(topo => {
+    const obj = topo.objects.dong;
+    const fc = topojson.feature(topo, obj);
+    fc.features.sort((a, b) => a.properties.adm_cd2.localeCompare(b.properties.adm_cd2));
+    projection.fitSize([BASE, BASE * 1.3], fc);
+    baseBounds = geoPath.bounds(fc);
+    N = fc.features.length;
+    document.getElementById('total').textContent = N.toLocaleString('ko-KR');
+
+    // 오늘의 정답: 날마다 겹치지 않게 순열로 뽑기
+    answer = (((dayIdx * 1297 + 2011) % N) + N) % N;
+    const ac = d3.geoCentroid(fc.features[answer]);
+
+    feats = fc.features.map((f, i) => {
+      const P = f.properties;
+      const parts = P.adm_nm.split(' ');
+      const c = d3.geoCentroid(f);
+      const km = d3.geoDistance(c, ac) * R_KM;
+      return {
+        name: P.adm_nm, sidonm: P.sidonm, sggnm: P.sggnm, short: parts[parts.length - 1],
+        key: norm(P.adm_nm),
+        p: new Path2D(geoPath(f)), b: geoPath.bounds(f), c: projection(c), geo: c,
+        km,
+      };
+    });
+    // 저장된 기록이 다른 데이터로 만들어졌으면 버리기
+    state.guesses = state.guesses.filter(g => g >= 0 && g < N);
+
+    const objs = { type: 'GeometryCollection', geometries: obj.geometries.slice() };
+    meshSido = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a !== b && a.properties.sidonm !== b.properties.sidonm)));
+    meshSgg = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a !== b && (a.properties.sggnm !== b.properties.sggnm || a.properties.sidonm !== b.properties.sidonm))));
+    meshCoast = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a === b)));
+
+    document.getElementById('loading').remove();
+    readColors();
+    resize();
+    renderAll();
+    if (state.status !== 'play') zoomTo(answer, 4);
+  }).catch(err => {
+    document.getElementById('loading').textContent = '지도 데이터를 불러오지 못했어요. 새로고침해 주세요.';
+    console.error(err);
+  });
+
+  new ResizeObserver(resize).observe(wrap);
+  readColors();
+})();
+</script>
+
+</body></html>
+</body>
+</html>
