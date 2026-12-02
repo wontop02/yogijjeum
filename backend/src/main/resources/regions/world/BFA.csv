@@ -1,0 +1,352 @@
+code,name,area_name,full_name,lat,lng
+BFA:42667915B10101801465140,Godyir,Sahel,"Godyir, Sahel, 부르키나파소",14.292502,0.220058
+BFA:42667915B10379204114556,Bereba,Centre,"Bereba, Centre, 부르키나파소",12.372615,-1.535116
+BFA:42667915B10564995144977,Falagountou,Centre-Sud,"Falagountou, Centre-Sud, 부르키나파소",11.791323,-0.972214
+BFA:42667915B11426293385399,Dargo,Nord,"Dargo, Nord, 부르키나파소",13.749905,-2.711109
+BFA:42667915B12160963689589,Bittou,Est,"Bittou, Est, 부르키나파소",12.432483,1.461778
+BFA:42667915B12237173836615,Pama,Nord,"Pama, Nord, 부르키나파소",12.710114,-2.401387
+BFA:42667915B12482795708173,Sebba,Centre-Ouest,"Sebba, Centre-Ouest, 부르키나파소",11.621415,-2.238973
+BFA:42667915B13085144314920,Zonse,Est,"Zonse, Est, 부르키나파소",12.901416,0.817639
+BFA:42667915B13366359142961,Koutougou,Hauts-Bassins,"Koutougou, Hauts-Bassins, 부르키나파소",11.372118,-3.269633
+BFA:42667915B1338223866667,Loropeni,Cascades,"Loropeni, Cascades, 부르키나파소",10.415965,-5.354570
+BFA:42667915B13424181104091,Bokin,Centre-Est,"Bokin, Centre-Est, 부르키나파소",12.160652,-0.343268
+BFA:42667915B13549029678191,Pibaore,Nord,"Pibaore, Nord, 부르키나파소",13.055218,-2.552283
+BFA:42667915B13686090654759,Dassa,Sahel,"Dassa, Sahel, 부르키나파소",14.687632,-0.689321
+BFA:42667915B13735701564359,Zabre,Sahel,"Zabre, Sahel, 부르키나파소",13.410034,0.618892
+BFA:42667915B14278444138468,Ouessa,Sud-Ouest,"Ouessa, Sud-Ouest, 부르키나파소",10.939723,-3.272478
+BFA:42667915B14714842057489,Dori,Centre-Est,"Dori, Centre-Est, 부르키나파소",11.858431,-0.689035
+BFA:42667915B1536225494542,Ouendigui,Est,"Ouendigui, Est, 부르키나파소",11.950722,-0.000211
+BFA:42667915B15376005546876,Silly,Centre-Nord,"Silly, Centre-Nord, 부르키나파소",13.685079,-0.793629
+BFA:42667915B15422918539790,Guiba,Nord,"Guiba, Nord, 부르키나파소",13.449238,-2.251249
+BFA:42667915B16625094655559,Bilanga,Nord,"Bilanga, Nord, 부르키나파소",13.010869,-1.750226
+BFA:42667915B16831190976939,Zeguedeguen,Boucle du Mouhoun,"Zeguedeguen, Boucle du Mouhoun, 부르키나파소",13.103282,-3.262553
+BFA:42667915B16980251784666,Koumbri,Plateau Central,"Koumbri, Plateau Central, 부르키나파소",12.185622,-0.957451
+BFA:42667915B17073197295597,Niago,Est,"Niago, Est, 부르키나파소",12.812812,1.054344
+BFA:42667915B17246885311253,Kourouma,Boucle du Mouhoun,"Kourouma, Boucle du Mouhoun, 부르키나파소",12.122479,-3.699100
+BFA:42667915B17357310719957,Kiembara,Centre-Sud,"Kiembara, Centre-Sud, 부르키나파소",11.397879,-0.743545
+BFA:42667915B17635301123818,Ndorola,Centre,"Ndorola, Centre, 부르키나파소",12.532934,-1.609555
+BFA:42667915B17660336171443,Dissin,Centre-Est,"Dissin, Centre-Est, 부르키나파소",11.228793,-0.001960
+BFA:42667915B17877462125506,Nobere,Nord,"Nobere, Nord, 부르키나파소",13.213051,-1.816236
+BFA:42667915B18358329057009,Zorgho,Boucle du Mouhoun,"Zorgho, Boucle du Mouhoun, 부르키나파소",11.820237,-3.486758
+BFA:42667915B18397805273277,Boala,Boucle du Mouhoun,"Boala, Boucle du Mouhoun, 부르키나파소",12.930683,-3.404883
+BFA:42667915B18464666784761,Baskoure,Hauts-Bassins,"Baskoure, Hauts-Bassins, 부르키나파소",11.860974,-4.718507
+BFA:42667915B18817062005225,Latodin,Plateau Central,"Latodin, Plateau Central, 부르키나파소",12.386598,-0.698733
+BFA:42667915B19238004957771,Morolaba,Plateau Central,"Morolaba, Plateau Central, 부르키나파소",12.543675,-1.413298
+BFA:42667915B19354082614429,Tansila,Hauts-Bassins,"Tansila, Hauts-Bassins, 부르키나파소",11.819909,-5.124023
+BFA:42667915B19470023297682,Kain,Boucle du Mouhoun,"Kain, Boucle du Mouhoun, 부르키나파소",11.888753,-3.746305
+BFA:42667915B20401955432137,Sapouy,Centre-Nord,"Sapouy, Centre-Nord, 부르키나파소",13.387424,-1.593640
+BFA:42667915B20627448019387,Gomboro,Centre-Est,"Gomboro, Centre-Est, 부르키나파소",11.014393,-0.605500
+BFA:42667915B20630190198581,Samorogouan,Plateau Central,"Samorogouan, Plateau Central, 부르키나파소",12.393763,-0.934418
+BFA:42667915B20874959897206,Soundo,Plateau Central,"Soundo, Plateau Central, 부르키나파소",12.423124,-1.164102
+BFA:42667915B21186840527560,Sideradougou,Centre-Ouest,"Sideradougou, Centre-Ouest, 부르키나파소",11.524524,-2.002406
+BFA:42667915B21207937160129,Niangologo,Centre-Ouest,"Niangologo, Centre-Ouest, 부르키나파소",11.082852,-2.108450
+BFA:42667915B21364682823117,Ye,Cascades,"Ye, Cascades, 부르키나파소",10.880545,-5.387637
+BFA:42667915B21668695257561,Arbole,Centre-Est,"Arbole, Centre-Est, 부르키나파소",12.080491,-0.265531
+BFA:42667915B22006364973965,Sourgoubila,Boucle du Mouhoun,"Sourgoubila, Boucle du Mouhoun, 부르키나파소",11.861483,-2.933024
+BFA:42667915B22502168653757,Hounde,Plateau Central,"Hounde, Plateau Central, 부르키나파소",12.551494,-1.772166
+BFA:42667915B23370371919744,Bere,Nord,"Bere, Nord, 부르키나파소",13.341529,-1.894213
+BFA:42667915B23744017733111,Boni,Centre,"Boni, Centre, 부르키나파소",12.315780,-1.716725
+BFA:42667915B23935856515630,Gomboussougou,Nord,"Gomboussougou, Nord, 부르키나파소",13.314525,-2.217344
+BFA:42667915B24193274859271,Seguenega,Centre-Ouest,"Seguenega, Centre-Ouest, 부르키나파소",11.997082,-2.759071
+BFA:42667915B24285292265494,Saaba,Sud-Ouest,"Saaba, Sud-Ouest, 부르키나파소",11.063670,-2.762352
+BFA:42667915B24371607513834,Gayeri,Plateau Central,"Gayeri, Plateau Central, 부르키나파소",12.811518,-1.492912
+BFA:42667915B24493432724544,Liptougou,Nord,"Liptougou, Nord, 부르키나파소",13.361985,-2.390468
+BFA:42667915B2474507756845,Sanaba,Boucle du Mouhoun,"Sanaba, Boucle du Mouhoun, 부르키나파소",13.360980,-3.947276
+BFA:42667915B2484904803284,Oursi,Centre-Ouest,"Oursi, Centre-Ouest, 부르키나파소",11.761736,-2.693751
+BFA:42667915B24961298550801,Pouytenga,Boucle du Mouhoun,"Pouytenga, Boucle du Mouhoun, 부르키나파소",12.378995,-4.195300
+BFA:42667915B24978826235587,Poa,Nord,"Poa, Nord, 부르키나파소",14.121335,-2.191882
+BFA:42667915B25475189461142,Pissila,Nord,"Pissila, Nord, 부르키나파소",12.892069,-2.635025
+BFA:42667915B25842068910249,Bondigui,Centre-Est,"Bondigui, Centre-Est, 부르키나파소",11.561535,-0.511549
+BFA:42667915B25969280386086,Boussoukoula,Sud-Ouest,"Boussoukoula, Sud-Ouest, 부르키나파소",11.118615,-2.672821
+BFA:42667915B26304104697538,Barga,Boucle du Mouhoun,"Barga, Boucle du Mouhoun, 부르키나파소",11.945236,-3.409176
+BFA:42667915B26324428915797,Malba,Cascades,"Malba, Cascades, 부르키나파소",10.598951,-5.390467
+BFA:42667915B26330127468627,Sourgou,Nord,"Sourgou, Nord, 부르키나파소",13.786863,-2.326676
+BFA:42667915B2633686972345,Rollo,Boucle du Mouhoun,"Rollo, Boucle du Mouhoun, 부르키나파소",12.147473,-4.077177
+BFA:42667915B26854208021855,Sapone,Centre-Nord,"Sapone, Centre-Nord, 부르키나파소",12.813020,-0.791565
+BFA:42667915B26903772127725,Gueguere,Sud-Ouest,"Gueguere, Sud-Ouest, 부르키나파소",11.286378,-3.141559
+BFA:42667915B269835991919,Madouba,Cascades,"Madouba, Cascades, 부르키나파소",10.254890,-3.939172
+BFA:42667915B27133048062136,Zoungou,Hauts-Bassins,"Zoungou, Hauts-Bassins, 부르키나파소",11.645085,-3.695047
+BFA:42667915B2815921670934,Diapaga,Est,"Diapaga, Est, 부르키나파소",12.325445,0.440960
+BFA:42667915B28307161231084,Andemtenga,Cascades,"Andemtenga, Cascades, 부르키나파소",10.688225,-5.181983
+BFA:42667915B28635109113542,Boura,Centre-Nord,"Boura, Centre-Nord, 부르키나파소",13.569323,-0.485410
+BFA:42667915B29563643772841,Ziou,Centre-Nord,"Ziou, Centre-Nord, 부르키나파소",13.356556,-1.761284
+BFA:42667915B29982757481778,Satiri,Centre-Ouest,"Satiri, Centre-Ouest, 부르키나파소",12.553752,-2.399069
+BFA:42667915B30120067121032,Gompossom,Centre-Est,"Gompossom, Centre-Est, 부르키나파소",12.261992,-0.427776
+BFA:42667915B30278980254169,Soubakaniedougou,Centre-Ouest,"Soubakaniedougou, Centre-Ouest, 부르키나파소",11.569418,-1.648669
+BFA:42667915B30328642556489,Bagassi,Est,"Bagassi, Est, 부르키나파소",11.991871,2.036703
+BFA:42667915B30426641140079,Soaw,Nord,"Soaw, Nord, 부르키나파소",13.640189,-2.254905
+BFA:42667915B30445117604657,Nasre,Boucle du Mouhoun,"Nasre, Boucle du Mouhoun, 부르키나파소",12.419445,-3.795474
+BFA:42667915B306220530671,Mangodara,Centre-Sud,"Mangodara, Centre-Sud, 부르키나파소",11.582736,-1.217844
+BFA:42667915B30913849195015,Nanoro,Sahel,"Nanoro, Sahel, 부르키나파소",13.912836,-1.756848
+BFA:42667915B31050823675771,Beguedo,Est,"Beguedo, Est, 부르키나파소",11.850793,1.919944
+BFA:42667915B31603694672773,Kougny,Hauts-Bassins,"Kougny, Hauts-Bassins, 부르키나파소",10.932668,-5.107828
+BFA:42667915B31994404583972,Tin Akoff,Centre-Est,"Tin Akoff, Centre-Est, 부르키나파소",11.852998,-0.567092
+BFA:42667915B32273624840297,Ouarkoye,Hauts-Bassins,"Ouarkoye, Hauts-Bassins, 부르키나파소",11.560973,-4.742555
+BFA:42667915B32322024977,Zam,Centre-Est,"Zam, Centre-Est, 부르키나파소",11.600054,0.014981
+BFA:42667915B33327329435310,Zitenga,Centre-Ouest,"Zitenga, Centre-Ouest, 부르키나파소",12.081323,-2.379967
+BFA:42667915B33521001845776,Titabe,Centre-Sud,"Titabe, Centre-Sud, 부르키나파소",11.653286,-1.146953
+BFA:42667915B33527064745993,Meguet,Centre-Est,"Meguet, Centre-Est, 부르키나파소",11.536042,-0.100340
+BFA:42667915B33529470433088,Ramongo,Centre-Nord,"Ramongo, Centre-Nord, 부르키나파소",13.717384,-1.533660
+BFA:42667915B33881259658344,Koundougou,Plateau Central,"Koundougou, Plateau Central, 부르키나파소",12.493670,-0.693457
+BFA:42667915B34453858394075,Kelbo,Hauts-Bassins,"Kelbo, Hauts-Bassins, 부르키나파소",11.437884,-2.964880
+BFA:42667915B34519002214083,Partiaga,Plateau Central,"Partiaga, Plateau Central, 부르키나파소",12.720943,-1.555039
+BFA:42667915B35492218081193,Nouna,Sud-Ouest,"Nouna, Sud-Ouest, 부르키나파소",10.037203,-3.171500
+BFA:42667915B36242881157949,Aribinda,Centre-Ouest,"Aribinda, Centre-Ouest, 부르키나파소",11.802229,-1.865036
+BFA:42667915B36411918469129,Boussera,Sud-Ouest,"Boussera, Sud-Ouest, 부르키나파소",10.128617,-2.895360
+BFA:42667915B36753436351411,Padema,Plateau Central,"Padema, Plateau Central, 부르키나파소",12.604585,-1.247751
+BFA:42667915B37104353840830,Bobo-dioulasso,Boucle du Mouhoun,"Bobo-dioulasso, Boucle du Mouhoun, 부르키나파소",12.684207,-2.882702
+BFA:42667915B37415713350877,Ouo,Centre-Ouest,"Ouo, Centre-Ouest, 부르키나파소",11.356671,-2.261472
+BFA:42667915B38030998151193,Pouni,Sahel,"Pouni, Sahel, 부르키나파소",14.171118,-0.818675
+BFA:42667915B38088664877736,Fo,Boucle du Mouhoun,"Fo, Boucle du Mouhoun, 부르키나파소",12.533249,-3.304225
+BFA:42667915B38518260370692,Doumbala,Cascades,"Doumbala, Cascades, 부르키나파소",10.612401,-4.568199
+BFA:42667915B38897195023117,Madjoari,Nord,"Madjoari, Nord, 부르키나파소",12.739474,-2.194866
+BFA:42667915B39163884174855,Sono,Sud-Ouest,"Sono, Sud-Ouest, 부르키나파소",10.023143,-3.802655
+BFA:42667915B39422983009651,Ouagadougou,Centre-Ouest,"Ouagadougou, Centre-Ouest, 부르키나파소",11.285348,-2.606897
+BFA:42667915B3947844123383,Samba,Boucle du Mouhoun,"Samba, Boucle du Mouhoun, 부르키나파소",11.976222,-3.058338
+BFA:42667915B39546160979136,Sampelga,Centre-Sud,"Sampelga, Centre-Sud, 부르키나파소",11.789554,-1.317061
+BFA:42667915B39586870535732,Kokologho,Sahel,"Kokologho, Sahel, 부르키나파소",14.558742,-0.996115
+BFA:42667915B39595051170651,Kombissiri,Centre-Nord,"Kombissiri, Centre-Nord, 부르키나파소",12.925143,-0.670884
+BFA:42667915B3965842455768,Faramana,Boucle du Mouhoun,"Faramana, Boucle du Mouhoun, 부르키나파소",12.520445,-3.069382
+BFA:42667915B39891894444373,Kordie,Sahel,"Kordie, Sahel, 부르키나파소",14.020429,-0.045185
+BFA:42667915B40044761929098,Loumana,Sud-Ouest,"Loumana, Sud-Ouest, 부르키나파소",10.532026,-3.264706
+BFA:42667915B40166139245913,Yaba,Cascades,"Yaba, Cascades, 부르키나파소",10.758204,-5.293790
+BFA:42667915B40677652674756,Koper,Hauts-Bassins,"Koper, Hauts-Bassins, 부르키나파소",11.221209,-3.641495
+BFA:42667915B4110695150149,Dolo,Centre-Est,"Dolo, Centre-Est, 부르키나파소",11.797915,-0.740542
+BFA:42667915B4111837231739,Tangaye,Centre-Ouest,"Tangaye, Centre-Ouest, 부르키나파소",12.325410,-2.637846
+BFA:42667915B41219300509989,Ziga,Boucle du Mouhoun,"Ziga, Boucle du Mouhoun, 부르키나파소",12.827569,-2.853944
+BFA:42667915B42654080570480,Thiou,Sahel,"Thiou, Sahel, 부르키나파소",14.663910,-0.408020
+BFA:42667915B42662053780378,Boussouma,Nord,"Boussouma, Nord, 부르키나파소",14.122796,-2.434193
+BFA:42667915B42988587727899,Toussiana,Est,"Toussiana, Est, 부르키나파소",12.089793,0.169834
+BFA:42667915B43030771933681,Kindi,Sahel,"Kindi, Sahel, 부르키나파소",14.163210,-1.878887
+BFA:42667915B43388937253175,Zawara,Est,"Zawara, Est, 부르키나파소",13.314752,-0.034382
+BFA:42667915B43758868543949,Toeni,Centre-Sud,"Toeni, Centre-Sud, 부르키나파소",11.088017,-0.937356
+BFA:42667915B43761360391430,Yargatenga,Hauts-Bassins,"Yargatenga, Hauts-Bassins, 부르키나파소",10.907010,-4.652638
+BFA:42667915B43884105227908,Toma,Hauts-Bassins,"Toma, Hauts-Bassins, 부르키나파소",11.017852,-5.216839
+BFA:42667915B43904028919020,Doulougou,Centre-Nord,"Doulougou, Centre-Nord, 부르키나파소",13.587904,-1.748759
+BFA:42667915B43985731190902,Mansila,Centre-Ouest,"Mansila, Centre-Ouest, 부르키나파소",11.779152,-2.163465
+BFA:42667915B45172805690721,Dourtenga,Est,"Dourtenga, Est, 부르키나파소",13.075053,0.331788
+BFA:42667915B45284072581758,Yako,Boucle du Mouhoun,"Yako, Boucle du Mouhoun, 부르키나파소",11.878676,-3.247074
+BFA:42667915B45418261839820,Yargo,Boucle du Mouhoun,"Yargo, Boucle du Mouhoun, 부르키나파소",13.169908,-4.129470
+BFA:42667915B45585951356100,Sangha,Hauts-Bassins,"Sangha, Hauts-Bassins, 부르키나파소",11.172899,-4.282621
+BFA:42667915B46486309029997,Nagbingou,Boucle du Mouhoun,"Nagbingou, Boucle du Mouhoun, 부르키나파소",13.445717,-2.824967
+BFA:42667915B47127382978887,Lankoue,Centre-Sud,"Lankoue, Centre-Sud, 부르키나파소",11.013860,-0.880086
+BFA:42667915B47365787489115,Pilimpikou,Plateau Central,"Pilimpikou, Plateau Central, 부르키나파소",12.250636,-0.615815
+BFA:42667915B47859236810514,Leba,Centre-Est,"Leba, Centre-Est, 부르키나파소",11.929099,-0.384018
+BFA:42667915B48390710361627,Salogo,Centre-Est,"Salogo, Centre-Est, 부르키나파소",11.481656,0.197425
+BFA:42667915B48845541007372,Matiakoali,Centre-Nord,"Matiakoali, Centre-Nord, 부르키나파소",13.099540,-1.619999
+BFA:42667915B48869062221896,Karangasso-Sambla,Boucle du Mouhoun,"Karangasso-Sambla, Boucle du Mouhoun, 부르키나파소",12.430127,-3.481380
+BFA:42667915B49441842237900,Bogande,Nord,"Bogande, Nord, 부르키나파소",12.992029,-1.961894
+BFA:42667915B49604469025438,Thyou,Centre,"Thyou, Centre, 부르키나파소",12.188516,-1.599022
+BFA:42667915B49677413661447,Tenkodogo,Sahel,"Tenkodogo, Sahel, 부르키나파소",13.141736,0.679313
+BFA:42667915B49695494421006,Boussou,Centre-Ouest,"Boussou, Centre-Ouest, 부르키나파소",12.304524,-1.896985
+BFA:42667915B49910358966013,Diguel,Centre-Ouest,"Diguel, Centre-Ouest, 부르키나파소",11.580675,-2.499017
+BFA:42667915B49997604089019,Nebielianayou,Centre-Nord,"Nebielianayou, Centre-Nord, 부르키나파소",13.201074,-0.511452
+BFA:42667915B5002765376866,Sindou,Sud-Ouest,"Sindou, Sud-Ouest, 부르키나파소",10.930177,-2.960971
+BFA:42667915B50803975034398,Didyr,Sahel,"Didyr, Sahel, 부르키나파소",14.411876,-0.245118
+BFA:42667915B50910986941947,Komin Yanga,Sahel,"Komin Yanga, Sahel, 부르키나파소",13.423348,0.283918
+BFA:42667915B51062806742784,Bagata,Centre-Nord,"Bagata, Centre-Nord, 부르키나파소",13.162884,-1.148977
+BFA:42667915B51069498271877,Namissiguima,Nord,"Namissiguima, Nord, 부르키나파소",13.210134,-2.385553
+BFA:42667915B51156996890672,Gbomblora,Hauts-Bassins,"Gbomblora, Hauts-Bassins, 부르키나파소",11.425055,-4.968749
+BFA:42667915B51709645650809,Laye,Hauts-Bassins,"Laye, Hauts-Bassins, 부르키나파소",11.579108,-4.048706
+BFA:42667915B51722886934993,Beregadougou,Centre-Sud,"Beregadougou, Centre-Sud, 부르키나파소",11.295459,-1.417019
+BFA:42667915B51788597918091,Nako,Est,"Nako, Est, 부르키나파소",12.243965,1.033220
+BFA:42667915B51791526525689,Gourcy,Centre-Ouest,"Gourcy, Centre-Ouest, 부르키나파소",12.228450,-2.095545
+BFA:42667915B52386116272945,Pompoi,Cascades,"Pompoi, Cascades, 부르키나파소",9.945708,-4.412112
+BFA:42667915B53455062029217,Bondoukui,Sud-Ouest,"Bondoukui, Sud-Ouest, 부르키나파소",10.428920,-3.551821
+BFA:42667915B53496612665854,Lena,Plateau Central,"Lena, Plateau Central, 부르키나파소",12.584494,-0.994058
+BFA:42667915B53616457301834,Kampti,Hauts-Bassins,"Kampti, Hauts-Bassins, 부르키나파소",11.276721,-4.833716
+BFA:42667915B53700061974151,Ouargaye,Hauts-Bassins,"Ouargaye, Hauts-Bassins, 부르키나파소",11.436274,-4.389504
+BFA:42667915B53714824050636,Absouya,Boucle du Mouhoun,"Absouya, Boucle du Mouhoun, 부르키나파소",11.741514,-3.261761
+BFA:42667915B53965762210970,Reo,Sahel,"Reo, Sahel, 부르키나파소",14.017239,0.340340
+BFA:42667915B54227392992960,Fada Ngourma,Centre-Nord,"Fada Ngourma, Centre-Nord, 부르키나파소",12.822768,-1.169592
+BFA:42667915B54455167482031,Ouahigouya,Centre-Ouest,"Ouahigouya, Centre-Ouest, 부르키나파소",12.359930,-2.164325
+BFA:42667915B54532856819196,Koumbia,Centre-Ouest,"Koumbia, Centre-Ouest, 부르키나파소",12.582014,-2.046943
+BFA:42667915B54734417599050,Bourzanga,Boucle du Mouhoun,"Bourzanga, Boucle du Mouhoun, 부르키나파소",12.982128,-3.953210
+BFA:42667915B54932048209855,Perigban,Sud-Ouest,"Perigban, Sud-Ouest, 부르키나파소",10.957673,-3.537092
+BFA:42667915B55336674117029,Sigle,Nord,"Sigle, Nord, 부르키나파소",13.439414,-1.999177
+BFA:42667915B55918134152352,Piela,Centre-Nord,"Piela, Centre-Nord, 부르키나파소",12.705774,-0.316570
+BFA:42667915B56589285108362,Goughin,Hauts-Bassins,"Goughin, Hauts-Bassins, 부르키나파소",11.595181,-4.523277
+BFA:42667915B56729790241975,Markoye,Centre-Ouest,"Markoye, Centre-Ouest, 부르키나파소",12.080621,-2.189760
+BFA:42667915B5673604374930,Korsimoro,Nord,"Korsimoro, Nord, 부르키나파소",13.577915,-2.628229
+BFA:42667915B56740762186852,Namissiguima,Centre-Ouest,"Namissiguima, Centre-Ouest, 부르키나파소",12.449756,-2.052553
+BFA:42667915B56856471647588,Tiankoura,Centre-Est,"Tiankoura, Centre-Est, 부르키나파소",11.443007,0.040026
+BFA:42667915B57045798477942,Dakoro,Sud-Ouest,"Dakoro, Sud-Ouest, 부르키나파소",10.367483,-2.949709
+BFA:42667915B57451353069134,Diabo,Plateau Central,"Diabo, Plateau Central, 부르키나파소",12.640562,-0.703965
+BFA:42667915B57688121793974,Siby,Sud-Ouest,"Siby, Sud-Ouest, 부르키나파소",9.827994,-3.074798
+BFA:42667915B58024946613473,Djigoue,Sud-Ouest,"Djigoue, Sud-Ouest, 부르키나파소",9.903781,-2.911304
+BFA:42667915B58116753620770,Mane,Nord,"Mane, Nord, 부르키나파소",13.411519,-2.576558
+BFA:42667915B59090424488818,Po,Centre-Nord,"Po, Centre-Nord, 부르키나파소",13.203750,-1.471506
+BFA:42667915B59165709554737,Dande,Boucle du Mouhoun,"Dande, Boucle du Mouhoun, 부르키나파소",12.712425,-3.054049
+BFA:42667915B59538950324376,Moussodougou,Centre-Sud,"Moussodougou, Centre-Sud, 부르키나파소",11.465739,-0.931050
+BFA:42667915B59709427509633,Dedougou,Sud-Ouest,"Dedougou, Sud-Ouest, 부르키나파소",10.213694,-3.338944
+BFA:42667915B6003240550542,Bane,Est,"Bane, Est, 부르키나파소",11.393440,1.183097
+BFA:42667915B60764599061755,Zoaga,Sahel,"Zoaga, Sahel, 부르키나파소",13.558802,0.723649
+BFA:42667915B6084202530126,Guiaro,Centre-Nord,"Guiaro, Centre-Nord, 부르키나파소",13.028710,-1.417388
+BFA:42667915B61293716549579,Tougo,Plateau Central,"Tougo, Plateau Central, 부르키나파소",12.103872,-0.514636
+BFA:42667915B6161077340628,Lanfiera,Centre-Est,"Lanfiera, Centre-Est, 부르키나파소",11.368437,-0.580868
+BFA:42667915B61668218511057,Nassoumbou,Boucle du Mouhoun,"Nassoumbou, Boucle du Mouhoun, 부르키나파소",11.583395,-3.265917
+BFA:42667915B6226817566230,Kassou,Centre-Nord,"Kassou, Centre-Nord, 부르키나파소",13.472507,-1.457185
+BFA:42667915B62361189699599,Yamba,Est,"Yamba, Est, 부르키나파소",12.522443,0.054207
+BFA:42667915B62915661821996,Zecco,Centre-Nord,"Zecco, Centre-Nord, 부르키나파소",13.208739,-1.649939
+BFA:42667915B63097227675622,Tougouri,Boucle du Mouhoun,"Tougouri, Boucle du Mouhoun, 부르키나파소",13.291109,-2.759101
+BFA:42667915B63244020672058,Pensa,Boucle du Mouhoun,"Pensa, Boucle du Mouhoun, 부르키나파소",13.222857,-2.569213
+BFA:42667915B64178443767960,Djibo,Boucle du Mouhoun,"Djibo, Boucle du Mouhoun, 부르키나파소",11.634435,-2.754120
+BFA:42667915B64385002689571,Zambo,Sud-Ouest,"Zambo, Sud-Ouest, 부르키나파소",10.878317,-3.412152
+BFA:42667915B64523251511862,Kompienga,Nord,"Kompienga, Nord, 부르키나파소",12.841435,-2.019286
+BFA:42667915B64731571185780,Kangala,Boucle du Mouhoun,"Kangala, Boucle du Mouhoun, 부르키나파소",12.508683,-2.836280
+BFA:42667915B64800277169294,Tiebele,Centre-Nord,"Tiebele, Centre-Nord, 부르키나파소",13.318465,-1.366409
+BFA:42667915B64849087178214,Kombori,Cascades,"Kombori, Cascades, 부르키나파소",10.468005,-4.207229
+BFA:42667915B64910131253246,Deou,Centre-Ouest,"Deou, Centre-Ouest, 부르키나파소",11.943632,-2.511437
+BFA:42667915B65115541474403,Kankalaba,Sud-Ouest,"Kankalaba, Sud-Ouest, 부르키나파소",10.350453,-3.199912
+BFA:42667915B65146003804288,Bassi,Centre-Ouest,"Bassi, Centre-Ouest, 부르키나파소",12.189248,-1.921658
+BFA:42667915B654622178706,Tibga,Est,"Tibga, Est, 부르키나파소",12.668877,0.557840
+BFA:42667915B65573003772900,Toeghen,Boucle du Mouhoun,"Toeghen, Boucle du Mouhoun, 부르키나파소",11.675122,-2.959802
+BFA:42667915B65660547293376,Tongomayel,Centre-Ouest,"Tongomayel, Centre-Ouest, 부르키나파소",11.877619,-2.075525
+BFA:42667915B6588178590929,Tenado,Sahel,"Tenado, Sahel, 부르키나파소",13.780747,0.263322
+BFA:42667915B65898890332577,Ipelce,Est,"Ipelce, Est, 부르키나파소",13.059907,-0.313991
+BFA:42667915B65909987893466,Dokui,Cascades,"Dokui, Cascades, 부르키나파소",10.585275,-4.815529
+BFA:42667915B65936561287072,Sami,Boucle du Mouhoun,"Sami, Boucle du Mouhoun, 부르키나파소",13.487373,-3.105647
+BFA:42667915B66485050351307,Gorom Gorom,Centre-Sud,"Gorom Gorom, Centre-Sud, 부르키나파소",12.032790,-1.862700
+BFA:42667915B66677239492652,Dablo,Nord,"Dablo, Nord, 부르키나파소",13.860766,-2.431409
+BFA:42667915B67041600938043,Dialgaye,Hauts-Bassins,"Dialgaye, Hauts-Bassins, 부르키나파소",11.722032,-4.513930
+BFA:42667915B6712933935881,Boussouma,Est,"Boussouma, Est, 부르키나파소",12.515278,1.995641
+BFA:42667915B67471086093404,Kongoussi,Boucle du Mouhoun,"Kongoussi, Boucle du Mouhoun, 부르키나파소",12.609517,-3.677805
+BFA:42667915B67873979433473,Kouka,Sahel,"Kouka, Sahel, 부르키나파소",14.386547,-1.860261
+BFA:42667915B68109350099251,Zamo,Sahel,"Zamo, Sahel, 부르키나파소",13.710766,-0.159792
+BFA:42667915B68130079408061,Kayao,Centre-Nord,"Kayao, Centre-Nord, 부르키나파소",12.920300,-0.438421
+BFA:42667915B68141739831870,Sole,Centre-Est,"Sole, Centre-Est, 부르키나파소",11.820690,-0.072160
+BFA:42667915B6838151691582,Imasgo,Sahel,"Imasgo, Sahel, 부르키나파소",14.512717,-1.403600
+BFA:42667915B68419689017220,Bousse,Hauts-Bassins,"Bousse, Hauts-Bassins, 부르키나파소",11.668813,-3.885592
+BFA:42667915B68693829829626,Bana,Est,"Bana, Est, 부르키나파소",11.576364,1.680299
+BFA:42667915B69845415481458,Solhan,Centre-Est,"Solhan, Centre-Est, 부르키나파소",11.730128,-0.821002
+BFA:42667915B70213244255513,Seytenga,Centre-Sud,"Seytenga, Centre-Sud, 부르키나파소",11.883229,-1.601479
+BFA:42667915B70270719794468,Tanghin Dassouri,Centre-Est,"Tanghin Dassouri, Centre-Est, 부르키나파소",11.327053,0.401576
+BFA:42667915B70851617120132,Tansarga,Centre-Ouest,"Tansarga, Centre-Ouest, 부르키나파소",12.733793,-2.581905
+BFA:42667915B71093387257241,Poura,Sud-Ouest,"Poura, Sud-Ouest, 부르키나파소",10.058465,-3.454312
+BFA:42667915B71249370335403,Douna,Sud-Ouest,"Douna, Sud-Ouest, 부르키나파소",10.474034,-2.995175
+BFA:42667915B71432500241843,Banzon,Centre-Ouest,"Banzon, Centre-Ouest, 부르키나파소",12.339821,-2.495401
+BFA:42667915B71865713119219,Kalsaka,Hauts-Bassins,"Kalsaka, Hauts-Bassins, 부르키나파소",11.770880,-4.192507
+BFA:42667915B71888785866036,Oueleni,Sud-Ouest,"Oueleni, Sud-Ouest, 부르키나파소",10.836943,-3.038297
+BFA:42667915B71969077134585,Kourinion,Boucle du Mouhoun,"Kourinion, Boucle du Mouhoun, 부르키나파소",12.127096,-3.446381
+BFA:42667915B72213044887908,Iolonioro,Centre-Est,"Iolonioro, Centre-Est, 부르키나파소",11.516390,-0.276275
+BFA:42667915B72235153927387,Batie,Sud-Ouest,"Batie, Sud-Ouest, 부르키나파소",10.734900,-3.533116
+BFA:42667915B72425878561942,Koalla,Nord,"Koalla, Nord, 부르키나파소",13.030355,-2.163635
+BFA:42667915B72744177320628,Binde,Nord,"Binde, Nord, 부르키나파소",13.160096,-2.006596
+BFA:42667915B7274726255371,Bani,Centre-Ouest,"Bani, Centre-Ouest, 부르키나파소",12.012303,-2.154692
+BFA:42667915B72818753155868,Sabce,Hauts-Bassins,"Sabce, Hauts-Bassins, 부르키나파소",12.034833,-4.553952
+BFA:42667915B72890279720100,Barani,Hauts-Bassins,"Barani, Hauts-Bassins, 부르키나파소",11.186033,-5.252820
+BFA:42667915B73057308480531,Wolokonto,Sud-Ouest,"Wolokonto, Sud-Ouest, 부르키나파소",11.124801,-3.252225
+BFA:42667915B73182489812180,Komtoega,Est,"Komtoega, Est, 부르키나파소",11.846916,1.667117
+BFA:42667915B73252805782344,Niankorodougou,Sud-Ouest,"Niankorodougou, Sud-Ouest, 부르키나파소",10.728524,-3.233711
+BFA:42667915B73489989595906,Peni,Centre-Ouest,"Peni, Centre-Ouest, 부르키나파소",12.648987,-2.143404
+BFA:42667915B73770262686017,Gaongo,Est,"Gaongo, Est, 부르키나파소",13.237422,-0.207784
+BFA:42667915B74250788783894,Boromo,Est,"Boromo, Est, 부르키나파소",11.486161,0.851904
+BFA:42667915B74397844132031,Koupela,Boucle du Mouhoun,"Koupela, Boucle du Mouhoun, 부르키나파소",12.562264,-4.059147
+BFA:42667915B74536198064898,Mogtedo,Centre-Est,"Mogtedo, Centre-Est, 부르키나파소",11.747958,-0.325067
+BFA:42667915B74672538793751,Bouroum,Boucle du Mouhoun,"Bouroum, Boucle du Mouhoun, 부르키나파소",13.113001,-4.278301
+BFA:42667915B74725003828279,Barsalogo,Nord,"Barsalogo, Nord, 부르키나파소",13.976058,-2.731546
+BFA:42667915B74780748949617,Bama,Centre-Ouest,"Bama, Centre-Ouest, 부르키나파소",12.564540,-2.616103
+BFA:42667915B75048855667632,Sabou,Nord,"Sabou, Nord, 부르키나파소",13.705056,-1.905925
+BFA:42667915B76358293518012,Djigouera,Centre-Ouest,"Djigouera, Centre-Ouest, 부르키나파소",12.416967,-2.731130
+BFA:42667915B76566076780698,Boundore,Hauts-Bassins,"Boundore, Hauts-Bassins, 부르키나파소",11.260341,-3.954877
+BFA:42667915B76803017142238,Fara,Est,"Fara, Est, 부르키나파소",11.110936,0.592371
+BFA:42667915B76814279200304,Namounou,Centre-Est,"Namounou, Centre-Est, 부르키나파소",12.381852,-0.296178
+BFA:42667915B76879994711766,Gaoua,Cascades,"Gaoua, Cascades, 부르키나파소",10.418107,-5.166472
+BFA:42667915B76948873728830,Bagre,Est,"Bagre, Est, 부르키나파소",11.955338,0.492298
+BFA:42667915B76998243073437,Bekuy,Centre,"Bekuy, Centre, 부르키나파소",12.388794,-1.351110
+BFA:42667915B77079452991159,Orodara,Plateau Central,"Orodara, Plateau Central, 부르키나파소",12.673547,-1.751354
+BFA:42667915B7740320455325,Bingo,Boucle du Mouhoun,"Bingo, Boucle du Mouhoun, 부르키나파소",12.810566,-3.236755
+BFA:42667915B77638539413154,Titao,Centre-Est,"Titao, Centre-Est, 부르키나파소",11.966729,-0.266961
+BFA:42667915B77922863263343,Niabouri,Centre-Nord,"Niabouri, Centre-Nord, 부르키나파소",13.201168,-0.826723
+BFA:42667915B77983145202891,Logobou,Centre-Est,"Logobou, Centre-Est, 부르키나파소",12.119145,-0.133147
+BFA:42667915B78327039169123,Loumbila,Centre-Sud,"Loumbila, Centre-Sud, 부르키나파소",11.988430,-1.324492
+BFA:42667915B78687498330734,Yalogo,Boucle du Mouhoun,"Yalogo, Boucle du Mouhoun, 부르키나파소",13.099680,-2.955467
+BFA:42667915B79035484727943,Tensobentenga,Boucle du Mouhoun,"Tensobentenga, Boucle du Mouhoun, 부르키나파소",12.176003,-4.459568
+BFA:42667915B79304794267710,Gorgadji,Centre-Sud,"Gorgadji, Centre-Sud, 부르키나파소",11.869429,-1.092374
+BFA:42667915B7940235258220,Kaya,Nord,"Kaya, Nord, 부르키나파소",13.586669,-2.435294
+BFA:42667915B79754031825494,Oula,Centre-Ouest,"Oula, Centre-Ouest, 부르키나파소",12.296424,-2.320675
+BFA:42667915B80003266126581,Niou,Hauts-Bassins,"Niou, Hauts-Bassins, 부르키나파소",11.905070,-4.545314
+BFA:42667915B80183659134557,Komki Ipala,Sud-Ouest,"Komki Ipala, Sud-Ouest, 부르키나파소",11.155261,-3.011619
+BFA:42667915B80189041474543,Banh,Centre-Ouest,"Banh, Centre-Ouest, 부르키나파소",12.524894,-2.181875
+BFA:42667915B80387539748535,Bissiga,Est,"Bissiga, Est, 부르키나파소",11.954205,1.500064
+BFA:42667915B81305484262798,Tougan,Centre-Sud,"Tougan, Centre-Sud, 부르키나파소",11.174683,-1.153663
+BFA:42667915B81521580193531,Bieha,Centre-Nord,"Bieha, Centre-Nord, 부르키나파소",13.492452,-0.341985
+BFA:42667915B81659322834572,Pabre,Centre-Ouest,"Pabre, Centre-Ouest, 부르키나파소",11.121642,-2.485380
+BFA:42667915B82247688636930,Midebdo,Cascades,"Midebdo, Cascades, 부르키나파소",10.646883,-5.089222
+BFA:42667915B8242100010293,Gogo,Nord,"Gogo, Nord, 부르키나파소",13.201883,-2.160027
+BFA:42667915B82621716589805,Zogore,Centre,"Zogore, Centre, 부르키나파소",12.169283,-1.744651
+BFA:42667915B82622081378142,Pa,Cascades,"Pa, Cascades, 부르키나파소",10.077865,-4.780450
+BFA:42667915B82634911912220,Lalgaye,Sahel,"Lalgaye, Sahel, 부르키나파소",13.677519,0.412903
+BFA:42667915B82889546922376,Kantchari,Est,"Kantchari, Est, 부르키나파소",12.259273,0.072737
+BFA:42667915B82997639563785,Niego,Hauts-Bassins,"Niego, Hauts-Bassins, 부르키나파소",11.508450,-3.399281
+BFA:42667915B83005798717512,To,Centre-Nord,"To, Centre-Nord, 부르키나파소",13.529341,-1.038941
+BFA:42667915B83182058419329,Koudougou,Sahel,"Koudougou, Sahel, 부르키나파소",14.086386,-1.281887
+BFA:42667915B83893506914794,Bouroum Bouroum,Sud-Ouest,"Bouroum Bouroum, Sud-Ouest, 부르키나파소",10.209087,-2.975454
+BFA:42667915B84073294119523,Pobe Mengao,Hauts-Bassins,"Pobe Mengao, Hauts-Bassins, 부르키나파소",11.497393,-3.627641
+BFA:42667915B84136753399765,Samogoyiri,Plateau Central,"Samogoyiri, Plateau Central, 부르키나파소",12.791657,-1.705700
+BFA:42667915B84515171591701,Mani,Nord,"Mani, Nord, 부르키나파소",12.917101,-2.282123
+BFA:42667915B84674728348338,Guibare,Boucle du Mouhoun,"Guibare, Boucle du Mouhoun, 부르키나파소",12.791366,-3.821737
+BFA:42667915B85111587488175,Koubri,Boucle du Mouhoun,"Koubri, Boucle du Mouhoun, 부르키나파소",11.429780,-2.727546
+BFA:42667915B85180471375686,Banfora,Centre-Ouest,"Banfora, Centre-Ouest, 부르키나파소",11.172644,-1.767379
+BFA:42667915B85201351425189,Komsilga,Sud-Ouest,"Komsilga, Sud-Ouest, 부르키나파소",11.113482,-2.883019
+BFA:42667915B85535484850545,Thion,Centre-Nord,"Thion, Centre-Nord, 부르키나파소",12.686284,-0.531365
+BFA:42667915B85565284481027,Ourgou-Manga,Centre-Sud,"Ourgou-Manga, Centre-Sud, 부르키나파소",12.036988,-1.579372
+BFA:42667915B85612682666659,Koussouka,Centre,"Koussouka, Centre, 부르키나파소",12.222839,-1.271813
+BFA:42667915B85704054184665,Tambarga,Plateau Central,"Tambarga, Plateau Central, 부르키나파소",12.795118,-1.846965
+BFA:42667915B85975889435053,Tankogounadie,Centre-Sud,"Tankogounadie, Centre-Sud, 부르키나파소",11.646411,-1.048265
+BFA:42667915B86062149942811,Douroula,Hauts-Bassins,"Douroula, Hauts-Bassins, 부르키나파소",11.531256,-5.153687
+BFA:42667915B86111811235791,Leo,Centre-Nord,"Leo, Centre-Nord, 부르키나파소",13.681800,-0.622329
+BFA:42667915B86323840923551,Ouri,Centre-Est,"Ouri, Centre-Est, 부르키나파소",11.293437,-0.293260
+BFA:42667915B86657383160616,Diebougou,Centre-Est,"Diebougou, Centre-Est, 부르키나파소",11.673954,-0.701775
+BFA:42667915B86686462191722,Bomborokui,Sahel,"Bomborokui, Sahel, 부르키나파소",13.368593,0.976259
+BFA:42667915B87375847842504,Ziniare,Centre-Ouest,"Ziniare, Centre-Ouest, 부르키나파소",12.186706,-2.284030
+BFA:42667915B87927741253246,Gassan,Hauts-Bassins,"Gassan, Hauts-Bassins, 부르키나파소",11.026141,-4.781324
+BFA:42667915B88004196099732,Boudry,Plateau Central,"Boudry, Plateau Central, 부르키나파소",12.049269,-0.753606
+BFA:42667915B88006075574680,Di,Centre-Est,"Di, Centre-Est, 부르키나파소",11.179586,-0.573234
+BFA:42667915B88010879040784,Gao,Sahel,"Gao, Sahel, 부르키나파소",13.847347,-1.164921
+BFA:42667915B88112580346913,Kassoum,Centre-Sud,"Kassoum, Centre-Sud, 부르키나파소",11.071050,-0.766277
+BFA:42667915B88929404731058,Rouko,Boucle du Mouhoun,"Rouko, Boucle du Mouhoun, 부르키나파소",11.903792,-4.356933
+BFA:42667915B88987829326975,Tiefora,Sud-Ouest,"Tiefora, Sud-Ouest, 부르키나파소",10.613057,-3.047713
+BFA:42667915B89104407583198,Garango,Est,"Garango, Est, 부르키나파소",11.741336,1.519968
+BFA:42667915B89320381776124,Tikare,Boucle du Mouhoun,"Tikare, Boucle du Mouhoun, 부르키나파소",13.125043,-3.757269
+BFA:42667915B89594199566634,Botou,Nord,"Botou, Nord, 부르키나파소",12.863050,-2.454668
+BFA:42667915B89791623602528,Nandiala,Sahel,"Nandiala, Sahel, 부르키나파소",14.156352,-1.617555
+BFA:42667915B90056611705464,Safane,Hauts-Bassins,"Safane, Hauts-Bassins, 부르키나파소",11.256781,-4.662344
+BFA:42667915B9007594153168,Zimtenga,Boucle du Mouhoun,"Zimtenga, Boucle du Mouhoun, 부르키나파소",13.165260,-3.389499
+BFA:42667915B90242579498040,Kpere,Cascades,"Kpere, Cascades, 부르키나파소",10.759765,-4.723753
+BFA:42667915B90276209520542,Bartiebougou,Est,"Bartiebougou, Est, 부르키나파소",12.724866,-0.059031
+BFA:42667915B90517313724349,Bougnounou,Centre-Nord,"Bougnounou, Centre-Nord, 부르키나파소",13.469676,-1.300656
+BFA:42667915B90803654003688,Oronkua,Hauts-Bassins,"Oronkua, Hauts-Bassins, 부르키나파소",10.941971,-3.908889
+BFA:42667915B91074558581991,Solenzo,Boucle du Mouhoun,"Solenzo, Boucle du Mouhoun, 부르키나파소",12.541371,-4.331886
+BFA:42667915B91212975228970,Diapangou,Centre-Nord,"Diapangou, Centre-Nord, 부르키나파소",12.710718,-0.891047
+BFA:42667915B9142615721330,Kogo,Centre-Est,"Kogo, Centre-Est, 부르키나파소",11.680115,0.200938
+BFA:42667915B92875765948445,Pella,Nord,"Pella, Nord, 부르키나파소",13.856826,-2.085475
+BFA:42667915B93427522641761,Bourasso,Sahel,"Bourasso, Sahel, 부르키나파소",14.682817,0.090517
+BFA:42667915B93671125101245,Karangasso-Vigue,Centre-Est,"Karangasso-Vigue, Centre-Est, 부르키나파소",12.416015,-0.502467
+BFA:42667915B93680604687354,Rambo,Centre-Ouest,"Rambo, Centre-Ouest, 부르키나파소",12.201880,-2.668764
+BFA:42667915B94005895949338,Djibasso,Cascades,"Djibasso, Cascades, 부르키나파소",10.412367,-5.005964
+BFA:42667915B94041554607665,Kayan,Boucle du Mouhoun,"Kayan, Boucle du Mouhoun, 부르키나파소",12.255475,-3.013464
+BFA:42667915B94418441220907,Koloko,Boucle du Mouhoun,"Koloko, Boucle du Mouhoun, 부르키나파소",12.122733,-3.236104
+BFA:42667915B94439127817016,Bagare,Centre-Est,"Bagare, Centre-Est, 부르키나파소",12.167961,-0.213802
+BFA:42667915B9480630069358,Foutouri,Plateau Central,"Foutouri, Plateau Central, 부르키나파소",12.751357,-1.279567
+BFA:42667915B94917626590271,Dano,Centre-Est,"Dano, Centre-Est, 부르키나파소",11.177076,0.152959
+BFA:42667915B95084256654356,Legmoin,Cascades,"Legmoin, Cascades, 부르키나파소",10.704367,-5.001197
+BFA:42667915B95539329314404,Kona,Hauts-Bassins,"Kona, Hauts-Bassins, 부르키나파소",11.825174,-4.891511
+BFA:42667915B96055639382275,Founzan,Plateau Central,"Founzan, Plateau Central, 부르키나파소",12.410616,-1.892307
+BFA:42667915B96133219962432,Dalo,Centre-Nord,"Dalo, Centre-Nord, 부르키나파소",13.675402,-1.196289
+BFA:42667915B96200275035101,Yaho,Sud-Ouest,"Yaho, Sud-Ouest, 부르키나파소",9.581380,-2.829336
+BFA:42667915B96352473222310,Kirsi,Centre-Ouest,"Kirsi, Centre-Ouest, 부르키나파소",12.456673,-2.324271
+BFA:42667915B96474046227229,Kando,Boucle du Mouhoun,"Kando, Boucle du Mouhoun, 부르키나파소",12.861940,-4.146961
+BFA:42667915B96864216443466,Boulsa,Boucle du Mouhoun,"Boulsa, Boucle du Mouhoun, 부르키나파소",12.845945,-3.508635
+BFA:42667915B97023064152667,Yonde,Cascades,"Yonde, Cascades, 부르키나파소",10.828260,-4.902209
+BFA:42667915B9721963258644,Tcheriba,Hauts-Bassins,"Tcheriba, Hauts-Bassins, 부르키나파소",11.168093,-4.921752
+BFA:42667915B97475198310550,Gossina,Hauts-Bassins,"Gossina, Hauts-Bassins, 부르키나파소",10.982650,-4.973691
+BFA:42667915B97751491466239,Soudougui,Hauts-Bassins,"Soudougui, Hauts-Bassins, 부르키나파소",10.894526,-4.343713
+BFA:42667915B97924186854898,Nagreongo,Centre-Sud,"Nagreongo, Centre-Sud, 부르키나파소",11.908515,-1.472439
+BFA:42667915B98542081713377,Dapelogo,Centre-Sud,"Dapelogo, Centre-Sud, 부르키나파소",12.021037,-1.077679
+BFA:42667915B98587099963865,Manga,Est,"Manga, Est, 부르키나파소",12.938910,-0.044620
+BFA:42667915B98611440136422,Baraboule,Centre-Ouest,"Baraboule, Centre-Ouest, 부르키나파소",11.825389,-2.357676
+BFA:42667915B98787252831424,Balave,Sahel,"Balave, Sahel, 부르키나파소",14.935018,-0.368614
+BFA:42667915B99493916592251,Koti,Centre-Ouest,"Koti, Centre-Ouest, 부르키나파소",12.548019,-1.889233
+BFA:42667915B99666185472896,Kyon,Sahel,"Kyon, Sahel, 부르키나파소",13.991765,-0.449920
+BFA:42667915B99793325353430,Toece,Centre-Nord,"Toece, Centre-Nord, 부르키나파소",12.949903,-1.086686

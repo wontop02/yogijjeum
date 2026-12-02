@@ -2,6 +2,7 @@ package com.yogijjeum.puzzle;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.yogijjeum.mode.GameMode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -19,7 +20,7 @@ class PuzzleCalendarTest {
         PuzzleCalendar calendar = at("2026-12-02T03:00:00Z");
 
         assertThat(calendar.today()).isEqualTo(LocalDate.of(2026, 12, 2));
-        assertThat(calendar.puzzleNumber(calendar.today())).isEqualTo(1);
+        assertThat(calendar.puzzleNumber(GameMode.DONG, calendar.today())).isEqualTo(1);
     }
 
     @Test
@@ -27,7 +28,7 @@ class PuzzleCalendarTest {
         PuzzleCalendar before = at("2026-12-02T14:59:59Z"); // KST 23:59:59
         PuzzleCalendar after = at("2026-12-02T15:00:00Z");  // KST 다음날 00:00
 
-        assertThat(before.puzzleNumber(before.today())).isEqualTo(1);
-        assertThat(after.puzzleNumber(after.today())).isEqualTo(2);
+        assertThat(before.puzzleNumber(GameMode.DONG, before.today())).isEqualTo(1);
+        assertThat(after.puzzleNumber(GameMode.DONG, after.today())).isEqualTo(2);
     }
 }

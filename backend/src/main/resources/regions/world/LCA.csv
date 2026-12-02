@@ -1,0 +1,548 @@
+code,name,area_name,full_name,lat,lng
+LCA:8701671B10053189367937,New Village,Micoud,"New Village, Micoud, 세인트루시아",13.824206,-60.900247
+LCA:8701671B10070089345452,Banannes Bay,,"Banannes Bay, 세인트루시아",14.010676,-61.000037
+LCA:8701671B1025448555952,Despinoze,Dennery,"Despinoze, Dennery, 세인트루시아",13.949418,-60.911315
+LCA:8701671B10526359848248,Faux A Chaud,Castries,"Faux A Chaud, Castries, 세인트루시아",14.008813,-60.995444
+LCA:8701671B10607749601803,George Charles Boulevard,Castries,"George Charles Boulevard, Castries, 세인트루시아",14.005242,-60.986393
+LCA:8701671B10713626030510,Cap Estate/Saddle Back,Gros Islet,"Cap Estate/Saddle Back, Gros Islet, 세인트루시아",14.101175,-60.942192
+LCA:8701671B10801688655736,Grande Riviere/Postlewaithe,Gros Islet,"Grande Riviere/Postlewaithe, Gros Islet, 세인트루시아",14.042671,-60.951453
+LCA:8701671B10960716544692,Pomme,Vieux Fort,"Pomme, Vieux Fort, 세인트루시아",13.757976,-60.980939
+LCA:8701671B11157561333534,Coubaril Estate,Soufrière,"Coubaril Estate, Soufrière, 세인트루시아",13.847129,-61.054831
+LCA:8701671B11332589204327,Morne Rouge/Marc,Castries,"Morne Rouge/Marc, Castries, 세인트루시아",13.958731,-60.969481
+LCA:8701671B11486827062004,Morne La Croix,Soufrière,"Morne La Croix, Soufrière, 세인트루시아",13.818078,-61.061520
+LCA:8701671B11506413614658,Union Terrace,Gros Islet,"Union Terrace, Gros Islet, 세인트루시아",14.026798,-60.955650
+LCA:8701671B11621920628841,Anse La Verdue,Canaries,"Anse La Verdue, Canaries, 세인트루시아",13.909795,-61.047866
+LCA:8701671B11660104738059,Trou Cochon/Marc,Castries,"Trou Cochon/Marc, Castries, 세인트루시아",13.942178,-60.962013
+LCA:8701671B1177875671821,Belmont,Dennery,"Belmont, Dennery, 세인트루시아",13.950331,-60.932376
+LCA:8701671B12100696846936,Balata,Gros Islet,"Balata, Gros Islet, 세인트루시아",14.015523,-60.951341
+LCA:8701671B12183972503150,Mongiraud,Gros Islet,"Mongiraud, Gros Islet, 세인트루시아",14.063946,-60.956129
+LCA:8701671B12184767464675,L'Union,Micoud,"L'Union, Micoud, 세인트루시아",13.876602,-60.901027
+LCA:8701671B12563091717165,Jean Baptiste,Anse la Raya,"Jean Baptiste, Anse la Raya, 세인트루시아",13.947064,-61.016174
+LCA:8701671B12567928056648,Choc,Castries,"Choc, Castries, 세인트루시아",14.031016,-60.976549
+LCA:8701671B12581562971222,Soufriere Estate,Soufrière,"Soufriere Estate, Soufrière, 세인트루시아",13.851654,-61.053833
+LCA:8701671B12736855691443,La Croix,Micoud,"La Croix, Micoud, 세인트루시아",13.873966,-60.901612
+LCA:8701671B12936296158000,Deglos,Castries,"Deglos, Castries, 세인트루시아",13.977214,-60.973180
+LCA:8701671B12954312315710,La Croix Maingot,Castries,"La Croix Maingot, Castries, 세인트루시아",13.965196,-61.005074
+LCA:8701671B13263124861718,Bissee,Castries,"Bissee, Castries, 세인트루시아",14.022938,-60.975159
+LCA:8701671B13319398950854,Union Vale,Soufrière,"Union Vale, Soufrière, 세인트루시아",13.811450,-61.056980
+LCA:8701671B134536261517,Lamaze,Choiseul,"Lamaze, Choiseul, 세인트루시아",13.806542,-61.018978
+LCA:8701671B13502438451250,Garrand,Gros Islet,"Garrand, Gros Islet, 세인트루시아",14.004648,-60.932377
+LCA:8701671B13742843200127,Reduit Orchard,Gros Islet,"Reduit Orchard, Gros Islet, 세인트루시아",14.066207,-60.953375
+LCA:8701671B13840593777950,Cap Estate/Golf Park,Gros Islet,"Cap Estate/Golf Park, Gros Islet, 세인트루시아",14.100345,-60.937179
+LCA:8701671B1385498050924,Grande Riviere/Piat,Gros Islet,"Grande Riviere/Piat, Gros Islet, 세인트루시아",14.040017,-60.943283
+LCA:8701671B14194395113255,Cantonement,Vieux Fort,"Cantonement, Vieux Fort, 세인트루시아",13.755774,-60.976153
+LCA:8701671B1426599605087,Kennedy Highway,Laborie,"Kennedy Highway, Laborie, 세인트루시아",13.753517,-60.995612
+LCA:8701671B14589117854765,En Mango,Micoud,"En Mango, Micoud, 세인트루시아",13.799212,-60.925213
+LCA:8701671B14688938630280,Victoria,Choiseul,"Victoria, Choiseul, 세인트루시아",13.810948,-61.039371
+LCA:8701671B14864913892073,La Pelle,Dennery,"La Pelle, Dennery, 세인트루시아",13.940845,-60.905844
+LCA:8701671B14881348545468,New Village,Castries,"New Village, Castries, 세인트루시아",14.011045,-60.984712
+LCA:8701671B14942759406503,Zenon,Soufrière,"Zenon, Soufrière, 세인트루시아",13.859692,-61.034215
+LCA:8701671B15123648543538,Raillon Road,Micoud,"Raillon Road, Micoud, 세인트루시아",13.870472,-60.933583
+LCA:8701671B15632424418996,Belle Vue,Gros Islet,"Belle Vue, Gros Islet, 세인트루시아",14.085516,-60.943470
+LCA:8701671B16128625192304,Mal Maison,Soufrière,"Mal Maison, Soufrière, 세인트루시아",13.873747,-61.048052
+LCA:8701671B16268299103818,Ti Riviere,Micoud,"Ti Riviere, Micoud, 세인트루시아",13.831395,-60.937741
+LCA:8701671B16290064127769,Morne Gomier,Laborie,"Morne Gomier, Laborie, 세인트루시아",13.764803,-60.995357
+LCA:8701671B16318499791123,Bois Joli,Dennery,"Bois Joli, Dennery, 세인트루시아",13.920472,-60.912259
+LCA:8701671B16711141632325,Hospital Road,Castries,"Hospital Road, Castries, 세인트루시아",14.008808,-60.998552
+LCA:8701671B17247241487473,Dupre,Choiseul,"Dupre, Choiseul, 세인트루시아",13.794688,-61.029170
+LCA:8701671B17247677679787,Chassin/Babonneau,Gros Islet,"Chassin/Babonneau, Gros Islet, 세인트루시아",13.991349,-60.921938
+LCA:8701671B17450854784889,Barnard Hill,Castries,"Barnard Hill, Castries, 세인트루시아",14.014279,-60.989172
+LCA:8701671B17506768267168,Roblot,Choiseul,"Roblot, Choiseul, 세인트루시아",13.803140,-61.022698
+LCA:8701671B17924499339223,Praslin,Micoud,"Praslin, Micoud, 세인트루시아",13.884831,-60.896698
+LCA:8701671B17958091241974,Joyeux,Vieux Fort,"Joyeux, Vieux Fort, 세인트루시아",13.783295,-60.960713
+LCA:8701671B18019835911399,Mount Erole,Micoud,"Mount Erole, Micoud, 세인트루시아",13.859992,-60.911221
+LCA:8701671B18221439700807,Descolons,Soufrière,"Descolons, Soufrière, 세인트루시아",13.862974,-61.025214
+LCA:8701671B18283500133998,Terre Blanche,Soufrière,"Terre Blanche, Soufrière, 세인트루시아",13.842914,-61.050768
+LCA:8701671B18356236998563,Etangs,Soufrière,"Etangs, Soufrière, 세인트루시아",13.818998,-61.041582
+LCA:8701671B18613428350032,Gomier,Micoud,"Gomier, Micoud, 세인트루시아",13.814057,-60.951565
+LCA:8701671B18648215649765,Almondale,Castries,"Almondale, Castries, 세인트루시아",14.018759,-60.961913
+LCA:8701671B1865604971664,Union,Castries,"Union, Castries, 세인트루시아",14.029571,-60.964404
+LCA:8701671B18704050053031,St Lawrence,Anse la Raya,"St Lawrence, Anse la Raya, 세인트루시아",13.938773,-61.025899
+LCA:8701671B18948997599977,Banse,Laborie,"Banse, Laborie, 세인트루시아",13.791957,-60.992776
+LCA:8701671B19142540356259,Esperance,Vieux Fort,"Esperance, Vieux Fort, 세인트루시아",13.788312,-60.960673
+LCA:8701671B19150990882958,Errard,Dennery,"Errard, Dennery, 세인트루시아",13.892531,-60.935694
+LCA:8701671B19228970825308,Morne Lezard Estate,Laborie,"Morne Lezard Estate, Laborie, 세인트루시아",13.777244,-61.025495
+LCA:8701671B19273401931572,Tourat/Soucis,Castries,"Tourat/Soucis, Castries, 세인트루시아",13.973619,-60.997912
+LCA:8701671B19367701502123,Cenac,Soufrière,"Cenac, Soufrière, 세인트루시아",13.872384,-61.042946
+LCA:8701671B19465815393412,Beane Field,Vieux Fort,"Beane Field, Vieux Fort, 세인트루시아",13.739732,-60.947585
+LCA:8701671B19516927692390,Belle Plain,Soufrière,"Belle Plain, Soufrière, 세인트루시아",13.827401,-61.030099
+LCA:8701671B19884465022303,Village,Laborie,"Village, Laborie, 세인트루시아",13.749845,-60.994215
+LCA:8701671B1991093639025,Fond Berange,Laborie,"Fond Berange, Laborie, 세인트루시아",13.782288,-61.003856
+LCA:8701671B20173506314249,Dennery By Pass/Rocky Lane,Dennery,"Dennery By Pass/Rocky Lane, Dennery, 세인트루시아",13.913899,-60.899738
+LCA:8701671B20457253682512,Canelles,Micoud,"Canelles, Micoud, 세인트루시아",13.785118,-60.917913
+LCA:8701671B2050901299754,Marisule/Top Of The World,Gros Islet,"Marisule/Top Of The World, Gros Islet, 세인트루시아",14.044185,-60.967117
+LCA:8701671B20776144053651,Martin,Choiseul,"Martin, Choiseul, 세인트루시아",13.789546,-61.045408
+LCA:8701671B20786089058501,Marisule/Top Of The World/Belle Ville,Gros Islet,"Marisule/Top Of The World/Belle Ville, Gros Islet, 세인트루시아",14.043849,-60.966186
+LCA:8701671B20822148324962,La Toc,Castries,"La Toc, Castries, 세인트루시아",14.008533,-61.003780
+LCA:8701671B2095740790766,Cap Estate/Anse Du Cap,Gros Islet,"Cap Estate/Anse Du Cap, Gros Islet, 세인트루시아",14.102313,-60.945085
+LCA:8701671B21062082038543,Monier,Gros Islet,"Monier, Gros Islet, 세인트루시아",14.030363,-60.940804
+LCA:8701671B21269769416552,Raveneau,Choiseul,"Raveneau, Choiseul, 세인트루시아",13.810448,-61.046236
+LCA:8701671B21443736840155,Plateau,Gros Islet,"Plateau, Gros Islet, 세인트루시아",14.026382,-60.934743
+LCA:8701671B21751079889511,Coolie Town,Micoud,"Coolie Town, Micoud, 세인트루시아",13.853224,-60.912197
+LCA:8701671B21993534180379,Barre St Joseph,Castries,"Barre St Joseph, Castries, 세인트루시아",13.972575,-61.017746
+LCA:8701671B22058673565731,Olibo,Laborie,"Olibo, Laborie, 세인트루시아",13.776788,-60.999403
+LCA:8701671B22157937027856,Rabot,Soufrière,"Rabot, Soufrière, 세인트루시아",13.834507,-61.045259
+LCA:8701671B22263392934776,Tou Cochon,Micoud,"Tou Cochon, Micoud, 세인트루시아",13.821548,-60.947005
+LCA:8701671B22615930928090,La Pansee,Castries,"La Pansee, Castries, 세인트루시아",14.013641,-60.981975
+LCA:8701671B22929774804888,Warwick/Daban,Laborie,"Warwick/Daban, Laborie, 세인트루시아",13.811415,-61.000795
+LCA:8701671B23364700154190,Mongouge,Choiseul,"Mongouge, Choiseul, 세인트루시아",13.802709,-61.045317
+LCA:8701671B23372433445877,Cap Estate,Gros Islet,"Cap Estate, Gros Islet, 세인트루시아",14.094495,-60.936761
+LCA:8701671B23391099181160,Baron'S Drive/Coin De L'Anse,Soufrière,"Baron'S Drive/Coin De L'Anse, Soufrière, 세인트루시아",13.851647,-61.059585
+LCA:8701671B2341246797828,Christian Hill,Choiseul,"Christian Hill, Choiseul, 세인트루시아",13.773833,-61.047251
+LCA:8701671B23608310651096,Monchy/La Retraite,Gros Islet,"Monchy/La Retraite, Gros Islet, 세인트루시아",14.064507,-60.945664
+LCA:8701671B23610017259246,Lombard,Micoud,"Lombard, Micoud, 세인트루시아",13.857995,-60.915482
+LCA:8701671B23690641916416,Patterson'S Gap,Castries,"Patterson'S Gap, Castries, 세인트루시아",14.006541,-60.984690
+LCA:8701671B2397405829195,Hewanorra Orchard,Vieux Fort,"Hewanorra Orchard, Vieux Fort, 세인트루시아",13.744702,-60.972788
+LCA:8701671B23998662762063,La Caye,Dennery,"La Caye, Dennery, 세인트루시아",13.933447,-60.905195
+LCA:8701671B24039630787071,Mine',Micoud,"Mine', Micoud, 세인트루시아",13.873710,-60.909099
+LCA:8701671B24321034687398,Mandele,Dennery,"Mandele, Dennery, 세인트루시아",13.895540,-60.887004
+LCA:8701671B24452545338403,St Phillip,Soufrière,"St Phillip, Soufrière, 세인트루시아",13.845071,-61.026910
+LCA:8701671B2449694797689,Fond Bernier,Soufrière,"Fond Bernier, Soufrière, 세인트루시아",13.858681,-61.059842
+LCA:8701671B24659660179823,John Compton Highway,Castries,"John Compton Highway, Castries, 세인트루시아",14.019596,-60.988941
+LCA:8701671B250084574474,Morne Dudon,Castries,"Morne Dudon, Castries, 세인트루시아",14.011115,-60.971433
+LCA:8701671B25026940525342,Annus,Laborie,"Annus, Laborie, 세인트루시아",13.774701,-61.005100
+LCA:8701671B25390904232189,Belle Vue Estate,Gros Islet,"Belle Vue Estate, Gros Islet, 세인트루시아",14.088487,-60.946528
+LCA:8701671B25474950387418,Patience,Micoud,"Patience, Micoud, 세인트루시아",13.850058,-60.908767
+LCA:8701671B255319431107,Yorke Hill,Castries,"Yorke Hill, Castries, 세인트루시아",14.016982,-60.979220
+LCA:8701671B2564147185651,Sand De Feu,Castries,"Sand De Feu, Castries, 세인트루시아",13.927831,-60.980341
+LCA:8701671B2567370595513,Derniere Riviere/Fond Petit,Dennery,"Derniere Riviere/Fond Petit, Dennery, 세인트루시아",13.966184,-60.929884
+LCA:8701671B2571810219289,Diamond/Diamond Estate,Soufrière,"Diamond/Diamond Estate, Soufrière, 세인트루시아",13.852147,-61.043360
+LCA:8701671B25756031943387,Belle Vue,Vieux Fort,"Belle Vue, Vieux Fort, 세인트루시아",13.792309,-60.954196
+LCA:8701671B25758314350266,Pavee,Castries,"Pavee, Castries, 세인트루시아",14.003106,-60.991919
+LCA:8701671B2612636818679,Bordelais,Dennery,"Bordelais, Dennery, 세인트루시아",13.895585,-60.900717
+LCA:8701671B26165957358131,Reunion,Choiseul,"Reunion, Choiseul, 세인트루시아",13.778738,-61.045284
+LCA:8701671B26229529558045,Palmiste Estate,Micoud,"Palmiste Estate, Micoud, 세인트루시아",13.854217,-60.959786
+LCA:8701671B26291709137074,Toraille,Soufrière,"Toraille, Soufrière, 세인트루시아",13.857352,-61.032694
+LCA:8701671B26446113405700,Gros Islet/Edge Water,Gros Islet,"Gros Islet/Edge Water, Gros Islet, 세인트루시아",14.079190,-60.949570
+LCA:8701671B26596683393313,Bosquet D'Or,Dennery,"Bosquet D'Or, Dennery, 세인트루시아",13.928697,-60.911001
+LCA:8701671B26752019642149,Monchy/Cletus Village,Gros Islet,"Monchy/Cletus Village, Gros Islet, 세인트루시아",14.051130,-60.922223
+LCA:8701671B26789831471183,Belair,Castries,"Belair, Castries, 세인트루시아",13.952833,-60.996957
+LCA:8701671B26801747706600,Belle Vue,Choiseul,"Belle Vue, Choiseul, 세인트루시아",13.805329,-61.035595
+LCA:8701671B26894832040288,Au Tabor,Anse la Raya,"Au Tabor, Anse la Raya, 세인트루시아",13.945535,-61.039813
+LCA:8701671B26969099511197,Motete,Choiseul,"Motete, Choiseul, 세인트루시아",13.813295,-61.023317
+LCA:8701671B27711066452280,Ti Rocher,Micoud,"Ti Rocher, Micoud, 세인트루시아",13.817450,-60.927926
+LCA:8701671B28049445861870,Chateau Belair,Soufrière,"Chateau Belair, Soufrière, 세인트루시아",13.818495,-61.053738
+LCA:8701671B28120595422367,Morne Road,Castries,"Morne Road, Castries, 세인트루시아",14.005961,-60.995423
+LCA:8701671B28263897430178,Industry,Choiseul,"Industry, Choiseul, 세인트루시아",13.791701,-61.060814
+LCA:8701671B28478396095564,Escap,Micoud,"Escap, Micoud, 세인트루시아",13.830664,-60.899382
+LCA:8701671B29376048072153,Dacretin,Choiseul,"Dacretin, Choiseul, 세인트루시아",13.796322,-61.035685
+LCA:8701671B29380756423502,Tete Morne,Laborie,"Tete Morne, Laborie, 세인트루시아",13.761538,-61.033800
+LCA:8701671B30216430122169,Durandeau,Anse la Raya,"Durandeau, Anse la Raya, 세인트루시아",13.924171,-60.994177
+LCA:8701671B30275732730591,Gros Islet Town,Gros Islet,"Gros Islet Town, Gros Islet, 세인트루시아",14.081083,-60.952880
+LCA:8701671B30362315223491,Entrepot,Castries,"Entrepot, Castries, 세인트루시아",13.999847,-60.979296
+LCA:8701671B30671419360126,Thamazo,Dennery,"Thamazo, Dennery, 세인트루시아",13.932492,-60.947219
+LCA:8701671B30970661206572,Balca,Laborie,"Balca, Laborie, 세인트루시아",13.771551,-61.023336
+LCA:8701671B31053612499035,Morne Cayenne,Vieux Fort,"Morne Cayenne, Vieux Fort, 세인트루시아",13.784183,-60.954909
+LCA:8701671B31198157043754,Portalese,Choiseul,"Portalese, Choiseul, 세인트루시아",13.780251,-61.053472
+LCA:8701671B31339536458012,Maynard Hill,Castries,"Maynard Hill, Castries, 세인트루시아",14.003507,-60.989463
+LCA:8701671B31446207074709,La Courville,Micoud,"La Courville, Micoud, 세인트루시아",13.810262,-60.926364
+LCA:8701671B31536824051324,Bruceville/Shanty Town,Vieux Fort,"Bruceville/Shanty Town, Vieux Fort, 세인트루시아",13.726031,-60.948905
+LCA:8701671B31601381418998,Conway,Castries,"Conway, Castries, 세인트루시아",14.013949,-60.990417
+LCA:8701671B31799938456205,Bois D'Inde,Soufrière,"Bois D'Inde, Soufrière, 세인트루시아",13.836178,-61.034830
+LCA:8701671B32126440612749,Bois Canot,Micoud,"Bois Canot, Micoud, 세인트루시아",13.839913,-60.932566
+LCA:8701671B32276542748639,Beyar,Laborie,"Beyar, Laborie, 세인트루시아",13.774305,-60.990412
+LCA:8701671B32439381681784,Belfond,Soufrière,"Belfond, Soufrière, 세인트루시아",13.827743,-61.042488
+LCA:8701671B32794864311067,Mon Repos,Micoud,"Mon Repos, Micoud, 세인트루시아",13.859105,-60.895382
+LCA:8701671B32853593869516,Des Barras/Cacolie,Gros Islet,"Des Barras/Cacolie, Gros Islet, 세인트루시아",14.017074,-60.901120
+LCA:8701671B32861116669136,La Pointe,Choiseul,"La Pointe, Choiseul, 세인트루시아",13.794709,-61.065097
+LCA:8701671B33386018665106,La Treille,Anse la Raya,"La Treille, Anse la Raya, 세인트루시아",13.940537,-60.997542
+LCA:8701671B33635631845794,Derierre Morne,Vieux Fort,"Derierre Morne, Vieux Fort, 세인트루시아",13.742904,-60.958772
+LCA:8701671B33750138379558,Blanchard,Micoud,"Blanchard, Micoud, 세인트루시아",13.806113,-60.946356
+LCA:8701671B33864037616544,Monchy/La Borne,Gros Islet,"Monchy/La Borne, Gros Islet, 세인트루시아",14.046688,-60.920797
+LCA:8701671B33968538338102,La Sorciere,Gros Islet,"La Sorciere, Gros Islet, 세인트루시아",13.973571,-60.900612
+LCA:8701671B34039397692989,Cap Estate/Mon Du Cap,Gros Islet,"Cap Estate/Mon Du Cap, Gros Islet, 세인트루시아",14.105372,-60.937773
+LCA:8701671B34343071784823,Perou,Castries,"Perou, Castries, 세인트루시아",13.959536,-61.007666
+LCA:8701671B34451908876457,Paix Bouche,Micoud,"Paix Bouche, Micoud, 세인트루시아",13.815451,-60.940097
+LCA:8701671B34711583072149,Beausejour/Fostin'S Development,Gros Islet,"Beausejour/Fostin'S Development, Gros Islet, 세인트루시아",14.074187,-60.929487
+LCA:8701671B34835556346125,Cresslands,Soufrière,"Cresslands, Soufrière, 세인트루시아",13.860223,-61.040622
+LCA:8701671B34935279369913,Floissac/Marc,Castries,"Floissac/Marc, Castries, 세인트루시아",13.962797,-60.958277
+LCA:8701671B35205001440787,Dennery By Pass/White Rock Gardens,Dennery,"Dennery By Pass/White Rock Gardens, Dennery, 세인트루시아",13.914244,-60.892750
+LCA:8701671B353408445184,Dubrassay,Castries,"Dubrassay, Castries, 세인트루시아",13.984087,-60.971488
+LCA:8701671B35560062727781,Village,Choiseul,"Village, Choiseul, 세인트루시아",13.774749,-61.050231
+LCA:8701671B35578223598548,Londonderry,Laborie,"Londonderry, Laborie, 세인트루시아",13.776656,-61.013668
+LCA:8701671B35754409069588,La Pointe,Dennery,"La Pointe, Dennery, 세인트루시아",13.916069,-60.890384
+LCA:8701671B35889486410430,Union/Ti Morne,Gros Islet,"Union/Ti Morne, Gros Islet, 세인트루시아",14.023504,-60.953122
+LCA:8701671B35941232442157,Bocage,Castries,"Bocage, Castries, 세인트루시아",14.002361,-60.969480
+LCA:8701671B35979662153697,Riverside Road,Soufrière,"Riverside Road, Soufrière, 세인트루시아",13.894570,-61.050005
+LCA:8701671B36300089777335,Fond Doux,Soufrière,"Fond Doux, Soufrière, 세인트루시아",13.820922,-61.049619
+LCA:8701671B3640054805688,Rock Hall,Castries,"Rock Hall, Castries, 세인트루시아",14.000295,-60.989176
+LCA:8701671B36493357542675,Derriere Lagoon,Anse la Raya,"Derriere Lagoon, Anse la Raya, 세인트루시아",13.941529,-61.019149
+LCA:8701671B37181005506912,Monchy/Vieux Sucreic/Careffe,Gros Islet,"Monchy/Vieux Sucreic/Careffe, Gros Islet, 세인트루시아",14.056954,-60.949062
+LCA:8701671B37327912911660,La Pearle,Soufrière,"La Pearle, Soufrière, 세인트루시아",13.857428,-61.048139
+LCA:8701671B37545518209863,Moule A Chique,Vieux Fort,"Moule A Chique, Vieux Fort, 세인트루시아",13.716617,-60.947704
+LCA:8701671B38188499976025,Reduit Park,Gros Islet,"Reduit Park, Gros Islet, 세인트루시아",14.066345,-60.955457
+LCA:8701671B38196244900111,En Pois Doux/Babonneau,Castries,"En Pois Doux/Babonneau, Castries, 세인트루시아",13.989202,-60.941145
+LCA:8701671B38315544372764,Bois D'Inde,Choiseul,"Bois D'Inde, Choiseul, 세인트루시아",13.804855,-61.049734
+LCA:8701671B38434288339117,Grande Riviere/Assou Canal,Gros Islet,"Grande Riviere/Assou Canal, Gros Islet, 세인트루시아",14.040456,-60.951691
+LCA:8701671B38782099046323,Galba,Micoud,"Galba, Micoud, 세인트루시아",13.836172,-60.939565
+LCA:8701671B38809130706709,Agard Lands,Castries,"Agard Lands, Castries, 세인트루시아",14.007777,-60.964117
+LCA:8701671B38837551888140,Monkey Town/Ciceron,Castries,"Monkey Town/Ciceron, Castries, 세인트루시아",13.990007,-61.004383
+LCA:8701671B39379224532007,Riche Fond/New Village,Dennery,"Riche Fond/New Village, Dennery, 세인트루시아",13.937073,-60.924545
+LCA:8701671B39771319698243,La Fargue,Choiseul,"La Fargue, Choiseul, 세인트루시아",13.771696,-61.042347
+LCA:8701671B39792436227120,Cap Estate/Upper Saline Point,Gros Islet,"Cap Estate/Upper Saline Point, Gros Islet, 세인트루시아",14.107301,-60.944320
+LCA:8701671B40211912929953,Rodney Heights,Gros Islet,"Rodney Heights, Gros Islet, 세인트루시아",14.067896,-60.949075
+LCA:8701671B40300568900689,Marc,Castries,"Marc, Castries, 세인트루시아",13.957266,-60.957402
+LCA:8701671B40321186165087,Village,Micoud,"Village, Micoud, 세인트루시아",13.819330,-60.898177
+LCA:8701671B40414621404718,Debreiul,Choiseul,"Debreiul, Choiseul, 세인트루시아",13.790506,-61.025321
+LCA:8701671B40430448784583,Tete Chemin/Millet,Anse la Raya,"Tete Chemin/Millet, Anse la Raya, 세인트루시아",13.891447,-60.997792
+LCA:8701671B40447391578275,Obrier,Vieux Fort,"Obrier, Vieux Fort, 세인트루시아",13.768623,-60.973206
+LCA:8701671B40736207737623,Dennery By Pass/Green Mountain,Dennery,"Dennery By Pass/Green Mountain, Dennery, 세인트루시아",13.911084,-60.898069
+LCA:8701671B40799965178228,Pointe Seraphine,Castries,"Pointe Seraphine, Castries, 세인트루시아",14.016439,-60.992831
+LCA:8701671B40891625905372,Village,Canaries,"Village, Canaries, 세인트루시아",13.906737,-61.064194
+LCA:8701671B41249245584298,Carierre,Vieux Fort,"Carierre, Vieux Fort, 세인트루시아",13.783416,-60.964124
+LCA:8701671B41472866915589,Le Riche,Choiseul,"Le Riche, Choiseul, 세인트루시아",13.783991,-61.048563
+LCA:8701671B41529666733093,Pearts Gap,Castries,"Pearts Gap, Castries, 세인트루시아",14.010420,-60.985908
+LCA:8701671B41674368745419,Morne Citon,Gros Islet,"Morne Citon, Gros Islet, 세인트루시아",14.030453,-60.928154
+LCA:8701671B41782818655170,Massade,Gros Islet,"Massade, Gros Islet, 세인트루시아",14.083131,-60.948914
+LCA:8701671B42420673442147,Lumiere,Dennery,"Lumiere, Dennery, 세인트루시아",13.939448,-60.889108
+LCA:8701671B4251285469436,Grande Riviere/En Leur Morne/Discompere,Dennery,"Grande Riviere/En Leur Morne/Discompere, Dennery, 세인트루시아",13.932565,-60.934422
+LCA:8701671B42521441086623,Cedars/Chu Tigre,Choiseul,"Cedars/Chu Tigre, Choiseul, 세인트루시아",13.769986,-61.047247
+LCA:8701671B42547396516194,Marquis Estate,Gros Islet,"Marquis Estate, Gros Islet, 세인트루시아",14.029519,-60.907288
+LCA:8701671B42639255298272,Village,Anse la Raya,"Village, Anse la Raya, 세인트루시아",13.939584,-61.041188
+LCA:8701671B42677537488502,Boguis/Desa Blond,Gros Islet,"Boguis/Desa Blond, Gros Islet, 세인트루시아",14.011756,-60.927033
+LCA:8701671B42772891330913,Carellie,Castries,"Carellie, Castries, 세인트루시아",14.019328,-60.968626
+LCA:8701671B42907640167452,Esperance,Soufrière,"Esperance, Soufrière, 세인트루시아",13.845040,-61.036347
+LCA:8701671B42961858888115,Migny,Soufrière,"Migny, Soufrière, 세인트루시아",13.841818,-61.017766
+LCA:8701671B43089055128677,Vige',Micoud,"Vige', Micoud, 세인트루시아",13.787061,-60.935128
+LCA:8701671B43129052292298,Saltibus,Laborie,"Saltibus, Laborie, 세인트루시아",13.810650,-61.010151
+LCA:8701671B43134404703092,Caye Manje',Gros Islet,"Caye Manje', Gros Islet, 세인트루시아",14.066634,-60.935676
+LCA:8701671B431817219608,San Souci,Castries,"San Souci, Castries, 세인트루시아",14.016687,-60.989622
+LCA:8701671B43196595047489,Dubonaire,Dennery,"Dubonaire, Dennery, 세인트루시아",13.928459,-60.922987
+LCA:8701671B43516735791505,Anse Chastanet,Soufrière,"Anse Chastanet, Soufrière, 세인트루시아",13.864125,-61.070219
+LCA:8701671B44154359269961,Dame De Traversay,Anse la Raya,"Dame De Traversay, Anse la Raya, 세인트루시아",13.918095,-60.987937
+LCA:8701671B44259561788806,La Haut,Micoud,"La Haut, Micoud, 세인트루시아",13.859156,-60.907226
+LCA:8701671B44376877134949,Fond Sabot,Vieux Fort,"Fond Sabot, Vieux Fort, 세인트루시아",13.777461,-60.955624
+LCA:8701671B44431410980873,Grande Riviere/White Rock,Gros Islet,"Grande Riviere/White Rock, Gros Islet, 세인트루시아",14.036788,-60.954836
+LCA:8701671B44468241471992,Crownlands/Marc,Castries,"Crownlands/Marc, Castries, 세인트루시아",13.951919,-60.970804
+LCA:8701671B44976535093209,City,Castries,"City, Castries, 세인트루시아",14.009467,-60.989906
+LCA:8701671B45029066757980,Grande Riviere/Funier,Dennery,"Grande Riviere/Funier, Dennery, 세인트루시아",13.932490,-60.933086
+LCA:8701671B45251476998803,Industrial Estate,Vieux Fort,"Industrial Estate, Vieux Fort, 세인트루시아",13.740988,-60.973574
+LCA:8701671B45291890821133,Forest Reserve,Gros Islet,"Forest Reserve, Gros Islet, 세인트루시아",13.977721,-60.931382
+LCA:8701671B45365250149949,Piaye,Laborie,"Piaye, Laborie, 세인트루시아",13.756772,-61.022513
+LCA:8701671B45853929817808,Carriere,Micoud,"Carriere, Micoud, 세인트루시아",13.835967,-60.945405
+LCA:8701671B45858620723076,Dugard,Choiseul,"Dugard, Choiseul, 세인트루시아",13.804059,-61.028221
+LCA:8701671B45915520468586,Pelouze,Micoud,"Pelouze, Micoud, 세인트루시아",13.878111,-60.917259
+LCA:8701671B45925024878482,Chase Gardens,Castries,"Chase Gardens, Castries, 세인트루시아",14.014810,-60.974453
+LCA:8701671B45952926697202,La Resource,Vieux Fort,"La Resource, Vieux Fort, 세인트루시아",13.748299,-60.962449
+LCA:8701671B45979799747328,Louvet,Dennery,"Louvet, Dennery, 세인트루시아",13.959173,-60.887465
+LCA:8701671B46031998027021,Delaide,Dennery,"Delaide, Dennery, 세인트루시아",13.930285,-60.904648
+LCA:8701671B46064896130461,Monchy/Lafeuille,Gros Islet,"Monchy/Lafeuille, Gros Islet, 세인트루시아",14.060556,-60.941048
+LCA:8701671B46237577852216,Morne Vient,Micoud,"Morne Vient, Micoud, 세인트루시아",13.805941,-60.952068
+LCA:8701671B46527115488152,Bonneterre,Gros Islet,"Bonneterre, Gros Islet, 세인트루시아",14.069896,-60.941361
+LCA:8701671B46937841277831,Morne Tabac,Soufrière,"Morne Tabac, Soufrière, 세인트루시아",13.873434,-61.032041
+LCA:8701671B47130122414504,Sarot,Castries,"Sarot, Castries, 세인트루시아",13.942291,-60.984421
+LCA:8701671B47246158509977,Pigeon Island,Gros Islet,"Pigeon Island, Gros Islet, 세인트루시아",14.087770,-60.952899
+LCA:8701671B47563764529661,Fond Capeche,Vieux Fort,"Fond Capeche, Vieux Fort, 세인트루시아",13.775046,-60.947623
+LCA:8701671B47647917387752,Grande Riviere/Norbert,Gros Islet,"Grande Riviere/Norbert, Gros Islet, 세인트루시아",14.043535,-60.949195
+LCA:8701671B476552117611,Fond/Desruisseaux,Micoud,"Fond/Desruisseaux, Micoud, 세인트루시아",13.794395,-60.940621
+LCA:8701671B47910558118739,La Dauphine Estate,Soufrière,"La Dauphine Estate, Soufrière, 세인트루시아",13.821554,-61.042299
+LCA:8701671B48498321599703,Derniere Riviere/Morne Panache,Dennery,"Derniere Riviere/Morne Panache, Dennery, 세인트루시아",13.952986,-60.927572
+LCA:8701671B48526464274479,Waterworks,Castries,"Waterworks, Castries, 세인트루시아",14.004842,-60.980568
+LCA:8701671B48601442509190,Morne Assau/Babonneau,Gros Islet,"Morne Assau/Babonneau, Gros Islet, 세인트루시아",13.990417,-60.932119
+LCA:8701671B48752097884677,Bongalo,Laborie,"Bongalo, Laborie, 세인트루시아",13.766859,-61.029767
+LCA:8701671B48766638933033,Vide Bouteille,Castries,"Vide Bouteille, Castries, 세인트루시아",14.024434,-60.980813
+LCA:8701671B48782263961868,Central Forest Reserve,Dennery,"Central Forest Reserve, Dennery, 세인트루시아",13.878777,-60.988634
+LCA:8701671B4886377420508,Fond Eau Rouge,Anse la Raya,"Fond Eau Rouge, Anse la Raya, 세인트루시아",13.948078,-61.030541
+LCA:8701671B49626021137525,Babonneau Proper,Castries,"Babonneau Proper, Castries, 세인트루시아",14.005762,-60.946581
+LCA:8701671B4982354038174,Compar,Soufrière,"Compar, Soufrière, 세인트루시아",13.836222,-61.059252
+LCA:8701671B49997775844737,Saint Marie Road,Micoud,"Saint Marie Road, Micoud, 세인트루시아",13.854170,-60.916638
+LCA:8701671B50411660224690,Bazile,Dennery,"Bazile, Dennery, 세인트루시아",13.911215,-60.924435
+LCA:8701671B50549026935963,Vigie,Castries,"Vigie, Castries, 세인트루시아",14.020088,-60.991936
+LCA:8701671B50591469420225,Cap Estate/Becune Park,Gros Islet,"Cap Estate/Becune Park, Gros Islet, 세인트루시아",14.095287,-60.949516
+LCA:8701671B50625769822151,Cacoa/Babonneau,Castries,"Cacoa/Babonneau, Castries, 세인트루시아",13.988973,-60.951420
+LCA:8701671B50877038935662,Mavay,Choiseul,"Mavay, Choiseul, 세인트루시아",13.805990,-61.033380
+LCA:8701671B51264810574376,Trou Florent/Marc,Castries,"Trou Florent/Marc, Castries, 세인트루시아",13.944968,-60.953677
+LCA:8701671B51268298139498,Green Gold/Babonneau,Castries,"Green Gold/Babonneau, Castries, 세인트루시아",13.996560,-60.952933
+LCA:8701671B51271106476031,Grande Riviere,Gros Islet,"Grande Riviere, Gros Islet, 세인트루시아",14.035401,-60.951315
+LCA:8701671B51325698675387,Barre De L'Isle,Castries,"Barre De L'Isle, Castries, 세인트루시아",13.923793,-60.959993
+LCA:8701671B51566327672106,Vanard,Castries,"Vanard, Castries, 세인트루시아",13.936027,-60.993390
+LCA:8701671B52063001665114,Odsan,Castries,"Odsan, Castries, 세인트루시아",13.974365,-60.983082
+LCA:8701671B52064180240109,Georgeville,Castries,"Georgeville, Castries, 세인트루시아",14.013311,-60.985141
+LCA:8701671B52595214845054,Derierre Fort/Old Victoria Road,Castries,"Derierre Fort/Old Victoria Road, Castries, 세인트루시아",13.994912,-60.985011
+LCA:8701671B52742071766833,Franciou,Choiseul,"Franciou, Choiseul, 세인트루시아",13.804271,-61.054345
+LCA:8701671B52865399345725,Grande Riviere/Morne Caca Cochon,Dennery,"Grande Riviere/Morne Caca Cochon, Dennery, 세인트루시아",13.929881,-60.936582
+LCA:8701671B52938625502385,Thomazo/Tournesse,Dennery,"Thomazo/Tournesse, Dennery, 세인트루시아",13.918684,-60.944071
+LCA:8701671B5294461890646,Morne Sion,Choiseul,"Morne Sion, Choiseul, 세인트루시아",13.792563,-61.055101
+LCA:8701671B52982434499588,Resinard,Castries,"Resinard, Castries, 세인트루시아",14.002936,-60.941534
+LCA:8701671B53039174443584,La Guerre,Gros Islet,"La Guerre, Gros Islet, 세인트루시아",14.022584,-60.925767
+LCA:8701671B53100902069949,Anse Cochon,Canaries,"Anse Cochon, Canaries, 세인트루시아",13.922193,-61.051598
+LCA:8701671B53143424756117,Marisule,Gros Islet,"Marisule, Gros Islet, 세인트루시아",14.044880,-60.968037
+LCA:8701671B53172954238098,Tapion,Castries,"Tapion, Castries, 세인트루시아",14.013664,-61.004516
+LCA:8701671B53372431800849,Augier,Vieux Fort,"Augier, Vieux Fort, 세인트루시아",13.766913,-60.980512
+LCA:8701671B53380311765902,Derniere Riviere/Mardi Gras/Morne Caca Cochon,Dennery,"Derniere Riviere/Mardi Gras/Morne Caca Cochon, Dennery, 세인트루시아",13.964678,-60.919414
+LCA:8701671B53480283308673,Cul De Sac,Castries,"Cul De Sac, Castries, 세인트루시아",13.981020,-61.006506
+LCA:8701671B53611878651636,Leslie Land,Castries,"Leslie Land, Castries, 세인트루시아",14.007801,-60.986660
+LCA:8701671B53815212038994,Morne Palama,Choiseul,"Morne Palama, Choiseul, 세인트루시아",13.787671,-61.040571
+LCA:8701671B54095148495441,Delomel,Micoud,"Delomel, Micoud, 세인트루시아",13.803756,-60.929115
+LCA:8701671B540973728907,Lanse Road,Castries,"Lanse Road, Castries, 세인트루시아",14.018656,-60.987862
+LCA:8701671B5410324269547,La Haut,Soufrière,"La Haut, Soufrière, 세인트루시아",13.863274,-61.055668
+LCA:8701671B54248554179471,Volet,Micoud,"Volet, Micoud, 세인트루시아",13.826568,-60.907210
+LCA:8701671B5455309404848,Plat Pays,Soufrière,"Plat Pays, Soufrière, 세인트루시아",13.840966,-61.054884
+LCA:8701671B54690332526022,Monchy/Mount Layau,Gros Islet,"Monchy/Mount Layau, Gros Islet, 세인트루시아",14.068761,-60.923616
+LCA:8701671B54761121422893,Quatre Chemins,Castries,"Quatre Chemins, Castries, 세인트루시아",13.991588,-60.976647
+LCA:8701671B5497256844946,Colombette,Soufrière,"Colombette, Soufrière, 세인트루시아",13.868693,-61.049682
+LCA:8701671B55145671844028,City Gate,Castries,"City Gate, Castries, 세인트루시아",14.020896,-60.981364
+LCA:8701671B55457269732014,Bagatelle,Castries,"Bagatelle, Castries, 세인트루시아",13.998091,-60.981710
+LCA:8701671B55619097224465,Calypso,Micoud,"Calypso, Micoud, 세인트루시아",13.824032,-60.959074
+LCA:8701671B55791110195050,Gayabois,Laborie,"Gayabois, Laborie, 세인트루시아",13.786490,-61.017840
+LCA:8701671B55959658835891,Derriere Morne,Choiseul,"Derriere Morne, Choiseul, 세인트루시아",13.809283,-61.051011
+LCA:8701671B56086336550970,Getrine,Laborie,"Getrine, Laborie, 세인트루시아",13.782385,-61.007837
+LCA:8701671B56473836536162,Saut,Micoud,"Saut, Micoud, 세인트루시아",13.812766,-60.943851
+LCA:8701671B56645509731346,Six Miles/Descatier,Micoud,"Six Miles/Descatier, Micoud, 세인트루시아",13.840343,-60.977666
+LCA:8701671B56799057925384,Eau Piquant/St Urbain,Vieux Fort,"Eau Piquant/St Urbain, Vieux Fort, 세인트루시아",13.761049,-60.939673
+LCA:8701671B56834223394204,Monchy/Ti Dauphin,Gros Islet,"Monchy/Ti Dauphin, Gros Islet, 세인트루시아",14.042077,-60.932367
+LCA:8701671B57020485893312,Maganier,Vieux Fort,"Maganier, Vieux Fort, 세인트루시아",13.792923,-60.984065
+LCA:8701671B57148125008640,Barre Denis,Castries,"Barre Denis, Castries, 세인트루시아",13.968209,-60.990479
+LCA:8701671B57170093007223,Sapphire,Soufrière,"Sapphire, Soufrière, 세인트루시아",13.849850,-61.047236
+LCA:8701671B57419145053481,Town,Soufrière,"Town, Soufrière, 세인트루시아",13.854708,-61.057249
+LCA:8701671B57914873676078,Lezy,Micoud,"Lezy, Micoud, 세인트루시아",13.803946,-60.939077
+LCA:8701671B5799269287632,Calvary/Calvaire,Soufrière,"Calvary/Calvaire, Soufrière, 세인트루시아",13.850751,-61.056310
+LCA:8701671B58191073405905,Latille,Micoud,"Latille, Micoud, 세인트루시아",13.827797,-60.916664
+LCA:8701671B58662152175879,Marisule/East Winds,Gros Islet,"Marisule/East Winds, Gros Islet, 세인트루시아",14.054270,-60.968688
+LCA:8701671B58668276188859,Miami/Bexon,Castries,"Miami/Bexon, Castries, 세인트루시아",13.922618,-60.969163
+LCA:8701671B58858754832343,Pascal,Dennery,"Pascal, Dennery, 세인트루시아",13.901397,-60.891907
+LCA:8701671B58944232238955,Malgretoute,Micoud,"Malgretoute, Micoud, 세인트루시아",13.842276,-60.903874
+LCA:8701671B59019630539263,Capital Hill,Castries,"Capital Hill, Castries, 세인트루시아",13.993026,-60.989925
+LCA:8701671B59116812435541,La Clery,Castries,"La Clery, Castries, 세인트루시아",14.018522,-60.984042
+LCA:8701671B59649153426200,Mamiku,Micoud,"Mamiku, Micoud, 세인트루시아",13.867975,-60.902772
+LCA:8701671B59677117664850,Riche Fond/La Belle Vie,Dennery,"Riche Fond/La Belle Vie, Dennery, 세인트루시아",13.936868,-60.927342
+LCA:8701671B59724395423262,Derriere Dos,Anse la Raya,"Derriere Dos, Anse la Raya, 세인트루시아",13.925976,-61.005021
+LCA:8701671B59760242426432,Ti Boug,Soufrière,"Ti Boug, Soufrière, 세인트루시아",13.837980,-61.024356
+LCA:8701671B59921054204413,Ravine Claire,Soufrière,"Ravine Claire, Soufrière, 세인트루시아",13.853342,-61.028521
+LCA:8701671B60259256363554,Massacre,Anse la Raya,"Massacre, Anse la Raya, 세인트루시아",13.948912,-61.035676
+LCA:8701671B60383917462580,Gros Piton,Soufrière,"Gros Piton, Soufrière, 세인트루시아",13.808415,-61.068138
+LCA:8701671B60568978044101,Grande Riviere,Dennery,"Grande Riviere, Dennery, 세인트루시아",13.932929,-60.932926
+LCA:8701671B60571960824161,Trois Piton,Castries,"Trois Piton, Castries, 세인트루시아",13.989448,-60.972803
+LCA:8701671B61096532329378,Monchy,Gros Islet,"Monchy, Gros Islet, 세인트루시아",14.054690,-60.928393
+LCA:8701671B61329229942409,Rodney Bay,,"Rodney Bay, 세인트루시아",14.073265,-60.952412
+LCA:8701671B61376458937885,L'Eau Mineau,Micoud,"L'Eau Mineau, Micoud, 세인트루시아",13.806849,-60.921026
+LCA:8701671B61716592772376,Bonneterre Gardens,Gros Islet,"Bonneterre Gardens, Gros Islet, 세인트루시아",14.067374,-60.933414
+LCA:8701671B61834764030996,Venus,Anse la Raya,"Venus, Anse la Raya, 세인트루시아",13.916045,-61.016513
+LCA:8701671B61982793358866,Sauzay,Choiseul,"Sauzay, Choiseul, 세인트루시아",13.777122,-61.033474
+LCA:8701671B62248544319556,Saphire,Laborie,"Saphire, Laborie, 세인트루시아",13.756478,-61.011946
+LCA:8701671B63256124601591,Boguis,Gros Islet,"Boguis, Gros Islet, 세인트루시아",14.015621,-60.920412
+LCA:8701671B6329691357439,La Fille,Micoud,"La Fille, Micoud, 세인트루시아",13.834692,-60.933743
+LCA:8701671B63359836488901,Anbre,Micoud,"Anbre, Micoud, 세인트루시아",13.826844,-60.927084
+LCA:8701671B63390184751595,Corinth,Gros Islet,"Corinth, Gros Islet, 세인트루시아",14.046848,-60.959315
+LCA:8701671B63558668022840,Tete Morne/Morne Andrew,Vieux Fort,"Tete Morne/Morne Andrew, Vieux Fort, 세인트루시아",13.772141,-60.952291
+LCA:8701671B6383069893931,Cazuca,Micoud,"Cazuca, Micoud, 세인트루시아",13.800806,-60.904506
+LCA:8701671B640126266142,Village/Petite Bourgh,Anse la Raya,"Village/Petite Bourgh, Anse la Raya, 세인트루시아",13.937974,-61.041876
+LCA:8701671B64130059422641,Bishop'S Gap/Ghirawoo Road,Castries,"Bishop'S Gap/Ghirawoo Road, Castries, 세인트루시아",14.000456,-60.984895
+LCA:8701671B64289292392873,Au Tabor Hill,Anse la Raya,"Au Tabor Hill, Anse la Raya, 세인트루시아",13.944599,-61.034838
+LCA:8701671B64489112890700,Town,Vieux Fort,"Town, Vieux Fort, 세인트루시아",13.728045,-60.954017
+LCA:8701671B64660107039204,Honeymoon Beach,Micoud,"Honeymoon Beach, Micoud, 세인트루시아",13.778185,-60.905802
+LCA:8701671B64891030149560,Esperance,Choiseul,"Esperance, Choiseul, 세인트루시아",13.808083,-61.053235
+LCA:8701671B64921834857972,Champen Estate,Anse la Raya,"Champen Estate, Anse la Raya, 세인트루시아",13.936136,-61.030292
+LCA:8701671B64940786723478,Independence City,Castries,"Independence City, Castries, 세인트루시아",14.002589,-60.978938
+LCA:8701671B64973472521789,Rose Hill,Castries,"Rose Hill, Castries, 세인트루시아",14.008254,-60.985377
+LCA:8701671B65041139962090,Deville,Soufrière,"Deville, Soufrière, 세인트루시아",13.813705,-61.051020
+LCA:8701671B65386836314559,Morne Paul,Laborie,"Morne Paul, Laborie, 세인트루시아",13.766285,-61.008663
+LCA:8701671B65471913227261,Monchy/Moulin A Vent,Gros Islet,"Monchy/Moulin A Vent, Gros Islet, 세인트루시아",14.063087,-60.949964
+LCA:8701671B6558289916202,Cap Estate/Caribbean Park,Gros Islet,"Cap Estate/Caribbean Park, Gros Islet, 세인트루시아",14.101313,-60.924785
+LCA:8701671B65833866980229,Marisule/La Brellotte,Gros Islet,"Marisule/La Brellotte, Gros Islet, 세인트루시아",14.056034,-60.972397
+LCA:8701671B65845111607319,St Jude'S Highway,Vieux Fort,"St Jude'S Highway, Vieux Fort, 세인트루시아",13.759781,-60.974359
+LCA:8701671B66024605882248,Parker'S Hill,Castries,"Parker'S Hill, Castries, 세인트루시아",14.003843,-60.990364
+LCA:8701671B66361265375763,Millet,Anse la Raya,"Millet, Anse la Raya, 세인트루시아",13.910300,-60.989356
+LCA:8701671B66587320665101,Forestiere,Castries,"Forestiere, Castries, 세인트루시아",13.977690,-60.957591
+LCA:8701671B67132891165103,Bois D'Orange,Gros Islet,"Bois D'Orange, Gros Islet, 세인트루시아",14.058279,-60.959638
+LCA:8701671B67257471082353,Rouarne,Micoud,"Rouarne, Micoud, 세인트루시아",13.777538,-60.916525
+LCA:8701671B67654174060035,Dauphin,Gros Islet,"Dauphin, Gros Islet, 세인트루시아",14.056708,-60.902727
+LCA:8701671B67888908023489,Savannes George/Constitution Park,Choiseul,"Savannes George/Constitution Park, Choiseul, 세인트루시아",13.778728,-61.051594
+LCA:8701671B68052266894517,Woodlands,Vieux Fort,"Woodlands, Vieux Fort, 세인트루시아",13.798671,-60.979966
+LCA:8701671B68101868582268,Cap Estate/Lower Saline Point,Gros Islet,"Cap Estate/Lower Saline Point, Gros Islet, 세인트루시아",14.105395,-60.943384
+LCA:8701671B68700558971197,Aurendel Hill,Castries,"Aurendel Hill, Castries, 세인트루시아",14.000697,-60.986519
+LCA:8701671B68891744403519,Chique/Blanchard,Micoud,"Chique/Blanchard, Micoud, 세인트루시아",13.801101,-60.949289
+LCA:8701671B68903094038939,Palmiste,Soufrière,"Palmiste, Soufrière, 세인트루시아",13.858445,-61.056076
+LCA:8701671B68975897642122,Ti Delcer,Soufrière,"Ti Delcer, Soufrière, 세인트루시아",13.830360,-61.053445
+LCA:8701671B68986810783457,Roseau Valley,Anse la Raya,"Roseau Valley, Anse la Raya, 세인트루시아",13.953766,-61.026205
+LCA:8701671B69138058153877,Paix Bouche,Gros Islet,"Paix Bouche, Gros Islet, 세인트루시아",14.018177,-60.937596
+LCA:8701671B69175081288575,Au Leon,Dennery,"Au Leon, Dennery, 세인트루시아",13.952483,-60.904402
+LCA:8701671B69185125078741,Planard,Micoud,"Planard, Micoud, 세인트루시아",13.805349,-60.915422
+LCA:8701671B69443980159425,Cocoa Dan,Vieux Fort,"Cocoa Dan, Vieux Fort, 세인트루시아",13.730895,-60.971519
+LCA:8701671B69664820658119,Monchy/Cardinal,Gros Islet,"Monchy/Cardinal, Gros Islet, 세인트루시아",14.061264,-60.919797
+LCA:8701671B69792415593649,Darling Road,Castries,"Darling Road, Castries, 세인트루시아",14.013528,-60.987882
+LCA:8701671B70067848832200,Des Blanchard,Micoud,"Des Blanchard, Micoud, 세인트루시아",13.811446,-60.933629
+LCA:8701671B70172506125810,Enbar Pwin/Millet,Anse la Raya,"Enbar Pwin/Millet, Anse la Raya, 세인트루시아",13.913799,-60.992156
+LCA:8701671B71036629686729,La Perle,Laborie,"La Perle, Laborie, 세인트루시아",13.764692,-61.020988
+LCA:8701671B71072292356728,L'Hermitage,Gros Islet,"L'Hermitage, Gros Islet, 세인트루시아",14.065371,-60.939452
+LCA:8701671B71229429215357,Goodlands,Castries,"Goodlands, Castries, 세인트루시아",13.990664,-60.998370
+LCA:8701671B71359677826666,Grass Street,Castries,"Grass Street, Castries, 세인트루시아",14.007121,-60.987784
+LCA:8701671B71571062507422,Pierrot,Vieux Fort,"Pierrot, Vieux Fort, 세인트루시아",13.771786,-60.944635
+LCA:8701671B71920498975173,Sunbilt,Castries,"Sunbilt, Castries, 세인트루시아",14.006170,-60.979218
+LCA:8701671B7232350225457,Grace,Vieux Fort,"Grace, Vieux Fort, 세인트루시아",13.775931,-60.966256
+LCA:8701671B72346500642507,Coolie Town,Vieux Fort,"Coolie Town, Vieux Fort, 세인트루시아",13.768020,-60.966385
+LCA:8701671B72439737760091,Gouette,Micoud,"Gouette, Micoud, 세인트루시아",13.806810,-60.939136
+LCA:8701671B72446042689753,Beausejour/Ndc,Gros Islet,"Beausejour/Ndc, Gros Islet, 세인트루시아",14.076928,-60.927151
+LCA:8701671B72718235306176,Piton Flore,Castries,"Piton Flore, Castries, 세인트루시아",13.965150,-60.944993
+LCA:8701671B72959640308554,Balembouche,Laborie,"Balembouche, Laborie, 세인트루시아",13.760668,-61.028036
+LCA:8701671B73008172575008,Bella Rosa,Castries,"Bella Rosa, Castries, 세인트루시아",14.007919,-60.996513
+LCA:8701671B73025224751915,Chalon,Canaries,"Chalon, Canaries, 세인트루시아",13.920665,-61.044758
+LCA:8701671B73326281141145,Bois Catchet,Castries,"Bois Catchet, Castries, 세인트루시아",14.003546,-60.994222
+LCA:8701671B73364458199971,Monchy/Vieux Sucreic/Bois D'Ine,Gros Islet,"Monchy/Vieux Sucreic/Bois D'Ine, Gros Islet, 세인트루시아",14.056916,-60.951415
+LCA:8701671B73612450286207,Morne Jacques,Choiseul,"Morne Jacques, Choiseul, 세인트루시아",13.811851,-61.031704
+LCA:8701671B73614942856081,Girard/Babonneau,Castries,"Girard/Babonneau, Castries, 세인트루시아",14.000054,-60.959465
+LCA:8701671B73627657700806,La Carierre,Castries,"La Carierre, Castries, 세인트루시아",14.018224,-60.987406
+LCA:8701671B73692307492725,Derierre Bois,Vieux Fort,"Derierre Bois, Vieux Fort, 세인트루시아",13.768601,-60.977146
+LCA:8701671B74099385302774,Fond Dor/Dugard,Micoud,"Fond Dor/Dugard, Micoud, 세인트루시아",13.810881,-60.921299
+LCA:8701671B74106328276296,Morne Lastic,Soufrière,"Morne Lastic, Soufrière, 세인트루시아",13.866761,-61.059893
+LCA:8701671B74160923345613,Vieux Fort/Laborie Highway,Vieux Fort,"Vieux Fort/Laborie Highway, Vieux Fort, 세인트루시아",13.730875,-60.961981
+LCA:8701671B74250012316808,Fond Estate,Micoud,"Fond Estate, Micoud, 세인트루시아",13.842118,-60.917114
+LCA:8701671B74804511892204,Monchy/Ravine Macock,Gros Islet,"Monchy/Ravine Macock, Gros Islet, 세인트루시아",14.049514,-60.925994
+LCA:8701671B75024298551322,Ravine Chabot,Castries,"Ravine Chabot, Castries, 세인트루시아",14.000847,-60.976278
+LCA:8701671B75049629719771,Fond Cacoa,Soufrière,"Fond Cacoa, Soufrière, 세인트루시아",13.854512,-61.051003
+LCA:8701671B75171816704867,Monchy/Careffe,Gros Islet,"Monchy/Careffe, Gros Islet, 세인트루시아",14.059529,-60.951111
+LCA:8701671B75449277915828,Beausejour,Vieux Fort,"Beausejour, Vieux Fort, 세인트루시아",13.752417,-60.954568
+LCA:8701671B75539751550114,Active Hill,Castries,"Active Hill, Castries, 세인트루시아",14.019456,-60.977792
+LCA:8701671B75874971152676,La Guerre/Chickenback Street,Gros Islet,"La Guerre/Chickenback Street, Gros Islet, 세인트루시아",14.024033,-60.931556
+LCA:8701671B76033822027974,Theodorine,Canaries,"Theodorine, Canaries, 세인트루시아",13.928681,-61.049716
+LCA:8701671B76266155523948,Bexon,Castries,"Bexon, Castries, 세인트루시아",13.960175,-60.974978
+LCA:8701671B76730810017081,Morne Le Blanc,Laborie,"Morne Le Blanc, Laborie, 세인트루시아",13.756893,-60.999991
+LCA:8701671B76853731017795,Marchand,Castries,"Marchand, Castries, 세인트루시아",14.004191,-60.985437
+LCA:8701671B77198875782479,Sulphur Springs,Soufrière,"Sulphur Springs, Soufrière, 세인트루시아",13.840727,-61.045231
+LCA:8701671B77297874442969,Ti Colon,Castries,"Ti Colon, Castries, 세인트루시아",13.971243,-61.002173
+LCA:8701671B7729903902665,Dennery By Pass,Dennery,"Dennery By Pass, Dennery, 세인트루시아",13.912787,-60.894366
+LCA:8701671B77761135281215,Ravine Touterelle,Castries,"Ravine Touterelle, Castries, 세인트루시아",14.003699,-60.987921
+LCA:8701671B77991927650857,Guesneau,Castries,"Guesneau, Castries, 세인트루시아",13.991103,-60.964538
+LCA:8701671B78073152626196,Gentil,Laborie,"Gentil, Laborie, 세인트루시아",13.768120,-60.988530
+LCA:8701671B78261941759356,Fond Assau/Babonneau,Gros Islet,"Fond Assau/Babonneau, Gros Islet, 세인트루시아",13.995464,-60.935670
+LCA:8701671B78477528803813,Hope Estate,Vieux Fort,"Hope Estate, Vieux Fort, 세인트루시아",13.764624,-60.957965
+LCA:8701671B78745731328632,Ruby Estate,Soufrière,"Ruby Estate, Soufrière, 세인트루시아",13.858687,-61.049985
+LCA:8701671B7895347248645,Marche Gaye,Choiseul,"Marche Gaye, Choiseul, 세인트루시아",13.822733,-61.014571
+LCA:8701671B79417644951649,Desrameaux,Gros Islet,"Desrameaux, Gros Islet, 세인트루시아",14.037315,-60.927007
+LCA:8701671B79423766550609,Trou Rouge,Castries,"Trou Rouge, Castries, 세인트루시아",14.005832,-60.989266
+LCA:8701671B79808617109773,Coubaril,Castries,"Coubaril, Castries, 세인트루시아",14.002962,-61.009118
+LCA:8701671B80390087772516,De Mailly,Micoud,"De Mailly, Micoud, 세인트루시아",13.796064,-60.948517
+LCA:8701671B80425002261515,Moreau,Micoud,"Moreau, Micoud, 세인트루시아",13.827060,-60.942833
+LCA:8701671B8071500438377,Ponyon,Choiseul,"Ponyon, Choiseul, 세인트루시아",13.796189,-61.043693
+LCA:8701671B80977223747238,Jacmel,Anse la Raya,"Jacmel, Anse la Raya, 세인트루시아",13.947937,-61.013084
+LCA:8701671B80994766223390,La Retraite,Vieux Fort,"La Retraite, Vieux Fort, 세인트루시아",13.759712,-60.966408
+LCA:8701671B80997210152417,La Croix Chaubough,Castries,"La Croix Chaubough, Castries, 세인트루시아",14.011614,-60.940173
+LCA:8701671B81059330414733,St Lawrence Estate,Anse la Raya,"St Lawrence Estate, Anse la Raya, 세인트루시아",13.942310,-61.042429
+LCA:8701671B81462153055318,Lenny Hill,Soufrière,"Lenny Hill, Soufrière, 세인트루시아",13.850876,-61.058975
+LCA:8701671B81496139383371,Invorgoil Estate,Anse la Raya,"Invorgoil Estate, Anse la Raya, 세인트루시아",13.931984,-61.035212
+LCA:8701671B8158625953395,Bois D'Inde,Anse la Raya,"Bois D'Inde, Anse la Raya, 세인트루시아",13.941668,-61.010768
+LCA:8701671B81655629015903,Calvary,Castries,"Calvary, Castries, 세인트루시아",14.014458,-60.986615
+LCA:8701671B81790835951847,Black Mallet,Castries,"Black Mallet, Castries, 세인트루시아",14.004740,-60.987928
+LCA:8701671B8208248485546,La Gwen Ba,Micoud,"La Gwen Ba, Micoud, 세인트루시아",13.876578,-60.912361
+LCA:8701671B82105549024004,Catter Beaufond,Micoud,"Catter Beaufond, Micoud, 세인트루시아",13.842108,-60.945562
+LCA:8701671B82156592609383,Monchy/Vieux Sucreic,Gros Islet,"Monchy/Vieux Sucreic, Gros Islet, 세인트루시아",14.050555,-60.949712
+LCA:8701671B82289109634820,River Doree,Choiseul,"River Doree, Choiseul, 세인트루시아",13.768090,-61.036084
+LCA:8701671B82490011784618,Cabiche/Babonneau,Castries,"Cabiche/Babonneau, Castries, 세인트루시아",14.006315,-60.954609
+LCA:8701671B82829723168564,Cap Estate/Becune Point,Gros Islet,"Cap Estate/Becune Point, Gros Islet, 세인트루시아",14.092536,-60.950787
+LCA:8701671B82854907311550,Cap Estate/Ranch Site,Gros Islet,"Cap Estate/Ranch Site, Gros Islet, 세인트루시아",14.103498,-60.933784
+LCA:8701671B83159323008867,Summersdale,Castries,"Summersdale, Castries, 세인트루시아",14.025987,-60.976516
+LCA:8701671B83371663515297,Monchy/Lawi Fwen,Gros Islet,"Monchy/Lawi Fwen, Gros Islet, 세인트루시아",14.058811,-60.928944
+LCA:8701671B83706236309505,Fond D'Or,Dennery,"Fond D'Or, Dennery, 세인트루시아",13.923958,-60.892962
+LCA:8701671B83724356219791,Jalousie,Soufrière,"Jalousie, Soufrière, 세인트루시아",13.828264,-61.059430
+LCA:8701671B83780855203463,Labayee,Castries,"Labayee, Castries, 세인트루시아",13.940414,-60.973062
+LCA:8701671B8403911269466,Banse La Grace,Laborie,"Banse La Grace, Laborie, 세인트루시아",13.782171,-60.998208
+LCA:8701671B84211341759878,The Morne,Castries,"The Morne, Castries, 세인트루시아",13.997505,-60.996077
+LCA:8701671B84261355290509,Hill 20/Babonneau,Castries,"Hill 20/Babonneau, Castries, 세인트루시아",13.999643,-60.949728
+LCA:8701671B84491224846423,Fond Canie,Castries,"Fond Canie, Castries, 세인트루시아",13.992692,-60.959438
+LCA:8701671B84632828581630,Derniere Riviere,Dennery,"Derniere Riviere, Dennery, 세인트루시아",13.957333,-60.925266
+LCA:8701671B84690280241827,Caffiere,Choiseul,"Caffiere, Choiseul, 세인트루시아",13.784087,-61.034827
+LCA:8701671B84813542366979,Beauchamp,Micoud,"Beauchamp, Micoud, 세인트루시아",13.818016,-60.914465
+LCA:8701671B84932876584417,Riche Fond,Dennery,"Riche Fond, Dennery, 세인트루시아",13.934958,-60.923330
+LCA:8701671B84964760406378,Cedars,Castries,"Cedars, Castries, 세인트루시아",14.006308,-60.982149
+LCA:8701671B85169170830121,Delcer,Choiseul,"Delcer, Choiseul, 세인트루시아",13.801777,-61.058839
+LCA:8701671B85402755836861,Marigot,Castries,"Marigot, Castries, 세인트루시아",13.962662,-61.021927
+LCA:8701671B85920169217386,Choucomel,Micoud,"Choucomel, Micoud, 세인트루시아",13.833499,-60.958598
+LCA:8701671B86080825614718,Troumassee,Micoud,"Troumassee, Micoud, 세인트루시아",13.809639,-60.903716
+LCA:8701671B86108661761319,Des Barras,Gros Islet,"Des Barras, Gros Islet, 세인트루시아",13.999834,-60.901947
+LCA:8701671B86288644178895,Morne Ciseaux,Anse la Raya,"Morne Ciseaux, Anse la Raya, 세인트루시아",13.936998,-61.003491
+LCA:8701671B86453873223968,La Ressource,Dennery,"La Ressource, Dennery, 세인트루시아",13.942208,-60.915127
+LCA:8701671B86513395077945,Grande Riviere/Degazon,Gros Islet,"Grande Riviere/Degazon, Gros Islet, 세인트루시아",14.027132,-60.950264
+LCA:8701671B86605125061107,Caico/Millet,Anse la Raya,"Caico/Millet, Anse la Raya, 세인트루시아",13.919573,-60.993096
+LCA:8701671B86679693622237,Parc Estate,Laborie,"Parc Estate, Laborie, 세인트루시아",13.796529,-61.015848
+LCA:8701671B87024407460992,Petit Piton,Soufrière,"Petit Piton, Soufrière, 세인트루시아",13.834507,-61.063789
+LCA:8701671B87099663459533,Soucis,Castries,"Soucis, Castries, 세인트루시아",13.977109,-60.998948
+LCA:8701671B87129820959835,Giraud,Laborie,"Giraud, Laborie, 세인트루시아",13.792460,-61.007918
+LCA:8701671B87504135677093,Anse Ger,Micoud,"Anse Ger, Micoud, 세인트루시아",13.795896,-60.914384
+LCA:8701671B87551920719887,Marisule/Bon Air,Gros Islet,"Marisule/Bon Air, Gros Islet, 세인트루시아",14.051376,-60.971461
+LCA:8701671B87673640484733,Morne Panache,Dennery,"Morne Panache, Dennery, 세인트루시아",13.922449,-60.935683
+LCA:8701671B87881136739477,Coolie Town,Castries,"Coolie Town, Castries, 세인트루시아",13.956739,-61.013876
+LCA:8701671B87901537971964,Wilton'S Yard/Grave Yard,Castries,"Wilton'S Yard/Grave Yard, Castries, 세인트루시아",14.009776,-60.986342
+LCA:8701671B87910523251509,Mailly Motete,Choiseul,"Mailly Motete, Choiseul, 세인트루시아",13.818004,-61.027523
+LCA:8701671B8810495152060,Bois D'Orange/Trouya,Gros Islet,"Bois D'Orange/Trouya, Gros Islet, 세인트루시아",14.061012,-60.968653
+LCA:8701671B8813575079880,Morne Siquot,Soufrière,"Morne Siquot, Soufrière, 세인트루시아",13.891222,-61.064230
+LCA:8701671B88292249499058,Athens,Dennery,"Athens, Dennery, 세인트루시아",13.905640,-60.891756
+LCA:8701671B88374512548949,Morne D'Or,Anse la Raya,"Morne D'Or, Anse la Raya, 세인트루시아",13.949569,-61.005978
+LCA:8701671B88518569021729,Americ,Gros Islet,"Americ, Gros Islet, 세인트루시아",14.021387,-60.931737
+LCA:8701671B886545295565,Grande Riviere/Morne Elwin,Gros Islet,"Grande Riviere/Morne Elwin, Gros Islet, 세인트루시아",14.029890,-60.955221
+LCA:8701671B88709297193728,Grande Riviere/Morne Serpent,Gros Islet,"Grande Riviere/Morne Serpent, Gros Islet, 세인트루시아",14.035596,-60.959719
+LCA:8701671B8871656007589,Derniere Riviere/Fond Maricient,Dennery,"Derniere Riviere/Fond Maricient, Dennery, 세인트루시아",13.951430,-60.921894
+LCA:8701671B88887342435419,Bara Bara,Dennery,"Bara Bara, Dennery, 세인트루시아",13.959217,-60.934291
+LCA:8701671B89602605916522,Caille Des,Gros Islet,"Caille Des, Gros Islet, 세인트루시아",13.982141,-60.888440
+LCA:8701671B89606244104668,La Pointe,Micoud,"La Pointe, Micoud, 세인트루시아",13.846342,-60.894276
+LCA:8701671B89726898979713,Des Bottes,Soufrière,"Des Bottes, Soufrière, 세인트루시아",13.881074,-61.034816
+LCA:8701671B8981340817709,Morne Vert,Vieux Fort,"Morne Vert, Vieux Fort, 세인트루시아",13.778809,-60.976379
+LCA:8701671B90029568380485,Beausejour/Myers Bridge,Soufrière,"Beausejour/Myers Bridge, Soufrière, 세인트루시아",13.821821,-61.034060
+LCA:8701671B90050195307789,Ravine Poisson,Castries,"Ravine Poisson, Castries, 세인트루시아",13.931027,-60.967950
+LCA:8701671B90118791051051,Ferrand,Castries,"Ferrand, Castries, 세인트루시아",13.986696,-60.985007
+LCA:8701671B90589302469982,New Development,Soufrière,"New Development, Soufrière, 세인트루시아",13.861860,-61.048295
+LCA:8701671B90786780806365,Anse De Sables/Beane Field,Vieux Fort,"Anse De Sables/Beane Field, Vieux Fort, 세인트루시아",13.731704,-60.941310
+LCA:8701671B908189837343,Grande Ravine,Dennery,"Grande Ravine, Dennery, 세인트루시아",13.942434,-60.933261
+LCA:8701671B91089309525348,Corinth/La Bel Lair,Gros Islet,"Corinth/La Bel Lair, Gros Islet, 세인트루시아",14.045230,-60.945123
+LCA:8701671B91249744249717,En Leur Ba/Balca,Laborie,"En Leur Ba/Balca, Laborie, 세인트루시아",13.777606,-61.018770
+LCA:8701671B91261158207926,Plut,Vieux Fort,"Plut, Vieux Fort, 세인트루시아",13.773623,-60.959889
+LCA:8701671B91352204106029,Belvedere,Soufrière,"Belvedere, Soufrière, 세인트루시아",13.834831,-61.017691
+LCA:8701671B91623550198243,Gadette,Dennery,"Gadette, Dennery, 세인트루시아",13.959056,-60.910486
+LCA:8701671B91684501452899,Mocha,Soufrière,"Mocha, Soufrière, 세인트루시아",13.831589,-61.024835
+LCA:8701671B91946398565623,La Haut,Laborie,"La Haut, Laborie, 세인트루시아",13.791712,-61.000522
+LCA:8701671B91948443212485,Daban,Laborie,"Daban, Laborie, 세인트루시아",13.804529,-61.003939
+LCA:8701671B91973054912616,Rameau,Micoud,"Rameau, Micoud, 세인트루시아",13.831019,-60.923122
+LCA:8701671B91980057323344,En Bamboo,Vieux Fort,"En Bamboo, Vieux Fort, 세인트루시아",13.781842,-60.947372
+LCA:8701671B92087442166631,Ciceron,Castries,"Ciceron, Castries, 세인트루시아",13.992502,-61.008609
+LCA:8701671B92172840318225,Belvedere,Soufrière,"Belvedere, Soufrière, 세인트루시아",13.891404,-61.055303
+LCA:8701671B92535137088393,Monzie,Choiseul,"Monzie, Choiseul, 세인트루시아",13.806799,-61.022889
+LCA:8701671B92631226508247,Monchy/Malgretoute,Gros Islet,"Monchy/Malgretoute, Gros Islet, 세인트루시아",14.041711,-60.918128
+LCA:8701671B92777247023512,Monchy/La Borne/Sans Souci,Gros Islet,"Monchy/La Borne/Sans Souci, Gros Islet, 세인트루시아",14.045213,-60.899715
+LCA:8701671B92902112367309,Beausejour,Gros Islet,"Beausejour, Gros Islet, 세인트루시아",14.076190,-60.937078
+LCA:8701671B92996832063401,Malgretoute,Soufrière,"Malgretoute, Soufrière, 세인트루시아",13.842067,-61.059383
+LCA:8701671B93108958332775,Stonefield,Soufrière,"Stonefield, Soufrière, 세인트루시아",13.845695,-61.059569
+LCA:8701671B93430889647256,Mahaut,Micoud,"Mahaut, Micoud, 세인트루시아",13.843830,-60.953514
+LCA:8701671B93449908484695,Bella Rosa,Gros Islet,"Bella Rosa, Gros Islet, 세인트루시아",14.077314,-60.945806
+LCA:8701671B93683641934125,Bouton,Soufrière,"Bouton, Soufrière, 세인트루시아",13.879267,-61.064570
+LCA:8701671B93850487776066,Savannes,Micoud,"Savannes, Micoud, 세인트루시아",13.771415,-60.922202
+LCA:8701671B94015264983282,Corinth Estate,Gros Islet,"Corinth Estate, Gros Islet, 세인트루시아",14.043259,-60.953583
+LCA:8701671B94073395823663,Anse Galet,Anse la Raya,"Anse Galet, Anse la Raya, 세인트루시아",13.931499,-61.041964
+LCA:8701671B9474908465202,Fond Gens Libre,Soufrière,"Fond Gens Libre, Soufrière, 세인트루시아",13.808027,-61.060271
+LCA:8701671B94814187921498,Mount Pleasant,Castries,"Mount Pleasant, Castries, 세인트루시아",14.014917,-60.985186
+LCA:8701671B94960647396655,Newfield/Fiette,Choiseul,"Newfield/Fiette, Choiseul, 세인트루시아",13.788280,-61.052362
+LCA:8701671B95563300423658,St Helen Estate,Micoud,"St Helen Estate, Micoud, 세인트루시아",13.787848,-60.909447
+LCA:8701671B95823931599644,Sunny Acres,Castries,"Sunny Acres, Castries, 세인트루시아",14.028044,-60.973436
+LCA:8701671B96155424695073,Mount Beaujolais,Dennery,"Mount Beaujolais, Dennery, 세인트루시아",13.906927,-60.934020
+LCA:8701671B96397646944426,Barre Duchaussee,Castries,"Barre Duchaussee, Castries, 세인트루시아",13.961769,-60.996528
+LCA:8701671B96536961646106,Catin,Vieux Fort,"Catin, Vieux Fort, 세인트루시아",13.776652,-60.979948
+LCA:8701671B96547889187506,Reduit,Gros Islet,"Reduit, Gros Islet, 세인트루시아",14.068221,-60.961242
+LCA:8701671B96600181049115,Myette Gardens,Micoud,"Myette Gardens, Micoud, 세인트루시아",13.819388,-60.904565
+LCA:8701671B96630840865992,Talvern/Babonneau,Castries,"Talvern/Babonneau, Castries, 세인트루시아",13.996292,-60.944043
+LCA:8701671B96841263270820,Anse Canot,Dennery,"Anse Canot, Dennery, 세인트루시아",13.908217,-60.904107
+LCA:8701671B96951790647096,Black Bay,Vieux Fort,"Black Bay, Vieux Fort, 세인트루시아",13.744372,-60.983079
+LCA:8701671B96967747537750,Cacoa,Micoud,"Cacoa, Micoud, 세인트루시아",13.779166,-60.938102
+LCA:8701671B96985788698945,L'Orangerie Road,Micoud,"L'Orangerie Road, Micoud, 세인트루시아",13.856597,-60.935599
+LCA:8701671B97135267153779,Monchy/Riviere Mitan,Gros Islet,"Monchy/Riviere Mitan, Gros Islet, 세인트루시아",14.050508,-60.940935
+LCA:8701671B97170128709946,Fond Manger,Castries,"Fond Manger, Castries, 세인트루시아",13.962803,-61.008779
+LCA:8701671B97252067164265,London Road,Micoud,"London Road, Micoud, 세인트루시아",13.797179,-60.943165
+LCA:8701671B97284253822936,Westall Group/The Mangue,Vieux Fort,"Westall Group/The Mangue, Vieux Fort, 세인트루시아",13.727158,-60.953058
+LCA:8701671B9732663070943,La Tourney/Cedar Heights,Vieux Fort,"La Tourney/Cedar Heights, Vieux Fort, 세인트루시아",13.741125,-60.964063
+LCA:8701671B9780152008483,Ti Rocher,Castries,"Ti Rocher, Castries, 세인트루시아",13.995475,-60.971152
+LCA:8701671B97832675692274,Bois Patat,Castries,"Bois Patat, Castries, 세인트루시아",14.008395,-60.983123
+LCA:8701671B98117918076450,Lastic Hill,Castries,"Lastic Hill, Castries, 세인트루시아",14.007323,-60.983709
+LCA:8701671B98275971460966,Macdomel,Laborie,"Macdomel, Laborie, 세인트루시아",13.773935,-60.984809
+LCA:8701671B98296158896120,Grande Riviere/Des Branch,Dennery,"Grande Riviere/Des Branch, Dennery, 세인트루시아",13.933930,-60.934938
+LCA:8701671B98393552934318,Glavier,Dennery,"Glavier, Dennery, 세인트루시아",13.922314,-60.910045
+LCA:8701671B98444413378484,Choppin,Castries,"Choppin, Castries, 세인트루시아",13.956445,-60.986119
+LCA:8701671B98536206371918,Docamel/La Resource,Vieux Fort,"Docamel/La Resource, Vieux Fort, 세인트루시아",13.741583,-60.956757
+LCA:8701671B98746614638816,Chatin,Canaries,"Chatin, Canaries, 세인트루시아",13.920285,-61.039368
+LCA:8701671B98909054283677,Dennery Village,Dennery,"Dennery Village, Dennery, 세인트루시아",13.910961,-60.891237
+LCA:8701671B98916205392785,Dugard,Micoud,"Dugard, Micoud, 세인트루시아",13.810979,-60.915338
+LCA:8701671B98929881441736,H'Erelle,Laborie,"H'Erelle, Laborie, 세인트루시아",13.757268,-60.986607
+LCA:8701671B98989854041717,St Remy Estate,Soufrière,"St Remy Estate, Soufrière, 세인트루시아",13.817679,-61.046083
+LCA:8701671B99228851829724,Hillcrest Gardens,Castries,"Hillcrest Gardens, Castries, 세인트루시아",14.012035,-60.970423
+LCA:8701671B99321727283863,Desruisseaux,Micoud,"Desruisseaux, Micoud, 세인트루시아",13.796559,-60.934861
+LCA:8701671B99330114936147,Morne Bonin,Soufrière,"Morne Bonin, Soufrière, 세인트루시아",13.831865,-61.032515
+LCA:8701671B99819358130632,Grande Riviere/Ingle Woods,Gros Islet,"Grande Riviere/Ingle Woods, Gros Islet, 세인트루시아",14.031067,-60.955788
+LCA:8701671B99871718233737,St. Joseph Estate,Dennery,"St. Joseph Estate, Dennery, 세인트루시아",13.900853,-60.914757
+LCA:8701671B99904787478825,Viancelle,Vieux Fort,"Viancelle, Vieux Fort, 세인트루시아",13.812301,-60.972927
+LCA:8701671B99981007165290,Cas En Bas,Gros Islet,"Cas En Bas, Gros Islet, 세인트루시아",14.083342,-60.932743
