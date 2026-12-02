@@ -1,0 +1,364 @@
+code,name,area_name,full_name,lat,lng
+NOR:32940066B10132603515328,Flekkefjord,Agder,"Flekkefjord, Agder, 노르웨이",58.372534,6.693922
+NOR:32940066B1046195488020,Lund,Rogaland,"Lund, Rogaland, 노르웨이",58.489979,6.473043
+NOR:32940066B1062356489731,Lødingen,Nordland,"Lødingen, Nordland, 노르웨이",68.445419,15.669904
+NOR:32940066B10714672892088,Tønsberg,Vestfold og Telemark,"Tønsberg, Vestfold og Telemark, 노르웨이",59.364064,10.291795
+NOR:32940066B10768414081482,Kristiansand,Agder,"Kristiansand, Agder, 노르웨이",58.185311,7.857872
+NOR:32940066B10819600621965,Nordre Follo,Viken,"Nordre Follo, Viken, 노르웨이",59.741113,10.879948
+NOR:32940066B10845459211674,Eidfjord,Vestland,"Eidfjord, Vestland, 노르웨이",60.367845,7.361901
+NOR:32940066B11136178734955,Austrheim,Vestland,"Austrheim, Vestland, 노르웨이",60.781962,4.934550
+NOR:32940066B11411998267237,Moss,Viken,"Moss, Viken, 노르웨이",59.412851,10.707538
+NOR:32940066B11713947548432,Lyngdal,Agder,"Lyngdal, Agder, 노르웨이",58.255755,7.206183
+NOR:32940066B11851331882826,Heim,Trøndelag,"Heim, Trøndelag, 노르웨이",63.226077,8.891884
+NOR:32940066B11896655180271,Volda,Møre og Romsdal,"Volda, Møre og Romsdal, 노르웨이",62.053928,6.275856
+NOR:32940066B12244610033680,Grimstad,Agder,"Grimstad, Agder, 노르웨이",58.373951,8.489388
+NOR:32940066B12339769014987,Sortland – Suortá,Nordland,"Sortland – Suortá, Nordland, 노르웨이",68.718768,15.486153
+NOR:32940066B1248907976289,Hol,Viken,"Hol, Viken, 노르웨이",60.569875,8.011149
+NOR:32940066B12551415529547,Randaberg,Rogaland,"Randaberg, Rogaland, 노르웨이",58.999409,5.612378
+NOR:32940066B12600432495743,Hjelmeland,Rogaland,"Hjelmeland, Rogaland, 노르웨이",59.222839,6.451809
+NOR:32940066B12861588316220,Malvik,Trøndelag,"Malvik, Trøndelag, 노르웨이",63.347591,10.875826
+NOR:32940066B13083771174004,Hadsel,Nordland,"Hadsel, Nordland, 노르웨이",68.485930,14.990771
+NOR:32940066B13601212544490,Andøy,Nordland,"Andøy, Nordland, 노르웨이",69.051067,15.776791
+NOR:32940066B13738176262446,Råde,Viken,"Råde, Viken, 노르웨이",59.345428,10.860682
+NOR:32940066B13756818219635,Træna,Nordland,"Træna, Nordland, 노르웨이",66.522830,12.122729
+NOR:32940066B14328104806974,Åseral,Agder,"Åseral, Agder, 노르웨이",58.699514,7.400385
+NOR:32940066B14335348823185,Gjerdrum,Viken,"Gjerdrum, Viken, 노르웨이",60.080630,11.014606
+NOR:32940066B14711524592727,Nærøysund,Trøndelag,"Nærøysund, Trøndelag, 노르웨이",64.905075,11.676615
+NOR:32940066B14717428071241,Selbu,Trøndelag,"Selbu, Trøndelag, 노르웨이",63.200267,11.137755
+NOR:32940066B15511342081668,Hitra,Trøndelag,"Hitra, Trøndelag, 노르웨이",63.540607,8.790938
+NOR:32940066B15690620495431,Skaun,Trøndelag,"Skaun, Trøndelag, 노르웨이",63.264769,10.033109
+NOR:32940066B15738036907917,Eidsvoll,Viken,"Eidsvoll, Viken, 노르웨이",60.392064,11.227044
+NOR:32940066B15891134053087,Saltdal,Nordland,"Saltdal, Nordland, 노르웨이",66.887595,15.527475
+NOR:32940066B15988738504473,Hamar,Innlandet,"Hamar, Innlandet, 노르웨이",60.951358,11.143020
+NOR:32940066B16129780325221,Os,Innlandet,"Os, Innlandet, 노르웨이",62.446049,11.310330
+NOR:32940066B16578770290448,Etne,Vestland,"Etne, Vestland, 노르웨이",59.773969,6.190259
+NOR:32940066B17170790554253,Sigdal,Viken,"Sigdal, Viken, 노르웨이",60.137009,9.455040
+NOR:32940066B17304893839350,Evje og Hornnes,Agder,"Evje og Hornnes, Agder, 노르웨이",58.581355,7.765459
+NOR:32940066B17462734535994,Vinje,Vestfold og Telemark,"Vinje, Vestfold og Telemark, 노르웨이",59.821331,7.727936
+NOR:32940066B17590313518971,Lillestrøm,Viken,"Lillestrøm, Viken, 노르웨이",59.947146,11.207004
+NOR:32940066B17593880343770,Fyresdal,Vestfold og Telemark,"Fyresdal, Vestfold og Telemark, 노르웨이",59.161283,8.055359
+NOR:32940066B17671416997958,Åfjord,Trøndelag,"Åfjord, Trøndelag, 노르웨이",64.032495,10.395398
+NOR:32940066B17720585487350,Dønna,Nordland,"Dønna, Nordland, 노르웨이",66.117242,12.514097
+NOR:32940066B18009730460028,Ulvik,Vestland,"Ulvik, Vestland, 노르웨이",60.609496,7.180964
+NOR:32940066B18514854639114,Vågå,Innlandet,"Vågå, Innlandet, 노르웨이",61.672177,8.951518
+NOR:32940066B19241933143257,Frogn,Viken,"Frogn, Viken, 노르웨이",59.703723,10.667349
+NOR:32940066B19657188741793,Kongsvinger,Innlandet,"Kongsvinger, Innlandet, 노르웨이",60.215975,12.218923
+NOR:32940066B20297050437635,Våler i Innlandet,Innlandet,"Våler i Innlandet, Innlandet, 노르웨이",60.784554,11.951246
+NOR:32940066B21184999669421,Høylandet,Trøndelag,"Høylandet, Trøndelag, 노르웨이",64.743508,12.356127
+NOR:32940066B2146851753940,Karmøy,Rogaland,"Karmøy, Rogaland, 노르웨이",59.276002,5.267855
+NOR:32940066B22144615519011,Berlevåg,Troms og Finnmark,"Berlevåg, Troms og Finnmark, 노르웨이",70.680971,29.031607
+NOR:32940066B22181475253855,Gjemnes,Møre og Romsdal,"Gjemnes, Møre og Romsdal, 노르웨이",62.893052,7.823127
+NOR:32940066B22285177985485,Molde,Møre og Romsdal,"Molde, Møre og Romsdal, 노르웨이",62.637610,7.910626
+NOR:32940066B22421626026345,Alstahaug,Nordland,"Alstahaug, Nordland, 노르웨이",65.913855,12.516207
+NOR:32940066B22432484437056,Askvoll,Vestland,"Askvoll, Vestland, 노르웨이",61.397428,5.179142
+NOR:32940066B22675020854120,Skjervøy,Troms og Finnmark,"Skjervøy, Troms og Finnmark, 노르웨이",70.070911,20.683961
+NOR:32940066B22711577885131,Voss,Vestland,"Voss, Vestland, 노르웨이",60.686467,6.469979
+NOR:32940066B22740337606118,Horten,Vestfold og Telemark,"Horten, Vestfold og Telemark, 노르웨이",59.403432,10.419766
+NOR:32940066B22801192064235,Aremark,Viken,"Aremark, Viken, 노르웨이",59.214257,11.697642
+NOR:32940066B23137437355409,Drangedal,Vestfold og Telemark,"Drangedal, Vestfold og Telemark, 노르웨이",59.100086,8.978433
+NOR:32940066B23222138289544,Averøy,Møre og Romsdal,"Averøy, Møre og Romsdal, 노르웨이",63.013594,7.552440
+NOR:32940066B23309957638051,Hemnes,Nordland,"Hemnes, Nordland, 노르웨이",66.007372,14.044939
+NOR:32940066B2344476922910,Ørland,Trøndelag,"Ørland, Trøndelag, 노르웨이",63.794025,9.850437
+NOR:32940066B24053173915260,Utsira,Rogaland,"Utsira, Rogaland, 노르웨이",59.306932,4.885928
+NOR:32940066B24094094090962,Skiptvet,Viken,"Skiptvet, Viken, 노르웨이",59.480043,11.151478
+NOR:32940066B24875700430910,Elverum,Innlandet,"Elverum, Innlandet, 노르웨이",60.959033,11.735934
+NOR:32940066B2494408521674,Folldal,Innlandet,"Folldal, Innlandet, 노르웨이",62.174434,10.019212
+NOR:32940066B25378161610317,Stor-Elvdal,Innlandet,"Stor-Elvdal, Innlandet, 노르웨이",61.588828,10.784689
+NOR:32940066B25760329777926,Drammen,Viken,"Drammen, Viken, 노르웨이",59.714421,10.150195
+NOR:32940066B25760820740047,Frogn,Viken,"Frogn, Viken, 노르웨이",59.665299,10.684143
+NOR:32940066B26029712740580,Vestre Toten,Innlandet,"Vestre Toten, Innlandet, 노르웨이",60.645267,10.622815
+NOR:32940066B26109461219477,Bjørnafjorden,Vestland,"Bjørnafjorden, Vestland, 노르웨이",60.217047,5.701129
+NOR:32940066B26798143659665,Deatnu – Tana,Troms og Finnmark,"Deatnu – Tana, Troms og Finnmark, 노르웨이",70.214151,27.613834
+NOR:32940066B26836107003758,Gulen,Vestland,"Gulen, Vestland, 노르웨이",60.969706,5.218324
+NOR:32940066B27113070025915,Aukra,Møre og Romsdal,"Aukra, Møre og Romsdal, 노르웨이",62.810907,6.886824
+NOR:32940066B2737774553322,Sauda,Rogaland,"Sauda, Rogaland, 노르웨이",59.703443,6.450453
+NOR:32940066B27472375443412,Snåase – Snåsa,Trøndelag,"Snåase – Snåsa, Trøndelag, 노르웨이",64.204649,12.627172
+NOR:32940066B28305813112412,Vestby,Viken,"Vestby, Viken, 노르웨이",59.569514,10.735608
+NOR:32940066B28315751816585,Haugesund,Rogaland,"Haugesund, Rogaland, 노르웨이",59.447223,5.294150
+NOR:32940066B28697068445068,Øystre Slidre,Innlandet,"Øystre Slidre, Innlandet, 노르웨이",61.243874,9.097712
+NOR:32940066B28854618345514,Farsund,Agder,"Farsund, Agder, 노르웨이",58.136266,6.774617
+NOR:32940066B30007109903285,Stord,Vestland,"Stord, Vestland, 노르웨이",59.824658,5.466368
+NOR:32940066B30699306327445,Sokndal,Rogaland,"Sokndal, Rogaland, 노르웨이",58.375196,6.338113
+NOR:32940066B30985884086026,Lyngen,Troms og Finnmark,"Lyngen, Troms og Finnmark, 노르웨이",69.681730,20.105731
+NOR:32940066B31173759961438,Vardø,Troms og Finnmark,"Vardø, Troms og Finnmark, 노르웨이",70.334237,30.626775
+NOR:32940066B31324369548615,Sør-Varanger,Troms og Finnmark,"Sør-Varanger, Troms og Finnmark, 노르웨이",69.626837,29.623675
+NOR:32940066B32057358152191,Vestvågøy,Nordland,"Vestvågøy, Nordland, 노르웨이",68.213702,13.776478
+NOR:32940066B32857566217057,Røros,Trøndelag,"Røros, Trøndelag, 노르웨이",62.577139,11.729246
+NOR:32940066B33204941307323,Sola,Rogaland,"Sola, Rogaland, 노르웨이",58.882885,5.613901
+NOR:32940066B33254716010494,Birkenes,Agder,"Birkenes, Agder, 노르웨이",58.446676,8.195927
+NOR:32940066B33340211701430,Fjaler,Vestland,"Fjaler, Vestland, 노르웨이",61.283383,5.415792
+NOR:32940066B33888055676764,Tingvoll,Møre og Romsdal,"Tingvoll, Møre og Romsdal, 노르웨이",62.948783,8.179924
+NOR:32940066B33984944300207,Gáivuotna – Kåfjord – Kaivuono,Troms og Finnmark,"Gáivuotna – Kåfjord – Kaivuono, Troms og Finnmark, 노르웨이",69.462145,20.775554
+NOR:32940066B34061715588163,Gjøvik,Innlandet,"Gjøvik, Innlandet, 노르웨이",60.887735,10.470492
+NOR:32940066B3480410525857,Rindal,Trøndelag,"Rindal, Trøndelag, 노르웨이",63.031603,9.291819
+NOR:32940066B35030844488722,Rollag,Viken,"Rollag, Viken, 노르웨이",60.011122,9.218263
+NOR:32940066B35086870140403,Sande,Møre og Romsdal,"Sande, Møre og Romsdal, 노르웨이",62.232868,5.590139
+NOR:32940066B35091390342862,Kvæfjord,Troms og Finnmark,"Kvæfjord, Troms og Finnmark, 노르웨이",68.664249,16.023890
+NOR:32940066B35161096379953,Time,Rogaland,"Time, Rogaland, 노르웨이",58.708665,5.771527
+NOR:32940066B35166146831508,Strand,Rogaland,"Strand, Rogaland, 노르웨이",59.037826,6.066505
+NOR:32940066B35327123641326,Surnadal,Møre og Romsdal,"Surnadal, Møre og Romsdal, 노르웨이",62.920405,8.861279
+NOR:32940066B35571373421210,Masfjorden,Vestland,"Masfjorden, Vestland, 노르웨이",60.864692,5.491500
+NOR:32940066B35999703800602,Tromsø,Troms og Finnmark,"Tromsø, Troms og Finnmark, 노르웨이",69.637577,19.084610
+NOR:32940066B36085819589868,Vennesla,Agder,"Vennesla, Agder, 노르웨이",58.331011,7.830026
+NOR:32940066B36122792606007,Skien,Vestfold og Telemark,"Skien, Vestfold og Telemark, 노르웨이",59.255617,9.486668
+NOR:32940066B36283550237307,Hareid,Møre og Romsdal,"Hareid, Møre og Romsdal, 노르웨이",62.354917,5.986429
+NOR:32940066B36343087259078,Lier,Viken,"Lier, Viken, 노르웨이",59.863000,10.233768
+NOR:32940066B36390391084189,Kvænangen,Troms og Finnmark,"Kvænangen, Troms og Finnmark, 노르웨이",69.798212,22.076190
+NOR:32940066B36548930800442,Kongsberg,Viken,"Kongsberg, Viken, 노르웨이",59.577992,9.668509
+NOR:32940066B36627401897124,Stange,Innlandet,"Stange, Innlandet, 노르웨이",60.644154,11.332844
+NOR:32940066B36645433944550,Kragerø,Vestfold og Telemark,"Kragerø, Vestfold og Telemark, 노르웨이",58.881738,9.326817
+NOR:32940066B36653094284093,Trysil,Innlandet,"Trysil, Innlandet, 노르웨이",61.328308,12.288414
+NOR:32940066B36915422023788,Hå,Rogaland,"Hå, Rogaland, 노르웨이",58.599190,5.739392
+NOR:32940066B36989425734234,Raarvihke – Røyrvik,Trøndelag,"Raarvihke – Røyrvik, Trøndelag, 노르웨이",64.901107,13.637235
+NOR:32940066B37069237445865,Hvaler,Viken,"Hvaler, Viken, 노르웨이",59.068315,10.977543
+NOR:32940066B37195893598811,Søndre Land,Innlandet,"Søndre Land, Innlandet, 노르웨이",60.676359,10.271267
+NOR:32940066B37786490544344,Klepp,Rogaland,"Klepp, Rogaland, 노르웨이",58.764894,5.598085
+NOR:32940066B37788336507203,Kinn,Vestland,"Kinn, Vestland, 노르웨이",61.956383,5.126544
+NOR:32940066B38077475868535,Austevoll,Vestland,"Austevoll, Vestland, 노르웨이",60.048653,5.192917
+NOR:32940066B38368937812596,Solund,Vestland,"Solund, Vestland, 노르웨이",61.111453,4.864083
+NOR:32940066B38387519450161,Tokke,Vestfold og Telemark,"Tokke, Vestfold og Telemark, 노르웨이",59.461942,7.912250
+NOR:32940066B3865889161782,Nome,Vestfold og Telemark,"Nome, Vestfold og Telemark, 노르웨이",59.274841,9.125512
+NOR:32940066B38963426407638,Marker,Viken,"Marker, Viken, 노르웨이",59.486750,11.651877
+NOR:32940066B39109717834596,Lillehammer,Innlandet,"Lillehammer, Innlandet, 노르웨이",61.127894,10.390780
+NOR:32940066B3913312060285,Øyer,Innlandet,"Øyer, Innlandet, 노르웨이",61.319618,10.535435
+NOR:32940066B39258845114486,Ringerike,Viken,"Ringerike, Viken, 노르웨이",60.294165,10.088214
+NOR:32940066B39420386992885,Nannestad,Viken,"Nannestad, Viken, 노르웨이",60.233787,10.962738
+NOR:32940066B39591035625029,Hægebostad,Agder,"Hægebostad, Agder, 노르웨이",58.471504,7.200318
+NOR:32940066B39920025214667,Aurskog-Høland,Viken,"Aurskog-Høland, Viken, 노르웨이",59.820275,11.613894
+NOR:32940066B40149137491238,Rauma,Møre og Romsdal,"Rauma, Møre og Romsdal, 노르웨이",62.445627,7.775142
+NOR:32940066B40237368927638,Larvik,Vestfold og Telemark,"Larvik, Vestfold og Telemark, 노르웨이",59.211001,9.960303
+NOR:32940066B40317512883408,Lindesnes,Agder,"Lindesnes, Agder, 노르웨이",58.179109,7.450520
+NOR:32940066B40975684794940,Kvam,Vestland,"Kvam, Vestland, 노르웨이",60.386179,6.123033
+NOR:32940066B41261140163965,Båtsfjord,Troms og Finnmark,"Båtsfjord, Troms og Finnmark, 노르웨이",70.500112,29.933836
+NOR:32940066B41290846009386,Giske,Møre og Romsdal,"Giske, Møre og Romsdal, 노르웨이",62.524925,6.059334
+NOR:32940066B41358036482887,Steigen,Nordland,"Steigen, Nordland, 노르웨이",67.811840,15.303533
+NOR:32940066B41670380007102,Åmot,Innlandet,"Åmot, Innlandet, 노르웨이",61.254958,11.499375
+NOR:32940066B41777600767594,Melhus,Trøndelag,"Melhus, Trøndelag, 노르웨이",63.158829,10.272089
+NOR:32940066B42984759956584,Iveland,Agder,"Iveland, Agder, 노르웨이",58.437669,7.942974
+NOR:32940066B43079770219851,Tønsberg,Vestfold og Telemark,"Tønsberg, Vestfold og Telemark, 노르웨이",59.367662,10.392115
+NOR:32940066B43128900636871,Fauske – Fuossko,Nordland,"Fauske – Fuossko, Nordland, 노르웨이",67.221124,15.812543
+NOR:32940066B44023214298710,Sykkylven,Møre og Romsdal,"Sykkylven, Møre og Romsdal, 노르웨이",62.350309,6.655564
+NOR:32940066B44748442464816,Arendal,Agder,"Arendal, Agder, 노르웨이",58.490556,8.761503
+NOR:32940066B45020456743223,Vestre Slidre,Innlandet,"Vestre Slidre, Innlandet, 노르웨이",61.032682,8.884694
+NOR:32940066B45088321518424,Sørreisa,Troms og Finnmark,"Sørreisa, Troms og Finnmark, 노르웨이",69.091908,18.166386
+NOR:32940066B45186501383159,Rana,Nordland,"Rana, Nordland, 노르웨이",66.415017,14.509757
+NOR:32940066B45654704248040,Stavanger,Rogaland,"Stavanger, Rogaland, 노르웨이",59.114839,5.806152
+NOR:32940066B45801423472210,Vik,Vestland,"Vik, Vestland, 노르웨이",61.021732,6.542811
+NOR:32940066B45910953622804,Sula,Møre og Romsdal,"Sula, Møre og Romsdal, 노르웨이",62.421339,6.200209
+NOR:32940066B46308308854208,Meråker,Trøndelag,"Meråker, Trøndelag, 노르웨이",63.404034,11.831545
+NOR:32940066B4658232225459,Levanger,Trøndelag,"Levanger, Trøndelag, 노르웨이",63.658266,11.267064
+NOR:32940066B46918886449776,Grane,Nordland,"Grane, Nordland, 노르웨이",65.398552,13.450266
+NOR:32940066B48146005626798,Tinn,Vestfold og Telemark,"Tinn, Vestfold og Telemark, 노르웨이",59.997261,8.562986
+NOR:32940066B4861824124463,Værøy,Nordland,"Værøy, Nordland, 노르웨이",67.681582,12.678992
+NOR:32940066B48682092773276,Alvdal,Innlandet,"Alvdal, Innlandet, 노르웨이",62.067913,10.507634
+NOR:32940066B48702614540006,Bremanger,Vestland,"Bremanger, Vestland, 노르웨이",61.802114,5.347939
+NOR:32940066B4901922032520,Bergen,Vestland,"Bergen, Vestland, 노르웨이",60.363258,5.388339
+NOR:32940066B49084179250687,Salangen,Troms og Finnmark,"Salangen, Troms og Finnmark, 노르웨이",68.893862,17.881877
+NOR:32940066B491538143045,Namsskogan,Trøndelag,"Namsskogan, Trøndelag, 노르웨이",64.864767,13.009386
+NOR:32940066B4916668054408,Tynset,Innlandet,"Tynset, Innlandet, 노르웨이",62.399597,10.542088
+NOR:32940066B49402493994673,Suldal,Rogaland,"Suldal, Rogaland, 노르웨이",59.517470,6.605554
+NOR:32940066B49499920473750,Midtre Gauldal,Trøndelag,"Midtre Gauldal, Trøndelag, 노르웨이",62.901747,10.534264
+NOR:32940066B49630959998578,Fitjar,Vestland,"Fitjar, Vestland, 노르웨이",59.901620,5.350734
+NOR:32940066B49697908293539,Sveio,Vestland,"Sveio, Vestland, 노르웨이",59.578940,5.404860
+NOR:32940066B49811932500941,Rennebu,Trøndelag,"Rennebu, Trøndelag, 노르웨이",62.807909,9.880990
+NOR:32940066B49840593033359,Stryn,Vestland,"Stryn, Vestland, 노르웨이",61.849971,6.917492
+NOR:32940066B49920729182413,Aarborte – Hattfjelldal,Nordland,"Aarborte – Hattfjelldal, Nordland, 노르웨이",65.504330,14.137120
+NOR:32940066B49968762691577,Verdal,Trøndelag,"Verdal, Trøndelag, 노르웨이",63.786283,12.014124
+NOR:32940066B50657201266250,Nord-Odal,Innlandet,"Nord-Odal, Innlandet, 노르웨이",60.437967,11.581520
+NOR:32940066B51006648718425,Vindafjord,Rogaland,"Vindafjord, Rogaland, 노르웨이",59.546557,5.799179
+NOR:32940066B511182896487,Skjåk,Innlandet,"Skjåk, Innlandet, 노르웨이",61.933707,7.886515
+NOR:32940066B51458719771416,Tolga,Innlandet,"Tolga, Innlandet, 노르웨이",62.357024,11.082250
+NOR:32940066B51685284087926,Kristiansund,Møre og Romsdal,"Kristiansund, Møre og Romsdal, 노르웨이",63.077001,7.795752
+NOR:32940066B51964849778888,Sør-Aurdal,Innlandet,"Sør-Aurdal, Innlandet, 노르웨이",60.678985,9.632232
+NOR:32940066B52546838543659,Trondheim,Trøndelag,"Trondheim, Trøndelag, 노르웨이",63.340627,10.434257
+NOR:32940066B53055297020253,Samnanger,Vestland,"Samnanger, Vestland, 노르웨이",60.400181,5.795217
+NOR:32940066B53266563541332,Våler i Viken,Viken,"Våler i Viken, Viken, 노르웨이",59.457475,10.933669
+NOR:32940066B53598824751079,Ås,Viken,"Ås, Viken, 노르웨이",59.678598,10.783812
+NOR:32940066B5370675334735,Stad,Vestland,"Stad, Vestland, 노르웨이",61.977525,5.758157
+NOR:32940066B53859697816423,Vågan,Nordland,"Vågan, Nordland, 노르웨이",68.289284,14.557964
+NOR:32940066B53974391570472,Bjerkreim,Rogaland,"Bjerkreim, Rogaland, 노르웨이",58.662480,6.200606
+NOR:32940066B54018743513433,Holtålen,Trøndelag,"Holtålen, Trøndelag, 노르웨이",62.851555,11.246317
+NOR:32940066B54306760914611,Nissedal,Vestfold og Telemark,"Nissedal, Vestfold og Telemark, 노르웨이",59.059931,8.541101
+NOR:32940066B54588490803219,Kvitsøy,Rogaland,"Kvitsøy, Rogaland, 노르웨이",59.061685,5.416371
+NOR:32940066B54920812395853,Sandefjord,Vestfold og Telemark,"Sandefjord, Vestfold og Telemark, 노르웨이",59.103350,10.129515
+NOR:32940066B55460834412186,Røst,Nordland,"Røst, Nordland, 노르웨이",67.497091,12.045155
+NOR:32940066B55502234599226,Aurland,Vestland,"Aurland, Vestland, 노르웨이",60.858517,7.238557
+NOR:32940066B55560345339311,Tysvær,Rogaland,"Tysvær, Rogaland, 노르웨이",59.379516,5.587128
+NOR:32940066B55690676900977,Kvinesdal,Agder,"Kvinesdal, Agder, 노르웨이",58.510003,6.978095
+NOR:32940066B55729431543603,Bygland,Agder,"Bygland, Agder, 노르웨이",58.884752,7.658918
+NOR:32940066B56101278293151,Evenes,Nordland,"Evenes, Nordland, 노르웨이",68.510004,16.964983
+NOR:32940066B56135217084713,Moskenes,Nordland,"Moskenes, Nordland, 노르웨이",67.934610,12.978145
+NOR:32940066B56240845071613,Namsos – Nåavmesjenjaelmie,Trøndelag,"Namsos – Nåavmesjenjaelmie, Trøndelag, 노르웨이",64.460988,11.431365
+NOR:32940066B56300476605275,Jevnaker,Viken,"Jevnaker, Viken, 노르웨이",60.279894,10.394209
+NOR:32940066B56348177072448,Karlsøy,Troms og Finnmark,"Karlsøy, Troms og Finnmark, 노르웨이",70.040021,19.417016
+NOR:32940066B56497957758711,Øksnes,Nordland,"Øksnes, Nordland, 노르웨이",68.865542,15.058520
+NOR:32940066B5649913693484,Sømna,Nordland,"Sømna, Nordland, 노르웨이",65.323808,12.236639
+NOR:32940066B56564898310144,Nord-Fron,Innlandet,"Nord-Fron, Innlandet, 노르웨이",61.583256,9.522172
+NOR:32940066B56589407781195,Lurøy,Nordland,"Lurøy, Nordland, 노르웨이",66.410925,13.001342
+NOR:32940066B56929537890571,Osterøy,Vestland,"Osterøy, Vestland, 노르웨이",60.536536,5.550878
+NOR:32940066B56999860144009,Smøla,Møre og Romsdal,"Smøla, Møre og Romsdal, 노르웨이",63.387214,8.009624
+NOR:32940066B57207714011963,Lillesand,Agder,"Lillesand, Agder, 노르웨이",58.234965,8.295966
+NOR:32940066B57308717620735,Vega,Nordland,"Vega, Nordland, 노르웨이",65.661523,11.918534
+NOR:32940066B57411281797488,Lierne,Trøndelag,"Lierne, Trøndelag, 노르웨이",64.367607,13.627655
+NOR:32940066B5775744583755,Bykle,Agder,"Bykle, Agder, 노르웨이",59.437362,7.203507
+NOR:32940066B5791324775369,Nore og Uvdal,Viken,"Nore og Uvdal, Viken, 노르웨이",60.277174,8.448465
+NOR:32940066B58028483548474,Leirfjord,Nordland,"Leirfjord, Nordland, 노르웨이",66.093427,13.070838
+NOR:32940066B58470344165431,Rakkestad,Viken,"Rakkestad, Viken, 노르웨이",59.371602,11.416428
+NOR:32940066B59042701002127,Grue,Innlandet,"Grue, Innlandet, 노르웨이",60.441239,12.225514
+NOR:32940066B59061352064442,Frøya,Trøndelag,"Frøya, Trøndelag, 노르웨이",63.743111,8.676043
+NOR:32940066B59270112987635,Lærdal,Vestland,"Lærdal, Vestland, 노르웨이",61.041218,7.744487
+NOR:32940066B59675887086136,Nord-Aurdal,Innlandet,"Nord-Aurdal, Innlandet, 노르웨이",60.966132,9.282408
+NOR:32940066B5983282010396,Bardu,Troms og Finnmark,"Bardu, Troms og Finnmark, 노르웨이",68.663589,18.894331
+NOR:32940066B59929133948642,Oppdal,Trøndelag,"Oppdal, Trøndelag, 노르웨이",62.541213,9.540108
+NOR:32940066B60215031285359,Fedje,Vestland,"Fedje, Vestland, 노르웨이",60.771588,4.716097
+NOR:32940066B60283312211875,Askøy,Vestland,"Askøy, Vestland, 노르웨이",60.471213,5.134278
+NOR:32940066B60921371889847,Sel,Innlandet,"Sel, Innlandet, 노르웨이",61.774079,9.474799
+NOR:32940066B60954007172582,Midt-Telemark,Vestfold og Telemark,"Midt-Telemark, Vestfold og Telemark, 노르웨이",59.429801,9.134797
+NOR:32940066B62177187911394,Flakstad,Nordland,"Flakstad, Nordland, 노르웨이",68.063098,13.233393
+NOR:32940066B63096713419472,Ullensvang,Vestland,"Ullensvang, Vestland, 노르웨이",60.097136,6.814293
+NOR:32940066B63259504796412,Herøy i Møre og Romsdal,Møre og Romsdal,"Herøy i Møre og Romsdal, Møre og Romsdal, 노르웨이",62.300144,5.683048
+NOR:32940066B63330082811855,Vang,Innlandet,"Vang, Innlandet, 노르웨이",61.217647,8.475759
+NOR:32940066B63608859848310,Færder,Vestfold og Telemark,"Færder, Vestfold og Telemark, 노르웨이",59.174211,10.416149
+NOR:32940066B63718423002843,Oslo,Oslo,"Oslo, Oslo, 노르웨이",59.980719,10.739909
+NOR:32940066B64210825536333,Nordkapp,Troms og Finnmark,"Nordkapp, Troms og Finnmark, 노르웨이",70.926248,25.821448
+NOR:32940066B64225525177185,Bømlo,Vestland,"Bømlo, Vestland, 노르웨이",59.750195,5.210320
+NOR:32940066B645078083504,Porsgrunn,Vestfold og Telemark,"Porsgrunn, Vestfold og Telemark, 노르웨이",59.118418,9.757970
+NOR:32940066B64899272124166,Bindal,Nordland,"Bindal, Nordland, 노르웨이",65.110772,12.583066
+NOR:32940066B66241043027872,Nittedal,Viken,"Nittedal, Viken, 노르웨이",60.084125,10.854050
+NOR:32940066B66260240126399,Kvinnherad,Vestland,"Kvinnherad, Vestland, 노르웨이",59.974558,6.072321
+NOR:32940066B66620437590327,Dielddanuorri – Tjeldsund,Troms og Finnmark,"Dielddanuorri – Tjeldsund, Troms og Finnmark, 노르웨이",68.573588,16.714026
+NOR:32940066B66812842262257,Nesodden,Viken,"Nesodden, Viken, 노르웨이",59.792475,10.645463
+NOR:32940066B67132844945773,Gjesdal,Rogaland,"Gjesdal, Rogaland, 노르웨이",58.812991,6.252553
+NOR:32940066B67573287502914,Ålesund,Møre og Romsdal,"Ålesund, Møre og Romsdal, 노르웨이",62.538106,6.591490
+NOR:32940066B6768580678560,Stranda,Møre og Romsdal,"Stranda, Møre og Romsdal, 노르웨이",62.133290,6.982062
+NOR:32940066B67778963610517,Orkland,Trøndelag,"Orkland, Trøndelag, 노르웨이",63.266867,9.646238
+NOR:32940066B68097034088420,Malvik,Trøndelag,"Malvik, Trøndelag, 노르웨이",63.346501,10.861663
+NOR:32940066B68097345330099,Vanylven,Møre og Romsdal,"Vanylven, Møre og Romsdal, 노르웨이",62.084556,5.648223
+NOR:32940066B68163083795833,Lesja,Innlandet,"Lesja, Innlandet, 노르웨이",62.191465,8.635212
+NOR:32940066B69314024297951,Asker,Viken,"Asker, Viken, 노르웨이",59.705280,10.462562
+NOR:32940066B69820007646291,Kviteseid,Vestfold og Telemark,"Kviteseid, Vestfold og Telemark, 노르웨이",59.370111,8.491087
+NOR:32940066B70001378349807,Eigersund,Rogaland,"Eigersund, Rogaland, 노르웨이",58.501603,6.141045
+NOR:32940066B70109272829008,Gamvik,Troms og Finnmark,"Gamvik, Troms og Finnmark, 노르웨이",70.792190,27.897132
+NOR:32940066B70360321272096,Malvik,Trøndelag,"Malvik, Trøndelag, 노르웨이",63.373054,10.759095
+NOR:32940066B7036382188618,Nes (tidligere Nes i Akershus),Viken,"Nes (tidligere Nes i Akershus), Viken, 노르웨이",60.140346,11.498769
+NOR:32940066B70807718659533,Årdal,Vestland,"Årdal, Vestland, 노르웨이",61.292619,7.813829
+NOR:32940066B70831451867811,Åmli,Agder,"Åmli, Agder, 노르웨이",58.803994,8.339620
+NOR:32940066B7095223561381,Ørsta,Møre og Romsdal,"Ørsta, Møre og Romsdal, 노르웨이",62.227015,6.341547
+NOR:32940066B71075753464262,Bodø,Nordland,"Bodø, Nordland, 노르웨이",67.264332,14.843033
+NOR:32940066B71163117933181,Hábmer – Hamarøy,Nordland,"Hábmer – Hamarøy, Nordland, 노르웨이",67.908963,16.177646
+NOR:32940066B71336679123757,Indre Østfold,Viken,"Indre Østfold, Viken, 노르웨이",59.596549,11.215059
+NOR:32940066B71720263424212,Senja,Troms og Finnmark,"Senja, Troms og Finnmark, 노르웨이",69.316511,17.612521
+NOR:32940066B72249851970730,Ullensaker,Viken,"Ullensaker, Viken, 노르웨이",60.150151,11.197531
+NOR:32940066B72254925593723,Vevelstad,Nordland,"Vevelstad, Nordland, 노르웨이",65.639894,12.702842
+NOR:32940066B72484874787380,Flesberg,Viken,"Flesberg, Viken, 노르웨이",59.848670,9.492556
+NOR:32940066B72701568915906,Nome,Vestfold og Telemark,"Nome, Vestfold og Telemark, 노르웨이",59.158456,9.269792
+NOR:32940066B73079154929946,Sør-Odal,Innlandet,"Sør-Odal, Innlandet, 노르웨이",60.223340,11.754247
+NOR:32940066B73261056171947,Sørfold,Nordland,"Sørfold, Nordland, 노르웨이",67.511256,15.784249
+NOR:32940066B73324794967115,Loppa,Troms og Finnmark,"Loppa, Troms og Finnmark, 노르웨이",70.212262,21.956032
+NOR:32940066B7333110913686,Narvik,Nordland,"Narvik, Nordland, 노르웨이",68.268835,17.313672
+NOR:32940066B73467456237637,Gloppen,Vestland,"Gloppen, Vestland, 노르웨이",61.719085,6.166666
+NOR:32940066B73508031040962,Osen,Trøndelag,"Osen, Trøndelag, 노르웨이",64.273451,10.646964
+NOR:32940066B73618622300728,Froland,Agder,"Froland, Agder, 노르웨이",58.598029,8.416223
+NOR:32940066B73932337002952,Lunner,Viken,"Lunner, Viken, 노르웨이",60.244790,10.665174
+NOR:32940066B74021315878288,Hemsedal,Viken,"Hemsedal, Viken, 노르웨이",60.910480,8.468635
+NOR:32940066B74256324444755,Brønnøy,Nordland,"Brønnøy, Nordland, 노르웨이",65.412147,12.674866
+NOR:32940066B74456738650483,Øygarden,Vestland,"Øygarden, Vestland, 노르웨이",60.349080,5.018616
+NOR:32940066B74571226419970,Bærum,Viken,"Bærum, Viken, 노르웨이",59.942525,10.494961
+NOR:32940066B75260562593403,Måsøy,Troms og Finnmark,"Måsøy, Troms og Finnmark, 노르웨이",70.835849,24.786781
+NOR:32940066B7541284850451,Flatanger,Trøndelag,"Flatanger, Trøndelag, 노르웨이",64.424886,10.872105
+NOR:32940066B75511608956643,Alver,Vestland,"Alver, Vestland, 노르웨이",60.672337,5.285632
+NOR:32940066B75632245692538,Gjerstad,Agder,"Gjerstad, Agder, 노르웨이",58.888730,8.978796
+NOR:32940066B75686570343592,Luster,Vestland,"Luster, Vestland, 노르웨이",61.540930,7.444763
+NOR:32940066B75712651864564,Vefsn,Nordland,"Vefsn, Nordland, 노르웨이",65.853434,13.225880
+NOR:32940066B75983466265261,Nordre Land,Innlandet,"Nordre Land, Innlandet, 노르웨이",60.945174,9.969756
+NOR:32940066B76492997598794,Leka,Trøndelag,"Leka, Trøndelag, 노르웨이",65.085908,11.716956
+NOR:32940066B76493807357288,Ulstein,Møre og Romsdal,"Ulstein, Møre og Romsdal, 노르웨이",62.332848,5.881860
+NOR:32940066B76650068125450,Siljan,Vestfold og Telemark,"Siljan, Vestfold og Telemark, 노르웨이",59.310047,9.725890
+NOR:32940066B77290420751083,Sirdal,Agder,"Sirdal, Agder, 노르웨이",58.865842,6.839691
+NOR:32940066B77398559069924,Halden,Viken,"Halden, Viken, 노르웨이",59.086072,11.498541
+NOR:32940066B77650688838121,Østre Toten,Innlandet,"Østre Toten, Innlandet, 노르웨이",60.608399,10.890097
+NOR:32940066B78089978604643,Stjørdal,Trøndelag,"Stjørdal, Trøndelag, 노르웨이",63.464858,11.211888
+NOR:32940066B78190768567824,Frosta,Trøndelag,"Frosta, Trøndelag, 노르웨이",63.607873,10.796194
+NOR:32940066B78203920910286,Åsnes,Innlandet,"Åsnes, Innlandet, 노르웨이",60.649824,12.167661
+NOR:32940066B7824954980410,Sør-Fron,Innlandet,"Sør-Fron, Innlandet, 노르웨이",61.537827,9.788732
+NOR:32940066B78275003327859,Vegårshei,Agder,"Vegårshei, Agder, 노르웨이",58.758701,8.823888
+NOR:32940066B78696730637264,Bamble,Vestfold og Telemark,"Bamble, Vestfold og Telemark, 노르웨이",59.013166,9.529186
+NOR:32940066B78745793393412,Indre Fosen,Trøndelag,"Indre Fosen, Trøndelag, 노르웨이",63.679562,10.278958
+NOR:32940066B78971820126924,Beiarn,Nordland,"Beiarn, Nordland, 노르웨이",66.887078,14.658216
+NOR:32940066B79023391881768,Porsanger – Porsáŋgu – Porsanki,Troms og Finnmark,"Porsanger – Porsáŋgu – Porsanki, Troms og Finnmark, 노르웨이",70.151377,25.124306
+NOR:32940066B79237477135942,Grong,Trøndelag,"Grong, Trøndelag, 노르웨이",64.514504,12.589903
+NOR:32940066B79267065758575,Dyrøy,Troms og Finnmark,"Dyrøy, Troms og Finnmark, 노르웨이",69.034372,17.694197
+NOR:32940066B79364027932221,Inderøy,Trøndelag,"Inderøy, Trøndelag, 노르웨이",63.846427,11.033338
+NOR:32940066B80054019347071,Steinkjer,Trøndelag,"Steinkjer, Trøndelag, 노르웨이",64.049432,11.529722
+NOR:32940066B80219238879575,Løten,Innlandet,"Løten, Innlandet, 노르웨이",60.849079,11.390559
+NOR:32940066B80449552229871,Målselv,Troms og Finnmark,"Målselv, Troms og Finnmark, 노르웨이",68.911137,19.384821
+NOR:32940066B81047491606485,Etnedal,Innlandet,"Etnedal, Innlandet, 노르웨이",60.974308,9.641166
+NOR:32940066B81478897194942,Gol,Viken,"Gol, Viken, 노르웨이",60.746821,8.999943
+NOR:32940066B8183916496326,Meløy,Nordland,"Meløy, Nordland, 노르웨이",66.765928,13.879601
+NOR:32940066B82371382140877,Hustadvika,Møre og Romsdal,"Hustadvika, Møre og Romsdal, 노르웨이",62.886071,7.226588
+NOR:32940066B82621939466545,Balsfjord,Troms og Finnmark,"Balsfjord, Troms og Finnmark, 노르웨이",69.246319,19.256245
+NOR:32940066B82717309534050,Enebakk,Viken,"Enebakk, Viken, 노르웨이",59.766263,11.102875
+NOR:32940066B82785233319332,Unjárga – Nesseby,Troms og Finnmark,"Unjárga – Nesseby, Troms og Finnmark, 노르웨이",70.137492,28.772990
+NOR:32940066B83824857110377,Eidskog,Innlandet,"Eidskog, Innlandet, 노르웨이",59.996586,12.062076
+NOR:32940066B84171816442530,Ringsaker,Innlandet,"Ringsaker, Innlandet, 노르웨이",60.995630,10.850748
+NOR:32940066B84201547006410,Modalen,Vestland,"Modalen, Vestland, 노르웨이",60.887533,5.930032
+NOR:32940066B84504308308632,Øvre Eiker,Viken,"Øvre Eiker, Viken, 노르웨이",59.753462,9.848045
+NOR:32940066B8458567725775,Krødsherad,Viken,"Krødsherad, Viken, 노르웨이",60.197874,9.667962
+NOR:32940066B84686531121141,Ibestad,Troms og Finnmark,"Ibestad, Troms og Finnmark, 노르웨이",68.831533,17.163571
+NOR:32940066B84930642158137,Nesbyen (tidligere Nes i Buskerud),Viken,"Nesbyen (tidligere Nes i Buskerud), Viken, 노르웨이",60.551711,9.072141
+NOR:32940066B84991510632500,Engerdal,Innlandet,"Engerdal, Innlandet, 노르웨이",61.981717,11.954091
+NOR:32940066B85014407238647,Hammerfest – Hámmerfeasta,Troms og Finnmark,"Hammerfest – Hámmerfeasta, Troms og Finnmark, 노르웨이",70.483113,23.904810
+NOR:32940066B85019913506083,Hyllestad,Vestland,"Hyllestad, Vestland, 노르웨이",61.188209,5.264522
+NOR:32940066B85228006274966,Rælingen,Viken,"Rælingen, Viken, 노르웨이",59.882423,11.076138
+NOR:32940066B85577406128370,Hole,Viken,"Hole, Viken, 노르웨이",60.045031,10.294756
+NOR:32940066B85950179795959,Vadsø,Troms og Finnmark,"Vadsø, Troms og Finnmark, 노르웨이",70.232879,29.683259
+NOR:32940066B86126443877865,Flå,Viken,"Flå, Viken, 노르웨이",60.415809,9.502296
+NOR:32940066B86514190009503,Sandnes,Rogaland,"Sandnes, Rogaland, 노르웨이",58.978803,6.314584
+NOR:32940066B8731654845091,Tysnes,Vestland,"Tysnes, Vestland, 노르웨이",59.995176,5.549002
+NOR:32940066B87368117246401,Kinn,Vestland,"Kinn, Vestland, 노르웨이",61.620993,5.368989
+NOR:32940066B8770320411939,Sarpsborg,Viken,"Sarpsborg, Viken, 노르웨이",59.286031,11.160681
+NOR:32940066B87787221226129,Vestnes,Møre og Romsdal,"Vestnes, Møre og Romsdal, 노르웨이",62.564305,7.066840
+NOR:32940066B87841841753069,Lebesby,Troms og Finnmark,"Lebesby, Troms og Finnmark, 노르웨이",70.477685,26.757740
+NOR:32940066B88106819472103,Valle,Agder,"Valle, Agder, 노르웨이",59.165028,7.432603
+NOR:32940066B88190127696239,Guovdageaidnu – Kautokeino,Troms og Finnmark,"Guovdageaidnu – Kautokeino, Troms og Finnmark, 노르웨이",69.131711,23.554393
+NOR:32940066B88348481369258,Bokn,Rogaland,"Bokn, Rogaland, 노르웨이",59.213767,5.432313
+NOR:32940066B88714062912416,Kárášjohka – Karasjok,Troms og Finnmark,"Kárášjohka – Karasjok, Troms og Finnmark, 노르웨이",69.408725,25.138541
+NOR:32940066B89104279923020,Lørenskog,Viken,"Lørenskog, Viken, 노르웨이",59.892712,10.968999
+NOR:32940066B89620248526946,Rendalen,Innlandet,"Rendalen, Innlandet, 노르웨이",61.818157,11.278112
+NOR:32940066B89814490691436,Aure,Møre og Romsdal,"Aure, Møre og Romsdal, 노르웨이",63.258064,8.500941
+NOR:32940066B90038480754443,Gratangen,Troms og Finnmark,"Gratangen, Troms og Finnmark, 노르웨이",68.687170,17.520511
+NOR:32940066B90325381944694,Overhalla,Trøndelag,"Overhalla, Trøndelag, 노르웨이",64.455739,11.904721
+NOR:32940066B90361798946806,Tydal,Trøndelag,"Tydal, Trøndelag, 노르웨이",63.007825,11.808032
+NOR:32940066B90451434046777,Gildeskål,Nordland,"Gildeskål, Nordland, 노르웨이",66.968471,14.118117
+NOR:32940066B9066446882109,Notodden,Vestfold og Telemark,"Notodden, Vestfold og Telemark, 노르웨이",59.653047,9.152655
+NOR:32940066B90848994069240,Høyanger,Vestland,"Høyanger, Vestland, 노르웨이",61.138804,5.922718
+NOR:32940066B91663702584411,Nesna,Nordland,"Nesna, Nordland, 노르웨이",66.241120,13.018444
+NOR:32940066B9203268774946,Hurdal,Viken,"Hurdal, Viken, 노르웨이",60.430338,10.949968
+NOR:32940066B92122549005846,Tvedestrand,Agder,"Tvedestrand, Agder, 노르웨이",58.633753,8.938140
+NOR:32940066B92635493692960,Holmestrand,Vestfold og Telemark,"Holmestrand, Vestfold og Telemark, 노르웨이",59.565858,10.158661
+NOR:32940066B92703187791504,Lom,Innlandet,"Lom, Innlandet, 노르웨이",61.713844,8.479196
+NOR:32940066B93351719280968,Loabák – Lavangen,Troms og Finnmark,"Loabák – Lavangen, Troms og Finnmark, 노르웨이",68.727058,17.810957
+NOR:32940066B93907982353220,Fjord,Møre og Romsdal,"Fjord, Møre og Romsdal, 노르웨이",62.287764,7.382654
+NOR:32940066B94089375802619,Gausdal,Innlandet,"Gausdal, Innlandet, 노르웨이",61.271594,9.859971
+NOR:32940066B9455358968725,Modum,Viken,"Modum, Viken, 노르웨이",59.984830,9.962354
+NOR:32940066B94629892880163,Herøy i Nordland,Nordland,"Herøy i Nordland, Nordland, 노르웨이",65.990442,12.213625
+NOR:32940066B94771087740878,Gran,Innlandet,"Gran, Innlandet, 노르웨이",60.429572,10.515326
+NOR:32940066B95701601902497,Seljord,Vestfold og Telemark,"Seljord, Vestfold og Telemark, 노르웨이",59.566108,8.534479
+NOR:32940066B95775545352480,Risør,Agder,"Risør, Agder, 노르웨이",58.743373,9.150617
+NOR:32940066B95944589373057,Fredrikstad,Viken,"Fredrikstad, Viken, 노르웨이",59.229088,10.931920
+NOR:32940066B96166210507688,Vaksdal,Vestland,"Vaksdal, Vestland, 노르웨이",60.676973,5.913399
+NOR:32940066B96382221036168,Harstad – Hárstták,Troms og Finnmark,"Harstad – Hárstták, Troms og Finnmark, 노르웨이",68.798287,16.455028
+NOR:32940066B96656622834690,Ål,Viken,"Ål, Viken, 노르웨이",60.711946,8.386989
+NOR:32940066B96780732796401,Alta,Troms og Finnmark,"Alta, Troms og Finnmark, 노르웨이",69.985832,23.247709
+NOR:32940066B96799277992857,Rødøy,Nordland,"Rødøy, Nordland, 노르웨이",66.570484,13.438643
+NOR:32940066B96961525099767,Dovre,Innlandet,"Dovre, Innlandet, 노르웨이",62.078622,9.458704
+NOR:32940066B97110373057951,Ringebu,Innlandet,"Ringebu, Innlandet, 노르웨이",61.557322,10.319488
+NOR:32940066B97531887381770,Sogndal,Vestland,"Sogndal, Vestland, 노르웨이",61.293173,6.790642
+NOR:32940066B97598396227134,Hasvik,Troms og Finnmark,"Hasvik, Troms og Finnmark, 노르웨이",70.559507,22.483058
+NOR:32940066B97664330333715,Bø,Nordland,"Bø, Nordland, 노르웨이",68.711406,14.602942
+NOR:32940066B97835676749932,Sandefjord,Vestfold og Telemark,"Sandefjord, Vestfold og Telemark, 노르웨이",59.240136,10.179494
+NOR:32940066B98147159620024,Nordreisa – Ráisa – Raisi,Troms og Finnmark,"Nordreisa – Ráisa – Raisi, Troms og Finnmark, 노르웨이",69.509987,21.585620
+NOR:32940066B98272997523685,Hjartdal,Vestfold og Telemark,"Hjartdal, Vestfold og Telemark, 노르웨이",59.700422,8.706685
+NOR:32940066B98625731849370,Storfjord – Omasvuotna – Omasvuono,Troms og Finnmark,"Storfjord – Omasvuotna – Omasvuono, Troms og Finnmark, 노르웨이",69.224403,20.374177
+NOR:32940066B9869452280768,Sunnfjord,Vestland,"Sunnfjord, Vestland, 노르웨이",61.469657,6.111442
+NOR:32940066B99918049201457,Sunndal,Møre og Romsdal,"Sunndal, Møre og Romsdal, 노르웨이",62.583731,8.715480

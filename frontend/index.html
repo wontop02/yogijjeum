@@ -3,12 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<style>body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-</head>
-<body></head><body>
 <title>요기쯤</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -33,6 +28,8 @@
   --f-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -51,10 +48,11 @@
   color-scheme: dark;
 }
 html, body { height: 100%; }
-body { background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 14px; }
+body { margin: 0; background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 14px; }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .app { display: flex; height: 100%; }
 .map-wrap { position: relative; flex: 1; min-width: 0; background: var(--sea); overflow: hidden; }
@@ -66,13 +64,16 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .map-tools button:hover { border-color: var(--line-strong); }
 .scale-note { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); padding: 5px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; transform: translate(12px, -50%); }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; padding: 16px; text-align: center; }
 
-.head { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.head { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; letter-spacing: -0.01em; }
 .no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lede { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+.modes { display: flex; gap: 4px; padding: 3px; border-radius: 9px; background: var(--panel-2); width: max-content; }
+.modes a { padding: 6px 14px; border-radius: 7px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 13px; }
+.modes a[aria-current="page"] { background: var(--land); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 
 .picker { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
 .search { position: relative; }
@@ -80,7 +81,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 .search input::placeholder { color: var(--muted); }
 .sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--land); border: 1px solid var(--line); border-radius: 8px; list-style: none; margin: 0; padding: 4px; z-index: 5; max-height: 260px; overflow: auto; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
 .sugg li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
-.sugg li small { color: var(--muted); }
+.sugg li small { color: var(--muted); text-align: right; }
 .sugg li[aria-selected="true"], .sugg li:hover { background: var(--panel-2); }
 .sel { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .sel-name { flex: 1; min-width: 0; line-height: 1.35; }
@@ -91,14 +92,14 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 .err { margin: 0; color: var(--hot); font-size: 12px; line-height: 1.5; }
 
 .list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
-.list-head { display: grid; grid-template-columns: 28px 1fr 90px; gap: 8px; padding: 8px 8px 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-.row { display: grid; grid-template-columns: 28px 1fr 90px; gap: 8px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
+.list-head { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; padding: 8px 8px 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.row { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
 .row:hover { background: var(--panel-2); }
 .row.latest { background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
 .row .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .row .nm { min-width: 0; }
 .row .nm b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row .nm span { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.row .nm span { font-size: 11px; color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .km { font-family: var(--f-mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
 .empty { padding: 18px 10px; color: var(--muted); line-height: 1.7; font-size: 13px; }
@@ -108,7 +109,8 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 
 .foot { padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
 .foot a { color: inherit; }
-.giveup { border: 0; background: none; text-decoration: underline; color: var(--muted); font-size: 12px; padding: 4px; }
+.giveup { border: 0; background: none; text-decoration: underline; color: var(--muted); font-size: 12px; padding: 4px; white-space: nowrap; flex: none; }
+#credit { min-width: 0; line-height: 1.5; }
 
 .result { margin: 14px 20px 0; padding: 16px; border-radius: 10px; background: var(--ink); color: var(--panel); display: grid; gap: 10px; }
 .result h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
@@ -117,6 +119,42 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 .result .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .result .next { font-family: var(--f-mono); font-size: 12px; opacity: 0.8; }
 .result .go { padding: 9px 14px; }
+
+.stages { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+.stages li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.stages li[aria-current="step"] { background: var(--ink); border-color: var(--ink); color: var(--panel); font-weight: 500; }
+.stages li.done { border-style: dashed; }
+.summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 2px; padding: 10px 8px; border-bottom: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.summary b { color: var(--ink); font-weight: 500; }
+.summary .emo { letter-spacing: 1px; }
+.feedback { width: min(480px, calc(100vw - 32px)); }
+.feedback form { display: flex; flex-direction: column; min-height: 0; }
+.fb-kinds { border: 0; margin: 10px 0 4px; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.fb-kinds legend, .fb-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; padding: 0; }
+.fb-kinds label { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); }
+.fb-label { display: block; margin-top: 10px; }
+.feedback textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); color: var(--ink); font: inherit; resize: vertical; }
+.fb-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.fb-status { font-size: 12px; color: var(--muted); }
+.credit-link { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline; font-size: inherit; }
+.credits { width: min(680px, calc(100vw - 32px)); max-height: min(80vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / 0.25); }
+.credits::backdrop { background: rgb(0 0 0 / 0.35); }
+.credits[open] { display: flex; flex-direction: column; }
+.credits-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.credits-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
+.credits-close { border: 0; background: none; font-size: 18px; padding: 4px 8px; color: var(--muted); }
+.credits-body { overflow: auto; padding: 4px 20px 20px; font-size: 13px; line-height: 1.6; }
+.credits-body h3 { font-size: 14px; margin: 18px 0 6px; }
+.credits-body p { margin: 6px 0; color: var(--muted); }
+.credits-body a { color: var(--ink); }
+.credits-body .table-wrap { overflow-x: auto; margin-top: 8px; }
+.credits-body table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.credits-body th, .credits-body td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.credits-body th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--panel); }
+.credits-body td:nth-child(1), .credits-body td:nth-child(2), .credits-body th { white-space: nowrap; }
+.credits-body td:nth-child(4) { min-width: 140px; }
+.credits-body cite { font-style: normal; }
+.notice { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--panel-2); font-size: 13px; line-height: 1.5; }
 
 @media (max-width: 760px) {
   .app { flex-direction: column; height: auto; min-height: 100%; }
@@ -129,15 +167,17 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   h1 { font-size: 26px; }
 }
 </style>
+</head>
+<body>
 
 <div class="app">
   <div class="map-wrap">
-    <canvas id="map" aria-label="대한민국 행정동 지도. 동네를 눌러 선택하세요."></canvas>
+    <canvas id="map"></canvas>
     <div class="loading" id="loading">지도를 펼치는 중…</div>
     <div class="map-tools">
       <button id="zin" aria-label="확대">+</button>
       <button id="zout" aria-label="축소">−</button>
-      <button id="zreset" aria-label="전국 보기" style="font-size:14px">⌂</button>
+      <button id="zreset" aria-label="처음 배율로" style="font-size:14px">⌂</button>
     </div>
     <div class="tip" id="tip" hidden></div>
     <div class="scale-note" id="scaleNote"></div>
@@ -146,18 +186,26 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   <aside class="panel">
     <header class="head">
       <div class="brand"><h1>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
-      <p class="lede">전국 <b id="total">3,559</b>개 행정동 가운데 오늘 숨겨진 동네 하나를 찾으세요. 지도에서 동네를 고르면 정답까지의 거리를 알려 드립니다.</p>
+      <nav class="modes" aria-label="게임 모드">
+        <a href="#dong" data-mode="dong">동네</a>
+        <a href="#world" data-mode="world">세계</a>
+      </nav>
+      <p class="lede" id="lede"></p>
+      <ol class="stages" id="stages" hidden>
+        <li data-stage="country">1단계 · 나라 찾기</li>
+        <li data-stage="detail">2단계 · <span id="stageCountry">그 나라</span> 안에서 찾기</li>
+      </ol>
     </header>
 
     <div id="resultBox" hidden></div>
 
     <div class="picker" id="picker">
       <div class="search">
-        <input id="q" type="text" autocomplete="off" placeholder="동 이름으로 찾기 (예: 역삼1동)" aria-label="동 이름 검색" aria-controls="sugg">
+        <input id="q" type="text" autocomplete="off" aria-controls="sugg">
         <ul class="sugg" id="sugg" role="listbox" hidden></ul>
       </div>
       <div class="sel">
-        <div class="sel-name" id="selName"><span>지도에서 동네를 눌러 고르세요</span></div>
+        <div class="sel-name" id="selName"></div>
         <button class="go" id="go" disabled>여기다!</button>
       </div>
       <p class="err" id="err" role="alert" hidden></p>
@@ -168,27 +216,282 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     </div>
 
     <footer class="foot">
-      <span>경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS</span>
+      <span id="credit"></span>
       <button class="giveup" id="giveup">포기하기</button>
     </footer>
   </aside>
 </div>
 
+<dialog class="credits feedback" id="feedback" aria-labelledby="feedbackTitle">
+  <form method="dialog" id="feedbackForm">
+    <div class="credits-head">
+      <h2 id="feedbackTitle">의견 보내기</h2>
+      <button class="credits-close" type="button" id="feedbackClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="credits-body">
+      <p>버그를 찾았거나 바라는 점이 있으면 알려 주세요. 지금 하고 있는 모드와 문제 번호가 같이 전달돼요.</p>
+      <fieldset class="fb-kinds">
+        <legend>종류</legend>
+        <label><input type="radio" name="kind" value="버그 제보" id="fbBug" checked> 버그 제보</label>
+        <label><input type="radio" name="kind" value="의견·제안" id="fbIdea"> 의견·제안</label>
+        <label><input type="radio" name="kind" value="기타" id="fbEtc"> 기타</label>
+      </fieldset>
+      <label class="fb-label" for="fbMessage">내용</label>
+      <textarea id="fbMessage" maxlength="2000" rows="6" required placeholder="예: 세계 모드에서 브라질을 맞혔는데 지도가 안 바뀌어요"></textarea>
+      <div class="fb-actions">
+        <span class="fb-status" id="fbStatus" role="status"></span>
+        <button class="go" type="submit" id="fbSend">보내기</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="credits" id="credits" aria-labelledby="creditsTitle">
+  <div class="credits-head">
+    <h2 id="creditsTitle">지도 데이터 출처</h2>
+    <button class="credits-close" id="creditsClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="credits-body" id="creditsBody"></div>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 (() => {
-  // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 같은 주소의 /api 로 보낸다
-  const API_BASE = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8080'
-    ? 'http://localhost:8080' : '';
-  const TIERS = [
-    { max: 5,   key: 'hot',  emo: '🟥', name: '코앞' },
-    { max: 20,  key: 'warm', emo: '🟧', name: '뜨거움' },
-    { max: 60,  key: 'mild', emo: '🟨', name: '따뜻함' },
-    { max: 150, key: 'cool', emo: '🟦', name: '쌀쌀함' },
-    { max: Infinity, key: 'cold', emo: '⬜', name: '꽁꽁' },
+  // ---------- 이용 통계 (PostHog) ----------
+  // key 를 넣어야 켜진다. 프로젝트 키는 원래 브라우저에 공개되는 값이라 여기 둬도 된다.
+  // 로컬 개발 중에는 보내지 않는다 (주소 뒤에 ?ph=1 을 붙이면 로컬에서도 보낸다).
+  const POSTHOG = { key: 'phc_nqNP34W47Kf2AMkejGbAqsUTwDxoQFizbrNo2mGeWAyw', host: 'https://us.i.posthog.com' }; // 요기쯤 조직 > Default project (US)
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const analyticsOn = !!POSTHOG.key && (!isLocal || new URLSearchParams(location.search).has('ph'));
+  if (analyticsOn) {
+    // PostHog 공식 설치 코드 (posthog-js 를 불러오고, 불러오기 전 호출은 쌓아 둔다)
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    window.posthog.init(POSTHOG.key, {
+      api_host: POSTHOG.host,
+      person_profiles: 'identified_only', // 로그인이 없으니 사람 프로필은 만들지 않는다 (익명 방문 통계만)
+      persistence: 'localStorage',        // 쿠키 대신 브라우저 저장소에 익명 ID를 둔다
+      autocapture: false,                 // 클릭을 전부 모으지 않고, 아래에서 정한 이벤트만 보낸다
+      capture_pageview: true,
+    });
+  }
+  const track = (event, props = {}) => { if (analyticsOn) window.posthog.capture(event, props); };
+
+  // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 api.yogijjeum.com(Fly.io)으로 보낸다
+  const API_BASE = isLocal ? 'http://localhost:8080' : 'https://api.yogijjeum.com';
+  const R_KM = 6371;
+  const norm = s => String(s ?? '').replace(/[\s·.,'’()-]/g, '').toLowerCase();
+  const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const josa = (word, withBatchim, without) => {
+    const c = word.charCodeAt(word.length - 1);
+    return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? withBatchim : without;
+  };
+
+  // ---------- 단계(지도 한 장) ----------
+  // 동네 모드는 한 단계, 세계 모드는 나라(1단계) → 그 나라 안 세부 지역(2단계) 두 단계다.
+  const STAGES = {
+    dong: {
+      topo: 'data/dong.topo.json', object: 'dong', unit: '동네',
+      region: p => {
+        const parts = p.adm_nm.split(' ');
+        return {
+          code: p.adm_cd2, short: parts[parts.length - 1], area: `${p.sidonm} ${p.sggnm}`, areaShort: p.sggnm,
+          suggArea: `${p.sidonm.replace(/특별자치|특별|광역|자치/g, '')} ${p.sggnm}`, full: p.adm_nm, key: norm(p.adm_nm),
+        };
+      },
+      topOf: p => p.sidonm,
+      midOf: p => `${p.sidonm} ${p.sggnm}`,
+      maxZoom: 300,
+      tiers: () => [5, 20, 60, 150],
+      placeholder: '동 이름으로 찾기 (예: 역삼1동)',
+    },
+    country: {
+      topo: 'data/world/countries.topo.json', object: 'region', unit: '나라',
+      region: p => ({ code: p.code, short: p.name, area: p.name_en, areaShort: p.name_en, suggArea: p.name_en, full: p.name, key: norm(p.name + p.name_en) }),
+      topOf: p => p.code,
+      midOf: null,
+      maxZoom: 400,
+      tiers: () => [500, 1500, 3000, 6000],
+      placeholder: '나라 이름으로 찾기 (예: 브라질, Japan)',
+    },
+    detail: iso => ({
+      topo: `data/world/${iso}.topo.json`, object: 'region', unit: '지역',
+      region: raw => {
+        // 원본 이름에 줄바꿈이 섞인 경우가 있다
+        const p = { ...raw, name: clean(raw.name), parent: clean(raw.parent) };
+        return {
+          code: p.code, short: p.name, area: p.parent, areaShort: p.parent, suggArea: p.parent,
+          full: iso === 'KOR' ? `${p.parent} ${p.name}` : [p.name, p.parent].filter(Boolean).join(', '), key: norm(p.name + p.parent),
+        };
+      },
+      topOf: p => p.parent,
+      midOf: null,
+      maxZoom: 600,
+      // 나라 크기에 맞춰 색 기준을 정한다 (나라 폭의 1% / 4% / 10% / 25%)
+      tiers: extentKm => [0.01, 0.04, 0.1, 0.25].map(r => Math.max(1, Math.round(extentKm * r))),
+      placeholder: '지역 이름으로 찾기',
+    }),
+  };
+
+  const MODES = {
+    dong: {
+      label: '동네',
+      lede: () => '전국 <b>3,559</b>개 행정동 가운데 오늘 숨겨진 동네 하나를 찾으세요. 지도에서 동네를 고르면 정답까지의 거리를 알려 드립니다.',
+      credit: () => '경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS · 단순화해서 씀',
+    },
+    world: {
+      label: '세계',
+      lede: () => '먼저 오늘의 정답이 있는 <b>나라</b>를 찾고, 이어서 그 나라 안의 <b>지역</b>을 찾으세요. 고를 때마다 정답까지의 거리를 알려 드립니다.',
+      credit: src => src
+        ? `경계: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> · <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.source)}</a> (${licenseLink(src.license)})${isOsm(src) ? ' · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>' : ''} · 단순화해서 씀`
+        : '경계: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (퍼블릭 도메인) · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> · 단순화해서 씀',
+    },
+  };
+  const modeKey = location.hash === '#world' ? 'world' : 'dong';
+  const MODE = MODES[modeKey];
+  window.addEventListener('hashchange', () => location.reload());
+  document.querySelectorAll('.modes a').forEach(a => {
+    if (a.dataset.mode === modeKey) a.setAttribute('aria-current', 'page');
+  });
+  // 라이선스 이름 → 원문 링크
+  const LICENSE_URLS = [
+    [/IGO/, 'https://creativecommons.org/licenses/by/3.0/igo/'],
+    [/Open Database License/, 'https://opendatacommons.org/licenses/odbl/1-0/'],
+    [/Public Domain Dedication and License|PDDL/, 'https://opendatacommons.org/licenses/pddl/1-0/'],
+    [/CC0/, 'https://creativecommons.org/publicdomain/zero/1.0/'],
+    [/ShareAlike 2\.0/, 'https://creativecommons.org/licenses/by-sa/2.0/'],
+    [/ShareAlike 3\.0/, 'https://creativecommons.org/licenses/by-sa/3.0/'],
+    [/Attribution 4\.0|CC BY 4\.0/, 'https://creativecommons.org/licenses/by/4.0/'],
+    [/Attribution 3\.0/, 'https://creativecommons.org/licenses/by/3.0/'],
+    [/Open Government Licence v3/, 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'],
+    [/Etalab/, 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/'],
+    [/Data license Germany/, 'https://www.govdata.de/dl-de/by-2-0'],
+    [/Singapore Open Data/, 'https://data.gov.sg/open-data-licence'],
   ];
-  const tierOf = km => TIERS.find(t => km < t.max);
+  function licenseLink(name) {
+    const hit = LICENSE_URLS.find(([re]) => re.test(name || ''));
+    return hit ? `<a href="${hit[1]}" target="_blank" rel="noopener">${escapeHtml(name)}</a>` : escapeHtml(name);
+  }
+  const isOsm = src => /openstreetmap|\bosm\b/i.test(src?.source || '');
+
+  // ---------- 전체 출처 창 ----------
+  const creditsDialog = document.getElementById('credits');
+  let creditsFilled = false;
+  async function openCredits() {
+    track('credits_opened', { mode: modeKey });
+    if (!creditsFilled) {
+      document.getElementById('creditsBody').innerHTML = '<p>불러오는 중…</p>';
+      creditsDialog.showModal();
+      try {
+        const [src, countries] = await Promise.all([
+          loadJson('data/world/sources.json'),
+          loadJson('data/world/countries.topo.json'),
+        ]);
+        const names = new Map(topojson.feature(countries, countries.objects.region).features.map(f => [f.properties.code, f.properties.name]));
+        document.getElementById('creditsBody').innerHTML = creditsHtml(src, names);
+        creditsFilled = true;
+      } catch (e) {
+        document.getElementById('creditsBody').innerHTML = `<p>${escapeHtml(e.message)}</p>`;
+      }
+      return;
+    }
+    creditsDialog.showModal();
+  }
+  function creditsHtml(src, names) {
+    const rows = Object.entries(src)
+      .map(([iso, s]) => ({ iso, name: names.get(iso) || iso, ...s }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    return `
+      <p>요기쯤의 지도는 아래 공개 데이터로 만들었어요. 모든 경계는 웹에서 가볍게 쓰려고 <b>점 수를 줄여 단순화</b>했고, 지역 이름의 줄바꿈·공백을 정리했어요. 세부 지역에는 상위 행정구역 이름을 붙였어요.</p>
+      <p>가공한 경계 파일은 각 원자료의 라이선스를 그대로 따라요. 특히 ODbL·CC BY-SA 자료로 만든 파일은 같은 라이선스로 제공돼요.</p>
+
+      <h3>동네 모드 · 행정동</h3>
+      <p><a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a> ver20261001 (${licenseLink('CC BY 4.0')}). 원자료: 통계청 통계지리정보서비스(SGIS), 공공누리 제1유형.</p>
+
+      <h3>세계 모드 1단계 · 나라</h3>
+      <p><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> 1:10m Admin 0 – Countries (퍼블릭 도메인). 일부 나라 이름은 흔히 쓰는 이름으로 바꿨어요(중국, 대만, 북한).</p>
+
+      <h3>세계 모드 2단계 · 나라별 세부 지역</h3>
+      <p><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> gbOpen.
+        <cite>Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866.</cite>
+        <a href="https://doi.org/10.1371/journal.pone.0231866" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0231866</a></p>
+      <p>한국은 위의 행정동 데이터를 써요. 원자료가 오픈스트리트맵인 나라는 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL) 데이터예요.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>나라</th><th>단계</th><th>원자료</th><th>라이선스</th></tr></thead>
+        <tbody>${rows.map(r => `<tr>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.level)}</td>
+          <td><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.source)}</a>${isOsm(r) ? ' · © OpenStreetMap contributors' : ''}</td>
+          <td>${licenseLink(r.license)}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+
+      ${analyticsOn ? `<h3>이용 통계</h3>
+      <p>방문 수와 게임 진행(추측 횟수, 맞혔는지 포기했는지)을 세기 위해 <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a>를 써요. 이름·이메일 같은 개인정보는 모으지 않고, 브라우저 저장소에 무작위로 만든 익명 ID만 둬요.</p>` : ''}
+
+      <h3>사용한 도구</h3>
+      <p><a href="https://d3js.org" target="_blank" rel="noopener">D3</a>, <a href="https://github.com/topojson/topojson" target="_blank" rel="noopener">TopoJSON</a> (ISC), <a href="https://github.com/mbloch/mapshaper" target="_blank" rel="noopener">mapshaper</a> (MPL 2.0) · 글꼴: Black Han Sans, IBM Plex (SIL Open Font License)</p>`;
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-credits]')) openCredits(); });
+  document.getElementById('creditsClose').onclick = () => creditsDialog.close();
+  creditsDialog.addEventListener('click', e => { if (e.target === creditsDialog) creditsDialog.close(); });
+
+  // ---------- 의견 보내기 ----------
+  // PostHog 설문(API 방식)으로 보낸다. PostHog > Surveys > '요기쯤 의견함'에서 모아 본다.
+  const FEEDBACK_SURVEY = {
+    id: '01a2374d-b61c-0000-00a5-fcbfa0c7fb85',
+    kindQuestionId: 'a483e4cb-a204-4919-96d1-1a457dfebbd9',
+    messageQuestionId: '717497ea-1ae6-4d5c-896a-24f04a2101ca',
+  };
+  const feedbackDialog = document.getElementById('feedback');
+  const fbStatus = document.getElementById('fbStatus');
+  const fbMessage = document.getElementById('fbMessage');
+  function openFeedback() {
+    fbStatus.textContent = '';
+    document.getElementById('fbSend').disabled = false;
+    feedbackDialog.showModal();
+    fbMessage.focus();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-feedback]')) openFeedback(); });
+  document.getElementById('feedbackClose').onclick = () => feedbackDialog.close();
+  feedbackDialog.addEventListener('click', e => { if (e.target === feedbackDialog) feedbackDialog.close(); });
+  document.getElementById('feedbackForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const message = fbMessage.value.trim();
+    if (!message) { fbStatus.textContent = '내용을 적어 주세요.'; fbMessage.focus(); return; }
+    if (!analyticsOn || !FEEDBACK_SURVEY.id) { fbStatus.textContent = '지금은 보낼 수 없어요. 배포된 주소에서 다시 시도해 주세요.'; return; }
+    const kind = document.querySelector('#feedbackForm input[name="kind"]:checked').value;
+    window.posthog.capture('survey sent', {
+      $survey_id: FEEDBACK_SURVEY.id,
+      [`$survey_response_${FEEDBACK_SURVEY.kindQuestionId}`]: kind,
+      [`$survey_response_${FEEDBACK_SURVEY.messageQuestionId}`]: message,
+      $survey_questions: [
+        { id: FEEDBACK_SURVEY.kindQuestionId, question: '종류', response: kind },
+        { id: FEEDBACK_SURVEY.messageQuestionId, question: '내용', response: message },
+      ],
+      // 버그를 다시 해 보기 쉽도록 지금 상황을 같이 보낸다
+      ...gameProps(),
+      stage: layer?.key, status: state.status, guesses: state.guesses.length,
+      viewport: `${window.innerWidth}x${window.innerHeight}`,
+    }, { send_instantly: true }); // 보내고 바로 창을 닫아도 빠지지 않게 모아 보내지 않고 즉시 보낸다
+    fbMessage.value = '';
+    fbStatus.textContent = '고마워요! 잘 받았어요.';
+    document.getElementById('fbSend').disabled = true;
+    setTimeout(() => feedbackDialog.close(), 1200);
+  });
+
+  function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+
+  const TIER_LOOK = [
+    { key: 'hot', emo: '🟥', name: '코앞' },
+    { key: 'warm', emo: '🟧', name: '뜨거움' },
+    { key: 'mild', emo: '🟨', name: '따뜻함' },
+    { key: 'cool', emo: '🟦', name: '쌀쌀함' },
+    { key: 'cold', emo: '⬜', name: '꽁꽁' },
+  ];
+  const tiersFrom = maxes => TIER_LOOK.map((t, i) => ({ ...t, max: i < maxes.length ? maxes[i] : Infinity }));
+  const tiersByStage = { dong: tiersFrom(STAGES.dong.tiers()), country: tiersFrom(STAGES.country.tiers()), detail: null };
+  const tierOf = (km, stageKey) => (tiersByStage[stageKey] || tiersByStage.country).find(t => km < t.max);
 
   // ---------- 서버 ----------
   async function api(path, body) {
@@ -204,48 +507,48 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     if (!res.ok) throw new Error(data.message || `서버 오류가 났어요. (${res.status})`);
     return data;
   }
+  const apiPath = suffix => `/api/puzzles/${modeKey}/today${suffix}`;
+  async function loadJson(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('지도 데이터를 불러오지 못했어요. 새로고침해 주세요.');
+    return r.json();
+  }
 
   // ---------- 상태 ----------
-  // 정답은 서버만 안다. 브라우저에는 고른 동과 서버가 알려 준 거리만 남긴다.
-  let puzzle = null;                  // { number, date, regionCount }
-  let feats = [], N = 0, answer = -1;  // answer: 맞히거나 포기한 뒤에만 정해지는 정답 동 순번
-  const byCode = new Map();
-  let state = { guesses: [], status: 'play' }; // guesses: feats 순번. status: play | won | gave
-  const storeKey = () => 'yogi:' + puzzle.date;
-  const save = () => {
-    try {
-      localStorage.setItem(storeKey(), JSON.stringify({
-        guesses: state.guesses.map(i => ({ code: feats[i].code, km: feats[i].km })),
-        status: state.status,
-        answerCode: answer >= 0 ? feats[answer].code : null,
-      }));
-    } catch (e) {}
+  // 정답은 서버만 안다. 브라우저에는 고른 곳, 서버가 알려 준 거리, 결과만 남긴다.
+  let puzzle = null;   // { mode, number, date, regionCount }
+  let state = {
+    guesses: [],       // { code, km, stage: 'dong' | 'country' | 'detail' }
+    country: null,     // 세계 모드에서 맞힌 나라 코드
+    status: 'play',    // play | won | gave
+    answerCode: null,
   };
+  let sources = {};    // 나라별 경계 출처
+  let countryNames = new Map();
+  const storeKey = () => `yogi:${modeKey}:${puzzle.date}`;
+  const save = () => { try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (e) {} };
   function restore() {
-    let s = null;
-    try { s = JSON.parse(localStorage.getItem(storeKey())); } catch (e) {}
-    if (!s || !Array.isArray(s.guesses)) return;
-    for (const g of s.guesses) {
-      const i = byCode.get(g.code);
-      if (i === undefined || typeof g.km !== 'number') continue;
-      feats[i].km = g.km;
-      state.guesses.push(i);
-    }
-    if (s.status === 'won' || s.status === 'gave') {
-      state.status = s.status;
-      setAnswer(s.answerCode);
-    }
+    try {
+      const s = JSON.parse(localStorage.getItem(storeKey()));
+      // 예전 동네 기록에는 stage 가 없다
+      if (s && Array.isArray(s.guesses) && modeKey === 'dong') s.guesses.forEach(g => { g.stage = g.stage || 'dong'; });
+      if (s && Array.isArray(s.guesses) && s.guesses.every(g => typeof g.code === 'string' && typeof g.km === 'number' && g.stage)) {
+        state = { guesses: s.guesses, country: s.country || null, status: s.status || 'play', answerCode: s.answerCode || null };
+      }
+    } catch (e) {}
   }
-  function setAnswer(code) {
-    answer = byCode.has(code) ? byCode.get(code) : -1;
-    if (answer >= 0) feats[answer].km = 0;
-  }
-  const errEl = () => document.getElementById('err');
-  function showError(msg) { const el = errEl(); el.textContent = msg; el.hidden = !msg; }
+  const guessesOf = stageKey => state.guesses.filter(g => g.stage === stageKey);
+  const gameProps = () => ({ mode: modeKey, puzzle: puzzle?.number, date: puzzle?.date });
+  const kmOf = code => state.guesses.find(g => g.code === code)?.km;
 
+  const errEl = document.getElementById('err');
+  function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+
+  // ---------- 지도 층 ----------
+  // 지금 보이는 지도 한 장. 단계가 바뀌면 통째로 바꾼다.
+  let layer = null;    // { key, cfg, feats, byCode, meshTop, meshMid, meshCoast, bounds, extentKm, iso }
   let selected = -1, hover = -1;
 
-  // ---------- 캔버스 ----------
   const canvas = document.getElementById('map');
   const ctx = canvas.getContext('2d');
   const hitCtx = document.createElement('canvas').getContext('2d');
@@ -254,11 +557,77 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   const BASE = 1000;
   let fit = { s: 1, ox: 0, oy: 0 };
   let tz = d3.zoomIdentity;
-  let baseBounds;
-  let meshSido, meshSgg, meshCoast;
-  const projection = d3.geoMercator();
-  const geoPath = d3.geoPath(projection);
 
+  function buildLayer(stageKey, cfg, topo, iso) {
+    const obj = topo.objects[cfg.object];
+    const fc = topojson.feature(topo, obj);
+    const regionOf = f => cfg.region(f.properties);
+    fc.features.sort((a, b) => { const x = regionOf(a).code, y = regionOf(b).code; return x < y ? -1 : x > y ? 1 : 0; });
+    // 나라 가운데 경도를 기준으로 돌려서 날짜변경선에 걸친 나라(러시아, 미국 등)도 한 덩어리로 보이게 한다
+    const [cx] = d3.geoCentroid(fc);
+    const projection = d3.geoMercator().rotate([stageKey === 'detail' ? -cx : 0, 0]);
+    projection.fitSize([BASE, BASE * 0.8], fc);
+    const path = d3.geoPath(projection);
+    const byCode = new Map();
+    const feats = fc.features.map((f, i) => {
+      const r = regionOf(f);
+      byCode.set(r.code, i);
+      return { ...r, p: new Path2D(path(f)), b: path.bounds(f), c: projection(d3.geoCentroid(f)) };
+    });
+    const [[w, s], [e, n]] = d3.geoBounds(fc);
+    const extentKm = d3.geoDistance([w, s], [e, n]) * R_KM;
+    const mesh = filter => new Path2D(path(topojson.mesh(topo, obj, filter)));
+    return {
+      key: stageKey, cfg, feats, byCode, iso,
+      bounds: path.bounds(fc), extentKm,
+      meshTop: mesh((a, b) => a !== b && cfg.topOf(a.properties) !== cfg.topOf(b.properties)),
+      meshMid: cfg.midOf ? mesh((a, b) => a !== b && cfg.midOf(a.properties) !== cfg.midOf(b.properties)) : null,
+      meshCoast: mesh((a, b) => a === b),
+    };
+  }
+
+  async function showStage(stageKey, iso) {
+    const cfg = stageKey === 'detail' ? STAGES.detail(iso) : STAGES[stageKey];
+    document.getElementById('loading').hidden = false;
+    document.getElementById('loading').textContent = '지도를 펼치는 중…';
+    const topo = await loadJson(cfg.topo);
+    layer = buildLayer(stageKey, cfg, topo, iso);
+    if (stageKey === 'detail') tiersByStage.detail = tiersFrom(cfg.tiers(layer.extentKm));
+    selected = -1; hover = -1;
+    document.getElementById('loading').hidden = true;
+    fitToView();
+    sel.call(zoom.scaleExtent([1, cfg.maxZoom]).transform, d3.zoomIdentity);
+    applyStageText();
+    renderAll();
+  }
+
+  // ---------- 문구 ----------
+  function applyStageText() {
+    const cfg = layer.cfg;
+    document.getElementById('lede').innerHTML = MODE.lede();
+    document.getElementById('credit').innerHTML = MODE.credit(layer.key === 'detail' ? sources[layer.iso] : null)
+      + ' · <button class="credit-link" type="button" data-open-credits>전체 출처</button>'
+      + ' · <button class="credit-link" type="button" data-open-feedback>의견 보내기</button>';
+    const q = document.getElementById('q');
+    q.placeholder = cfg.placeholder;
+    q.setAttribute('aria-label', `${cfg.unit} 이름 검색`);
+    selName.innerHTML = `<span>지도에서 ${cfg.unit}${josa(cfg.unit, '을', '를')} 눌러 고르세요</span>`;
+    goBtn.disabled = true;
+    canvas.setAttribute('aria-label', `${cfg.unit} 지도. ${cfg.unit}${josa(cfg.unit, '을', '를')} 눌러 선택하세요.`);
+    const stages = document.getElementById('stages');
+    stages.hidden = modeKey !== 'world';
+    if (modeKey === 'world') {
+      document.getElementById('stageCountry').textContent = state.country ? countryNames.get(state.country) || state.country : '그 나라';
+      stages.querySelectorAll('li').forEach(li => {
+        const on = li.dataset.stage === layer.key;
+        li.toggleAttribute('aria-current', on);
+        if (on) li.setAttribute('aria-current', 'step');
+        li.classList.toggle('done', li.dataset.stage === 'country' && !!state.country);
+      });
+    }
+  }
+
+  // ---------- 그리기 ----------
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   let C = {};
   const readColors = () => {
@@ -267,29 +636,32 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       .forEach(n => C[n.slice(2)] = css(n));
   };
 
+  function fitToView() {
+    if (!layer) return;
+    const [[x0, y0], [x1, y1]] = layer.bounds;
+    const pad = 24;
+    const s = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
+    fit = { s, ox: (W - (x1 - x0) * s) / 2 - x0 * s, oy: (H - (y1 - y0) * s) / 2 - y0 * s };
+  }
   function resize() {
     const r = wrap.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    if (baseBounds) {
-      const [[x0, y0], [x1, y1]] = baseBounds;
-      const pad = 24;
-      const s = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
-      fit = { s, ox: (W - (x1 - x0) * s) / 2 - x0 * s, oy: (H - (y1 - y0) * s) / 2 - y0 * s };
-    }
+    fitToView();
     draw();
   }
 
-  // base → screen
   const toScreen = ([x, y]) => [tz.k * (fit.s * x + fit.ox) + tz.x, tz.k * (fit.s * y + fit.oy) + tz.y];
   const toBase = ([sx, sy]) => [((sx - tz.x) / tz.k - fit.ox) / fit.s, ((sy - tz.y) / tz.k - fit.oy) / fit.s];
 
+  const answerIndex = () => (state.answerCode && layer ? layer.byCode.get(state.answerCode) ?? -1 : -1);
   function colorFor(i) {
-    if (i === answer && state.status !== 'play') return C.accent;
-    const g = state.guesses.indexOf(i);
-    if (g >= 0) return C[tierOf(feats[i].km).key];
-    return null;
+    const f = layer.feats[i];
+    if (state.status !== 'play' && i === answerIndex()) return C.accent;
+    if (layer.key === 'country' && f.code === state.country) return C.accent;
+    const g = state.guesses.find(x => x.code === f.code && x.stage === layer.key);
+    return g ? C[tierOf(g.km, g.stage).key] : null;
   }
 
   let raf = 0;
@@ -297,74 +669,76 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 
   function render() {
     raf = 0;
-    if (!feats.length) return;
+    if (!layer) return;
+    const { feats } = layer;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = C.sea; ctx.fillRect(0, 0, W, H);
     const k = tz.k * fit.s;
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tz.k * fit.ox + tz.x), dpr * (tz.k * fit.oy + tz.y));
 
-    // 화면에 보이는 영역 (base 좌표)
     const [vx0, vy0] = toBase([0, 0]), [vx1, vy1] = toBase([W, H]);
     const visible = [];
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < feats.length; i++) {
       const b = feats[i].b;
       if (b[1][0] < vx0 || b[0][0] > vx1 || b[1][1] < vy0 || b[0][1] > vy1) continue;
       visible.push(i);
     }
-
+    const colors = new Map(visible.map(i => [i, colorFor(i)]));
     ctx.fillStyle = C.land;
-    for (const i of visible) if (!colorFor(i)) ctx.fill(feats[i].p);
+    for (const i of visible) if (!colors.get(i)) ctx.fill(feats[i].p);
     for (const i of visible) {
-      const c = colorFor(i);
+      const c = colors.get(i);
       if (c) { ctx.fillStyle = c; ctx.fill(feats[i].p); }
     }
     if (hover >= 0 && hover !== selected) {
       ctx.globalAlpha = 0.18; ctx.fillStyle = C.ink; ctx.fill(feats[hover].p); ctx.globalAlpha = 1;
     }
 
-    // 동 경계: 확대할수록 진하게
-    const dongAlpha = Math.min(1, Math.max(0.25, (tz.k - 1) / 4 + 0.3));
-    ctx.globalAlpha = dongAlpha;
+    ctx.globalAlpha = Math.min(1, Math.max(0.25, (tz.k - 1) / 4 + 0.3));
     ctx.strokeStyle = C.line; ctx.lineWidth = 0.5 / k;
     for (const i of visible) ctx.stroke(feats[i].p);
     ctx.globalAlpha = 1;
-    if (tz.k > 1.6) { ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.8, (tz.k - 1.6) / 3 + 0.25); ctx.lineWidth = 0.8 / k; ctx.stroke(meshSgg); ctx.globalAlpha = 1; }
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.3 / k; ctx.stroke(meshSido);
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1 / k; ctx.stroke(meshCoast);
+    if (layer.meshMid && tz.k > 1.6) {
+      ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.8, (tz.k - 1.6) / 3 + 0.25);
+      ctx.lineWidth = 0.8 / k; ctx.stroke(layer.meshMid); ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.3 / k; ctx.stroke(layer.meshTop);
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1 / k; ctx.stroke(layer.meshCoast);
 
     if (selected >= 0) {
       ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4 / k; ctx.stroke(feats[selected].p);
     }
 
-    // 라벨과 핀 (화면 좌표)
+    // 라벨과 핀
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-
     ctx.font = '600 11px "IBM Plex Sans KR", sans-serif';
-    const labelled = new Set(state.guesses.slice(-6));
+    const ans = answerIndex();
+    const labelled = new Set(guessesOf(layer.key).slice(-6).map(g => layer.byCode.get(g.code)).filter(i => i !== undefined));
     if (selected >= 0) labelled.add(selected);
-    if (state.status !== 'play') labelled.add(answer);
+    if (state.status !== 'play' && ans >= 0) labelled.add(ans);
     for (const i of labelled) {
       const [x, y] = toScreen(feats[i].c);
       if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
-      const isAns = i === answer && state.status !== 'play';
+      const isAns = i === ans && state.status !== 'play';
       ctx.fillStyle = isAns ? C.accent : C.ink;
       ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
       ctx.lineWidth = 3; ctx.strokeStyle = C.panel; ctx.stroke();
       ctx.fillStyle = isAns ? C.accent : C.ink;
       ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
-      const txt = feats[i].short + (state.guesses.includes(i) && i !== answer ? ` ${fmtKm(feats[i].km)}` : '');
+      const km = kmOf(feats[i].code);
+      const txt = feats[i].short + (km !== undefined && !isAns && km > 0 ? ` ${fmtKm(km)}` : '');
       ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
       ctx.fillText(txt, x, y - 7);
     }
-
-    document.getElementById('scaleNote').textContent = `×${tz.k.toFixed(1)}`;
+    document.getElementById('scaleNote').textContent = `×${tz.k < 10 ? tz.k.toFixed(1) : Math.round(tz.k)}`;
   }
 
-  // ---------- 히트 테스트 ----------
   function hitAt(sx, sy) {
+    if (!layer) return -1;
     const [bx, by] = toBase([sx, sy]);
-    for (let i = 0; i < N; i++) {
+    const { feats } = layer;
+    for (let i = 0; i < feats.length; i++) {
       const b = feats[i].b;
       if (bx < b[0][0] || bx > b[1][0] || by < b[0][1] || by > b[1][1]) continue;
       if (hitCtx.isPointInPath(feats[i].p, bx, by)) return i;
@@ -391,11 +765,12 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   document.getElementById('zreset').onclick = () => tr().call(zoom.transform, d3.zoomIdentity);
 
   function zoomTo(i, minK) {
-    const b = feats[i].b;
+    if (i < 0) return;
+    const b = layer.feats[i].b;
     const qx0 = fit.s * b[0][0] + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
     const qx1 = fit.s * b[1][0] + fit.ox, qy1 = fit.s * b[1][1] + fit.oy;
     let k = Math.min(0.35 * W / Math.max(qx1 - qx0, 1e-3), 0.35 * H / Math.max(qy1 - qy0, 1e-3));
-    k = Math.max(minK || 1, Math.min(k, 120));
+    k = Math.max(minK || 1, Math.min(k, layer.cfg.maxZoom * 0.4));
     const cx = (qx0 + qx1) / 2, cy = (qy0 + qy1) / 2;
     tr().call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k));
   }
@@ -408,8 +783,9 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     const i = hitAt(e.clientX - r.left, e.clientY - r.top);
     if (i !== hover) { hover = i; draw(); }
     if (i >= 0) {
+      const f = layer.feats[i];
       tip.hidden = false;
-      tip.textContent = feats[i].sggnm + ' ' + feats[i].short;
+      tip.textContent = layer.key === 'country' ? f.short : `${f.areaShort} ${f.short}`.trim();
       tip.style.left = (e.clientX - r.left) + 'px';
       tip.style.top = (e.clientY - r.top) + 'px';
     } else tip.hidden = true;
@@ -429,13 +805,14 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   // ---------- 선택 & 추측 ----------
   const selName = document.getElementById('selName');
   const goBtn = document.getElementById('go');
+  const alreadyGuessed = i => state.guesses.some(g => g.code === layer.feats[i].code && g.stage === layer.key);
   function select(i) {
     selected = i;
-    const f = feats[i];
-    const done = state.guesses.includes(i);
+    const f = layer.feats[i];
+    const done = alreadyGuessed(i);
     selName.innerHTML = `<b></b><span></span>`;
     selName.querySelector('b').textContent = f.short;
-    selName.querySelector('span').textContent = `${f.sidonm} ${f.sggnm}` + (done ? ' · 이미 고른 동네' : '');
+    selName.querySelector('span').textContent = [f.area, done ? `이미 고른 ${layer.cfg.unit}` : ''].filter(Boolean).join(' · ');
     goBtn.disabled = done || state.status !== 'play';
     draw();
   }
@@ -443,74 +820,109 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 
   let pending = false;
   async function guess() {
-    if (pending || selected < 0 || state.status !== 'play' || state.guesses.includes(selected)) return;
-    const i = selected;
+    if (pending || selected < 0 || state.status !== 'play' || alreadyGuessed(selected)) return;
+    const f = layer.feats[selected];
+    const stageKey = layer.key;
     pending = true; goBtn.disabled = true; goBtn.textContent = '확인 중…'; showError('');
     try {
-      const res = await api('/api/puzzles/today/guesses', { regionCode: feats[i].code });
-      feats[i].km = res.correct ? 0 : res.distanceKm;
-      state.guesses.push(i);
-      if (res.correct) { state.status = 'won'; setAnswer(res.answer.code); }
-      save();
-      renderAll();
-      if (state.status === 'won') zoomTo(answer, 4);
+      const res = await api(apiPath('/guesses'), { regionCode: f.code });
+      state.guesses.push({ code: f.code, km: res.correct ? 0 : res.distanceKm, stage: stageKey });
+      track('guess_made', { ...gameProps(), stage: stageKey, guess_no: state.guesses.length, km: Math.round(res.distanceKm), correct: res.correct, country_correct: !!res.countryCorrect });
+      if (res.correct) {
+        state.status = 'won'; state.answerCode = res.answer.code;
+        track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length });
+        save(); renderAll(); zoomTo(answerIndex(), 4);
+      } else if (res.countryCorrect) {
+        state.country = f.code;
+        track('country_found', { ...gameProps(), country: f.code, guesses: state.guesses.length });
+        save();
+        await showStage('detail', f.code);
+        showNotice(`정답 나라는 <b>${escapeHtml(f.short)}</b>예요. 이제 ${escapeHtml(f.short)} 안에서 정답 지역을 찾아보세요.`);
+      } else {
+        save(); renderAll();
+      }
     } catch (e) {
       showError(e.message);
     } finally {
       pending = false; goBtn.textContent = '여기다!';
-      if (selected >= 0) select(selected);
+      if (selected >= 0 && layer.feats[selected]) select(selected);
     }
   }
+  let notice = '';
+  function showNotice(html) { notice = html; renderList(); }
 
   // ---------- 목록 ----------
-  const fmtKm = km => km < 1 ? `${Math.round(km * 1000)}m` : km < 100 ? `${km.toFixed(1)}km` : `${Math.round(km)}km`;
+  const fmtKm = km => km < 1 ? `${Math.round(km * 1000)}m`
+    : km < 100 ? `${km.toFixed(1)}km` : `${Math.round(km).toLocaleString('ko-KR')}km`;
   const listEl = document.getElementById('list');
+  const emoOf = g => (g.km === 0 ? '🎯' : tierOf(g.km, g.stage).emo);
   function renderList() {
-    const gs = state.guesses;
+    const gs = guessesOf(layer.key);
+    const unit = layer.cfg.unit;
+    let html = '';
+    if (layer.key === 'detail') {
+      const cg = guessesOf('country');
+      html += `<div class="summary"><span>1단계 · <b>${escapeHtml(countryNames.get(state.country) || '')}</b> ${cg.length}번 만에 찾음</span><span class="emo">${cg.map(emoOf).join('')}</span></div>`;
+    }
+    if (notice && layer.key === 'detail' && !gs.length) html += `<p class="notice">${notice}</p>`;
     if (!gs.length) {
-      listEl.innerHTML = `<div class="empty">
+      const tiers = tiersByStage[layer.key];
+      html += `<div class="empty">
         <b>이렇게 찾아요</b>
         <ol>
-          <li>지도를 눌러 동네를 고르고 <b>여기다!</b>를 누르세요. 더블클릭하면 바로 추측해요.</li>
-          <li>고른 동네 중심에서 정답 동네 중심까지의 거리(km)를 알려 줘요. 방향은 알려 주지 않아요.</li>
-          <li>거리가 지도에서 얼마쯤인지 직접 가늠해서 좁혀 보세요.</li>
+          <li>지도를 눌러 ${unit}${josa(unit, '을', '를')} 고르고 <b>여기다!</b>를 누르세요. 더블클릭하면 바로 추측해요.</li>
+          <li>고른 ${unit}의 중심에서 정답 ${unit}의 중심까지 거리(km)를 알려 줘요. 방향은 알려 주지 않아요.</li>
+          ${modeKey === 'world' && layer.key === 'country' ? '<li>정답 나라를 맞히면 그 나라 지도로 넘어가요. 거기서 정답 지역을 찾으면 끝이에요.</li>' : '<li>거리가 지도에서 얼마쯤인지 직접 가늠해서 좁혀 보세요.</li>'}
         </ol>
-        <div class="legend">${TIERS.map((t, i) => `<span><i class="dot" style="background:var(--${t.key})"></i>${t.name} ${i < 4 ? '~' + t.max + 'km' : ''}</span>`).join('')}</div>
-        <p style="margin:12px 0 0">문제는 매일 자정(한국 시간)에 바뀌어요.</p>
+        <div class="legend">${tiers.map(t => `<span><i class="dot" style="background:var(--${t.key})"></i>${t.name} ${t.max < Infinity ? '~' + t.max.toLocaleString('ko-KR') + 'km' : ''}</span>`).join('')}</div>
+        <p style="margin:12px 0 0">문제는 매일 자정(한국 시간)에 바뀌어요. 동네와 세계는 정답이 따로예요.</p>
       </div>`;
+      listEl.innerHTML = html;
       return;
     }
+    listEl.innerHTML = html + `<div class="list-head"><span>#</span><span>${unit}</span><span style="text-align:right">거리</span></div>`;
     const latest = gs[gs.length - 1];
-    const order = gs.map((g, n) => ({ g, n })).sort((a, b) => feats[a.g].km - feats[b.g].km);
-    listEl.innerHTML = `<div class="list-head"><span>#</span><span>동네</span><span style="text-align:right">거리</span></div>`;
+    const order = gs.map((g, n) => ({ g, n })).sort((a, b) => a.g.km - b.g.km);
     for (const { g, n } of order) {
-      const f = feats[g];
+      const i = layer.byCode.get(g.code);
+      if (i === undefined) continue;
+      const f = layer.feats[i];
+      const win = state.status === 'won' && g.code === state.answerCode;
+      const found = layer.key === 'country' && g.code === state.country;
+      const t = tierOf(g.km, g.stage);
       const row = document.createElement('div');
       row.className = 'row' + (g === latest ? ' latest' : '');
-      const win = g === answer;
-      const t = tierOf(f.km);
       row.innerHTML = `<span class="n">${n + 1}</span>
-        <span class="nm"><b></b><span><em style="font-style:normal"></em></span></span>
-        <span class="km"><i class="dot" style="background:${win ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : fmtKm(f.km)}</span>`;
+        <span class="nm"><b></b><span></span></span>
+        <span class="km"><i class="dot" style="background:${win || found ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : found ? '정답 나라' : fmtKm(g.km)}</span>`;
       row.querySelector('b').textContent = f.short;
-      row.querySelector('em').textContent = f.sggnm;
-      row.onclick = () => { select(g); zoomTo(g, tz.k); };
+      row.querySelector('.nm span').textContent = f.areaShort;
+      row.onclick = () => { select(i); zoomTo(i, tz.k); };
       listEl.appendChild(row);
     }
   }
 
   // ---------- 결과 ----------
   const resultBox = document.getElementById('resultBox');
+  function emoLine() {
+    if (modeKey !== 'world') return state.guesses.map(emoOf).join('');
+    const a = guessesOf('country').map(emoOf).join('');
+    const b = guessesOf('detail').map(emoOf).join('');
+    return b ? `${a} ➜ ${b}` : a;
+  }
   function shareText() {
-    const gs = state.guesses;
-    const emo = gs.map(g => g === answer ? '🎯' : tierOf(feats[g].km).emo).join('');
-    const head = state.status === 'won' ? `${gs.length}번 만에 찾음` : `포기 (${gs.length}번 시도)`;
-    return `요기쯤 #${puzzle.number} ${head}\n${emo}`;
+    const n = state.guesses.length;
+    let head = state.status === 'won' ? `${n}번 만에 찾음` : `포기 (${n}번 시도)`;
+    if (modeKey === 'world') head += ` (나라 ${guessesOf('country').length} + 지역 ${guessesOf('detail').length})`;
+    return `요기쯤 ${MODE.label} #${puzzle.number} ${head}\n${emoLine()}`;
   }
   function renderResult() {
     const p = document.getElementById('picker');
     if (state.status === 'play') { resultBox.hidden = true; p.hidden = false; return; }
-    const a = feats[answer];
+    const ai = answerIndex();
+    const answerName = ai >= 0
+      ? (modeKey === 'world' ? `${layer.feats[ai].full}${layer.iso === 'KOR' ? '' : ', ' + (countryNames.get(layer.iso) || '')}` : layer.feats[ai].full)
+      : '';
     resultBox.hidden = false;
     resultBox.innerHTML = `<div class="result">
       <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
@@ -518,11 +930,12 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       <div class="emo"></div>
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
     </div>`;
-    resultBox.querySelector('.ans').textContent = a.name;
-    resultBox.querySelector('.emo').textContent = state.guesses.map(g => g === answer ? '🎯' : tierOf(feats[g].km).emo).join('') || '—';
+    resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
+    resultBox.querySelector('.emo').textContent = emoLine() || '—';
     const btn = resultBox.querySelector('#share');
     btn.onclick = async () => {
       const txt = shareText();
+      track('result_copied', { ...gameProps(), status: state.status, guesses: state.guesses.length });
       try { await navigator.clipboard.writeText(txt); btn.textContent = '복사했어요'; }
       catch (e) {
         const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'width:100%;height:80px;margin-top:6px;font:inherit;color:var(--ink)';
@@ -538,7 +951,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     const now = Date.now() + 9 * 3600e3;
     const left = 86400e3 - (now % 86400e3);
     const h = Math.floor(left / 3600e3), m = Math.floor(left / 60e3) % 60, s = Math.floor(left / 1e3) % 60;
-    el.textContent = `다음 동네까지 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    el.textContent = `다음 문제까지 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
   setInterval(tick, 1000);
 
@@ -549,14 +962,30 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     if (state.status !== 'play') return;
     if (!giveArmed) { giveArmed = true; giveBtn.textContent = '정말 포기할까요? 한 번 더 누르기'; setTimeout(() => { giveArmed = false; renderFoot(); }, 4000); return; }
     giveArmed = false; giveBtn.disabled = true; showError('');
-    api('/api/puzzles/today/give-up', {})
-      .then(res => { state.status = 'gave'; setAnswer(res.code); save(); renderAll(); zoomTo(answer, 4); })
+    api(apiPath('/give-up'), {})
+      .then(async res => {
+        state.status = 'gave'; state.answerCode = res.code;
+        track('game_given_up', { ...gameProps(), guesses: state.guesses.length, stage: layer.key });
+        save();
+        await showAnswerStage();
+        zoomTo(answerIndex(), 4);
+      })
       .catch(e => { showError(e.message); renderFoot(); })
       .finally(() => { giveBtn.disabled = false; });
   };
   const renderFoot = () => { giveBtn.hidden = state.status !== 'play'; giveBtn.textContent = '포기하기'; };
 
+  // 게임이 끝났으면 정답이 보이는 지도로 (세계 모드는 정답 나라의 세부 지도)
+  async function showAnswerStage() {
+    if (modeKey === 'world' && state.answerCode) {
+      const iso = state.answerCode.split(':')[0];
+      if (!layer || layer.key !== 'detail' || layer.iso !== iso) { await showStage('detail', iso); return; }
+    }
+    renderAll();
+  }
+
   function renderAll() {
+    if (!layer) return;
     document.getElementById('puzzleNo').textContent = `#${puzzle.number} · ${puzzle.date.replaceAll('-', '.')}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
     renderList(); renderResult(); renderFoot(); draw();
   }
@@ -564,25 +993,27 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   // ---------- 검색 ----------
   const q = document.getElementById('q'), sugg = document.getElementById('sugg');
   let matches = [], active = 0;
-  const norm = s => s.replace(/[\s·.]/g, '');
   q.addEventListener('input', () => {
     const v = norm(q.value);
-    if (!v) { sugg.hidden = true; return; }
+    if (!v || !layer) { sugg.hidden = true; return; }
+    const feats = layer.feats;
     matches = [];
-    for (let i = 0; i < N && matches.length < 40; i++) if (feats[i].key.includes(v)) matches.push(i);
-    matches.sort((a, b) => (feats[b].short.startsWith(q.value.trim()) - feats[a].short.startsWith(q.value.trim())));
+    for (let i = 0; i < feats.length && matches.length < 60; i++) if (feats[i].key.includes(v)) matches.push(i);
+    const starts = i => norm(feats[i].short).startsWith(v);
+    matches.sort((a, b) => starts(b) - starts(a));
     matches = matches.slice(0, 10);
     active = 0; paintSugg();
   });
   function paintSugg() {
-    if (!matches.length) { sugg.innerHTML = '<li style="cursor:default"><small>찾는 동네가 없어요</small></li>'; sugg.hidden = false; return; }
+    const unit = layer.cfg.unit;
+    if (!matches.length) { sugg.innerHTML = `<li style="cursor:default"><small>찾는 ${unit}${josa(unit, '이', '가')} 없어요</small></li>`; sugg.hidden = false; return; }
     sugg.innerHTML = '';
     matches.forEach((i, n) => {
       const li = document.createElement('li');
       li.setAttribute('role', 'option'); li.setAttribute('aria-selected', n === active);
       li.innerHTML = '<span></span><small></small>';
-      li.firstChild.textContent = feats[i].short;
-      li.lastChild.textContent = `${feats[i].sidonm.replace(/특별자치|특별|광역|자치/g, '')} ${feats[i].sggnm}`;
+      li.firstChild.textContent = layer.feats[i].short;
+      li.lastChild.textContent = layer.feats[i].suggArea;
       li.onmousedown = e => { e.preventDefault(); pick(i); };
       sugg.appendChild(li);
     });
@@ -603,56 +1034,34 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rethem);
   new MutationObserver(rethem).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // ---------- 데이터 ----------
-  Promise.all([
-    fetch('data/dong.topo.json').then(r => { if (!r.ok) throw new Error('지도 데이터를 불러오지 못했어요. 새로고침해 주세요.'); return r.json(); }),
-    api('/api/puzzles/today'),
-  ]).then(([topo, today]) => {
-    puzzle = today;
-    const obj = topo.objects.dong;
-    const fc = topojson.feature(topo, obj);
-    fc.features.sort((a, b) => a.properties.adm_cd2.localeCompare(b.properties.adm_cd2));
-    projection.fitSize([BASE, BASE * 1.3], fc);
-    baseBounds = geoPath.bounds(fc);
-    N = fc.features.length;
-    document.getElementById('total').textContent = N.toLocaleString('ko-KR');
-
-    if (N !== puzzle.regionCount) console.warn(`지도 동 개수(${N})와 서버 동 개수(${puzzle.regionCount})가 다릅니다.`);
-
-    feats = fc.features.map((f, i) => {
-      const P = f.properties;
-      const parts = P.adm_nm.split(' ');
-      const c = d3.geoCentroid(f);
-      byCode.set(P.adm_cd2, i);
-      return {
-        code: P.adm_cd2, name: P.adm_nm, sidonm: P.sidonm, sggnm: P.sggnm, short: parts[parts.length - 1],
-        key: norm(P.adm_nm),
-        p: new Path2D(geoPath(f)), b: geoPath.bounds(f), c: projection(c), geo: c,
-        km: null, // 고른 뒤 서버가 알려 준 정답까지 거리
-      };
-    });
-    restore();
-
-    const objs = { type: 'GeometryCollection', geometries: obj.geometries.slice() };
-    meshSido = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a !== b && a.properties.sidonm !== b.properties.sidonm)));
-    meshSgg = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a !== b && (a.properties.sggnm !== b.properties.sggnm || a.properties.sidonm !== b.properties.sidonm))));
-    meshCoast = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a === b)));
-
-    document.getElementById('loading').remove();
-    readColors();
-    resize();
-    renderAll();
-    if (state.status !== 'play') zoomTo(answer, 4);
-  }).catch(err => {
-    document.getElementById('loading').textContent = err.message || '게임을 불러오지 못했어요. 새로고침해 주세요.';
-    console.error(err);
-  });
-
+  // ---------- 시작 ----------
   new ResizeObserver(resize).observe(wrap);
   readColors();
+  resize();
+  (async () => {
+    puzzle = await api(apiPath(''));
+    restore();
+    if (modeKey === 'dong') {
+      await showStage('dong');
+    } else {
+      const [countries, src] = await Promise.all([loadJson(STAGES.country.topo), loadJson('data/world/sources.json').catch(() => ({}))]);
+      sources = src;
+      countryNames = new Map(topojson.feature(countries, countries.objects.region).features.map(f => [f.properties.code, f.properties.name]));
+      if (state.status !== 'play' && state.answerCode) await showAnswerStage();
+      else if (state.country) await showStage('detail', state.country);
+      else await showStage('country');
+    }
+    if (state.status !== 'play') zoomTo(answerIndex(), 4);
+    // 오늘 처음 들어왔는지(기록 없음), 하던 게임을 이어 하는지, 이미 끝낸 게임을 다시 보는지
+    track('game_opened', { ...gameProps(), state: state.status !== 'play' ? 'finished' : state.guesses.length ? 'resumed' : 'new' });
+  })().catch(err => {
+    track('load_failed', { mode: modeKey, message: String(err.message || err).slice(0, 120) });
+    const el = document.getElementById('loading');
+    el.hidden = false;
+    el.textContent = err.message || '게임을 불러오지 못했어요. 새로고침해 주세요.';
+    console.error(err);
+  });
 })();
 </script>
-
-</body></html>
 </body>
 </html>

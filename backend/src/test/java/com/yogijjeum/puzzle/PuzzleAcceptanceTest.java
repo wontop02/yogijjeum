@@ -21,8 +21,10 @@ import org.springframework.context.annotation.Primary;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PuzzleAcceptanceTest {
 
-    // 2026-12-02 한국 시간 낮 = 1번 문제. 정답은 4159755000
-    private static final String ANSWER = "4159755000";
+    // 2026-12-02 한국 시간 낮 = 두 모드 모두 1번 문제
+    private static final String DONG_ANSWER = "4159755000";                    // 경기도 화성시동탄구 동탄5동
+    private static final String WORLD_ANSWER = "TWN:52511910B50474008293669";  // 대만 Taoyuan Bade District
+    private static final String WORLD_OTHER_IN_TWN = "TWN:52511910B10215199478646"; // 대만 Fuxing District
 
     @TestConfiguration
     static class FixedClock {
@@ -41,11 +43,20 @@ class PuzzleAcceptanceTest {
         RestAssured.port = port;
     }
 
+    private static io.restassured.response.ValidatableResponse guess(String mode, String code) {
+        return given().contentType(ContentType.JSON).body(Map.of("regionCode", code))
+                .when().post("/api/puzzles/" + mode + "/today/guesses")
+                .then();
+    }
+
+    // ---------- 동네 ----------
+
     @Test
     void 오늘_문제_정보에는_정답이_없다() {
         given()
-                .when().get("/api/puzzles/today")
+                .when().get("/api/puzzles/dong/today")
                 .then().statusCode(200)
+                .body("mode", equalTo("dong"))
                 .body("number", equalTo(1))
                 .body("date", equalTo("2026-12-02"))
                 .body("regionCount", equalTo(3559))
@@ -54,47 +65,107 @@ class PuzzleAcceptanceTest {
 
     @Test
     void 틀린_동을_고르면_거리만_알려준다() {
-        // 서울 종로구 청운효자동
-        given().contentType(ContentType.JSON).body(Map.of("regionCode", "1111051500"))
-                .when().post("/api/puzzles/today/guesses")
-                .then().statusCode(200)
-                .body("regionCode", equalTo("1111051500"))
+        guess("dong", "1111051500").statusCode(200) // 서울 종로구 청운효자동
                 .body("correct", equalTo(false))
                 .body("distanceKm", equalTo(43.865f))
+                .body("countryCorrect", nullValue())
                 .body("answer", nullValue());
     }
 
     @Test
     void 정답을_고르면_정답_동을_알려준다() {
-        given().contentType(ContentType.JSON).body(Map.of("regionCode", ANSWER))
-                .when().post("/api/puzzles/today/guesses")
-                .then().statusCode(200)
+        guess("dong", DONG_ANSWER).statusCode(200)
                 .body("correct", equalTo(true))
-                .body("distanceKm", equalTo(0.0f))
-                .body("answer.code", equalTo(ANSWER));
+                .body("answer.code", equalTo(DONG_ANSWER));
     }
 
     @Test
     void 포기하면_정답을_알려준다() {
         given()
-                .when().post("/api/puzzles/today/give-up")
+                .when().post("/api/puzzles/dong/today/give-up")
                 .then().statusCode(200)
-                .body("code", equalTo(ANSWER));
+                .body("code", equalTo(DONG_ANSWER));
     }
 
     @Test
     void 없는_동_코드는_400이다() {
-        given().contentType(ContentType.JSON).body(Map.of("regionCode", "0000000000"))
-                .when().post("/api/puzzles/today/guesses")
-                .then().statusCode(400)
-                .body("message", equalTo("없는 행정동 코드입니다: 0000000000"));
+        guess("dong", "0000000000").statusCode(400)
+                .body("message", equalTo("없는 지역 코드입니다: 0000000000"));
     }
 
     @Test
     void 동_코드가_비어_있으면_400이다() {
-        given().contentType(ContentType.JSON).body(Map.of("regionCode", ""))
-                .when().post("/api/puzzles/today/guesses")
+        guess("dong", "").statusCode(400)
+                .body("message", equalTo("지역 코드를 보내 주세요."));
+    }
+
+    // ---------- 세계 ----------
+
+    @Test
+    void 세계_모드_문제_정보는_고를_수_있는_나라_수를_준다() {
+        given()
+                .when().get("/api/puzzles/world/today")
+                .then().statusCode(200)
+                .body("mode", equalTo("world"))
+                .body("number", equalTo(1))
+                .body("regionCount", equalTo(257));
+    }
+
+    @Test
+    void 틀린_나라를_고르면_정답_나라까지_중심점_거리를_알려준다() {
+        guess("world", "JPN").statusCode(200)
+                .body("correct", equalTo(false))
+                .body("countryCorrect", equalTo(false))
+                .body("distanceKm", equalTo(2201.023f));
+    }
+
+    @Test
+    void 정답_나라를_고르면_2단계로_넘어간다() {
+        guess("world", "TWN").statusCode(200)
+                .body("correct", equalTo(false))
+                .body("countryCorrect", equalTo(true))
+                .body("distanceKm", equalTo(0.0f));
+    }
+
+    @Test
+    void 정답_나라_안의_틀린_지역을_고르면_거리를_알려준다() {
+        guess("world", WORLD_OTHER_IN_TWN).statusCode(200)
+                .body("correct", equalTo(false))
+                .body("countryCorrect", nullValue())
+                .body("distanceKm", equalTo(25.972f));
+    }
+
+    @Test
+    void 정답_지역을_고르면_정답을_알려준다() {
+        guess("world", WORLD_ANSWER).statusCode(200)
+                .body("correct", equalTo(true))
+                .body("answer.fullName", equalTo("Bade District, Taoyuan, 대만"));
+    }
+
+    @Test
+    void 정답_나라가_아닌_곳의_세부_지역은_400이다() {
+        guess("world", "KOR:1111051500").statusCode(400)
+                .body("message", equalTo("정답 나라 안의 지역만 고를 수 있습니다: KOR:1111051500"));
+    }
+
+    @Test
+    void 세계_모드_포기하면_정답_지역을_알려준다() {
+        given()
+                .when().post("/api/puzzles/world/today/give-up")
+                .then().statusCode(200)
+                .body("code", equalTo(WORLD_ANSWER));
+    }
+
+    @Test
+    void 동네_모드에_나라_코드를_보내면_400이다() {
+        guess("dong", "KOR").statusCode(400);
+    }
+
+    @Test
+    void 없는_모드는_400이다() {
+        given()
+                .when().get("/api/puzzles/moon/today")
                 .then().statusCode(400)
-                .body("message", equalTo("행정동 코드를 보내 주세요."));
+                .body("message", equalTo("없는 게임 모드입니다: moon"));
     }
 }

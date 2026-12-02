@@ -1,0 +1,1465 @@
+{
+  "KOR": {
+    "level": "행정동",
+    "count": null,
+    "source": "통계청 SGIS (vuski/admdongkor)",
+    "license": "CC BY 4.0",
+    "url": "https://github.com/vuski/admdongkor"
+  },
+  "JPN": {
+    "level": "ADM2",
+    "count": 1745,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "CHN": {
+    "level": "ADM2",
+    "count": 2391,
+    "source": "National Administration of Surveying, Mapping and Geoinformation of China, Revolutionary GIS",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL) v1.0",
+    "url": "https://github.com/justinelliotmeyers/-1_400-/blob/master/%E4%B8%AD%E5%9B%BD%E5%8E%BF%E7%95%8C.shp",
+    "year": "2017"
+  },
+  "TWN": {
+    "level": "ADM2",
+    "count": 369,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "VNM": {
+    "level": "ADM2",
+    "count": 708,
+    "source": "OCHA ROAP, Government of Viet Nam",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline",
+    "year": "2020"
+  },
+  "THA": {
+    "level": "ADM2",
+    "count": 928,
+    "source": "Royal Thai Survey Department, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/thailand-administrative-boundaries",
+    "year": "2019"
+  },
+  "IDN": {
+    "level": "ADM2",
+    "count": 519,
+    "source": "Badan Pusat Statistik (BPS - Statistics Indonesia), World Food Programme, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/indonesia-administrative-boundary-polygons-lines-and-places-levels-0-4b",
+    "year": "2020"
+  },
+  "IND": {
+    "level": "ADM2",
+    "count": 736,
+    "source": "Pathways Data Pvt. Ltd., lgdirectory.gov.in",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://geonode.pathwaysdata.com/layers/geonode:IND_ADM2",
+    "year": "2021"
+  },
+  "AUS": {
+    "level": "ADM2",
+    "count": 547,
+    "source": "Australian Bureau of Statistics",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files/LGA_2022_AUST_GDA94_SHP.zip",
+    "year": "2022"
+  },
+  "USA": {
+    "level": "ADM2",
+    "count": 3233,
+    "source": "United States Census Bureau, MAF/TIGER Database",
+    "license": "Public Domain",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html",
+    "year": "2018"
+  },
+  "CAN": {
+    "level": "ADM3",
+    "count": 5162,
+    "source": "Statistics Canada (StatCan)",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "http://www12.statcan.gc.ca/census-recensement/2011/geo/bound-limit/bound-limit-2016-eng.cfm",
+    "year": "2016"
+  },
+  "MEX": {
+    "level": "ADM2",
+    "count": 2457,
+    "source": "World Bank",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://datacatalog.worldbank.org/dataset/mexico-municipalities-2012",
+    "year": "2012"
+  },
+  "BRA": {
+    "level": "ADM2",
+    "count": 5570,
+    "source": "Instituto Brasileiro de Geografia e Estatística (IBGE), OCHA ROLAC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/brazil-administrative-level-0-boundaries",
+    "year": "2020"
+  },
+  "GBR": {
+    "level": "ADM3",
+    "count": 216,
+    "source": "Office for National Statistics",
+    "license": "Open Government Licence v3.0",
+    "url": "https://geoportal.statistics.gov.uk/datasets/counties-and-unitary-authorities-december-2019-boundaries-uk-buc/explore?location=52.284597%2C-1.224279%2C5.95",
+    "year": "2020"
+  },
+  "FRA": {
+    "level": "ADM3",
+    "count": 320,
+    "source": "Institut national de l'information géographique et forestière (IGN-F)",
+    "license": "Etalab Open License 2.0",
+    "url": "https://geoservices.ign.fr/adminexpress",
+    "year": "2022"
+  },
+  "DEU": {
+    "level": "ADM3",
+    "count": 428,
+    "source": "Federal Agency for Cartography and Geodesy",
+    "license": "Data license Germany - Attribution - Version 2.0",
+    "url": "https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/verwaltungsgebiete/nuts-gebiete-1-250-000-stand-31-12-nuts250-31-12.html",
+    "year": "2021"
+  },
+  "ITA": {
+    "level": "ADM3",
+    "count": 107,
+    "source": "ISTAT, National Institute of Statistics",
+    "license": "Creative Commons Attribution 3.0 License",
+    "url": "http://www.istat.it/it/archivio/222527",
+    "year": "2023"
+  },
+  "ESP": {
+    "level": "ADM3",
+    "count": 8205,
+    "source": "Open Data ESRI, IGN Central Registry of Cartography Area",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://opendata.esri.es/datasets/53229f5912e04f1ba6dddb70a5abeb72_0?geometry=-66.506%2C25.274%2C52.058%2C49.347",
+    "year": "2018"
+  },
+  "RUS": {
+    "level": "ADM2",
+    "count": 2328,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "TUR": {
+    "level": "ADM2",
+    "count": 999,
+    "source": "OpenStreetMap, OSM Boundaries",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://osm-boundaries.com",
+    "year": "2021"
+  },
+  "AFG": {
+    "level": "ADM2",
+    "count": 398,
+    "source": "Afghanistan Information Management Services, Esri Disaster Response Program",
+    "license": "Public Domain",
+    "url": "https://hub.arcgis.com/datasets/2b63527870ef416bacf83bcaf388685f_0?geometry=53.805%2C30.812%2C81.556%2C37.181",
+    "year": "2014"
+  },
+  "AGO": {
+    "level": "ADM3",
+    "count": 558,
+    "source": "geoBoundaries, Instituto Nacional de Estatística, República de Angola; citypopulation.de",
+    "license": "Creative Commons Attribution 3.0 License",
+    "url": "https://www.citypopulation.de/en/angola/communes/admin/",
+    "year": "2014"
+  },
+  "ALB": {
+    "level": "ADM3",
+    "count": 373,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2013"
+  },
+  "ARG": {
+    "level": "ADM2",
+    "count": 526,
+    "source": "Instituto Geografico Nacional and UNHCR, OCHA ROLAC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/argentina-administrative-level-0-boundaries",
+    "year": "2020"
+  },
+  "ARM": {
+    "level": "ADM2",
+    "count": 39,
+    "source": "Government of Armenia, OCHA ROCCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/armenia-administrative-boundaries",
+    "year": "2020"
+  },
+  "AUT": {
+    "level": "ADM3",
+    "count": 2097,
+    "source": "Federal Office for Metrology and Survey, Austria, Derived from ADM4 layer",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://www.bev.gv.at/portal/page?_pageid=713,2639317&_dad=portal&_schema=PORTAL",
+    "year": "2017"
+  },
+  "AZE": {
+    "level": "ADM2",
+    "count": 79,
+    "source": "Wikipedia",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+    "url": "https://en.wikipedia.org/wiki/Administrative_divisions_of_Azerbaijan#/media/File:Azerbaijan_districts_numbered.png",
+    "year": "2020"
+  },
+  "BDI": {
+    "level": "ADM3",
+    "count": 2615,
+    "source": "Regional Centre For Mapping Of Resources For Development (RCMRD)",
+    "license": "Public Domain",
+    "url": "http://geoportal.rcmrd.org/layers/servir%3Aburundi_admin4#more",
+    "year": "2015"
+  },
+  "BEL": {
+    "level": "ADM3",
+    "count": 43,
+    "source": "GeoBoundaries, https://data.gov.be/en/dataset/0202b8dd-1c7e-4331-8ba7-35e1fef4037a",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://data.gov.be/en/dataset/0202b8dd-1c7e-4331-8ba7-35e1fef4037a",
+    "year": "2014"
+  },
+  "BEN": {
+    "level": "ADM3",
+    "count": 546,
+    "source": "uMap, Open Street Map",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://umap.openstreetmap.fr/ja/map/trouee-bassila_546586#8/9.112/3.379",
+    "year": "2021"
+  },
+  "BFA": {
+    "level": "ADM3",
+    "count": 351,
+    "source": "New York University Spatial Data Repository, Stanford University, Map Maker Limited",
+    "license": "Public Domain",
+    "url": "https://geo.nyu.edu/catalog/stanford-bv378fk8507",
+    "year": "2007"
+  },
+  "BGD": {
+    "level": "ADM3",
+    "count": 544,
+    "source": "Bangladesh Bureau of Statistics (BBS), OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/administrative-boundaries-of-bangladesh-as-of-2015",
+    "year": "2020"
+  },
+  "BGR": {
+    "level": "ADM2",
+    "count": 265,
+    "source": "geoBoundaries, Wikimedia",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bulgaria_municipalities.svg",
+    "year": "2019"
+  },
+  "BHS": {
+    "level": "ADM2",
+    "count": 34,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "BIH": {
+    "level": "ADM3",
+    "count": 142,
+    "source": "Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://en.wikipedia.org/wiki/Municipalities_of_Bosnia_and_Herzegovina",
+    "year": "2013"
+  },
+  "BLR": {
+    "level": "ADM2",
+    "count": 118,
+    "source": "geoBoundaries, CIESIN",
+    "license": "Creative Commons Attribution 3.0 License",
+    "url": "https://sedac.ciesin.columbia.edu/data/collection/gpw-v3/maps/gallery/search?facets=region:europe",
+    "year": "2005"
+  },
+  "BLZ": {
+    "level": "ADM2",
+    "count": 31,
+    "source": "geoBoundaries, Wikipedia",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Belize_constituencies.png",
+    "year": "2008"
+  },
+  "BOL": {
+    "level": "ADM3",
+    "count": 339,
+    "source": "GeoBolivia",
+    "license": "Public Domain",
+    "url": "https://geo.gob.bo/geonetwork/srv/spa/catalog.search#/metadata/aeeb85a9-23df-48d4-a4e5-dd19e8b206db",
+    "year": "2015"
+  },
+  "BRN": {
+    "level": "ADM2",
+    "count": 38,
+    "source": "geoBoundaries, Wikimedia Commons; credit to user 'Rarelibra'",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Brunei_mukims.png",
+    "year": "2006"
+  },
+  "BTN": {
+    "level": "ADM2",
+    "count": 205,
+    "source": "OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/bhutan-administrative-boundaries-levels-0-2",
+    "year": "2020"
+  },
+  "BWA": {
+    "level": "ADM2",
+    "count": 25,
+    "source": "RCMRD",
+    "license": "Public Domain",
+    "url": "http://geoportal.rcmrd.org/layers/servir%3Abotswana_adm2#more",
+    "year": "2015"
+  },
+  "CAF": {
+    "level": "ADM3",
+    "count": 175,
+    "source": "Agency for Technical Cooperation and Development (ACTED), OCHA Central African Republic",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/central-african-republic-administrative-boundaries",
+    "year": "2018"
+  },
+  "CHE": {
+    "level": "ADM3",
+    "count": 2286,
+    "source": "Federal Office of Topography swisstopo",
+    "license": "Federal Office of Topography swisstopo License",
+    "url": "https://www.swisstopo.admin.ch/en/geodata/landscape/boundaries3d.html",
+    "year": "2022"
+  },
+  "CHL": {
+    "level": "ADM3",
+    "count": 345,
+    "source": "La Biblioteca del Congreso Nacional de Chile (BCN), OCHA ROLAC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/chile-administrative-level-0-country-1-region-region",
+    "year": "2020"
+  },
+  "CIV": {
+    "level": "ADM3",
+    "count": 510,
+    "source": "Comité National de Télédétection et d'Information Géographique (CNTIG), OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/cote-d-ivoire-administrative-level-0-3-boundaries-and-points",
+    "year": "2021"
+  },
+  "CMR": {
+    "level": "ADM3",
+    "count": 360,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "COD": {
+    "level": "ADM2",
+    "count": 189,
+    "source": "Referenciel Géographique Commun, OCHA DR Congo",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/drc-administrative-boundaries-levels-0-2",
+    "year": "2019"
+  },
+  "COG": {
+    "level": "ADM2",
+    "count": 46,
+    "source": "New York University Spatial Data Repository, Stanford University, Map Maker Limited",
+    "license": "Public Domain",
+    "url": "https://geo.nyu.edu/catalog/stanford-hz799nq4536",
+    "year": "2007"
+  },
+  "COL": {
+    "level": "ADM2",
+    "count": 1122,
+    "source": "Departamento Administrativo Nacional de Estadistica",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://geoportal.dane.gov.co/servicios/descarga-y-metadatos/descarga-mgn-marco-geoestadistico-nacional/",
+    "year": "2020"
+  },
+  "COM": {
+    "level": "ADM3",
+    "count": 55,
+    "source": "Comoros National Disaster Management Agency (COSEP-Centre des secours et de la protection civil), OCHA ROSEA",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.humdata.org/dataset/comoros-administrative-level-0-3-boundaries",
+    "year": "2019"
+  },
+  "CPV": {
+    "level": "ADM2",
+    "count": 32,
+    "source": "OCHA ROWCA, OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/cape-verde-administrative-boundaries",
+    "year": "2020"
+  },
+  "CRI": {
+    "level": "ADM3",
+    "count": 492,
+    "source": "El Instituto Nacional de Estadística y Censos de Costa Rica",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://inec.cr/mapas-cartografia/unidad-geoestadistica-distrital-2022",
+    "year": "2022"
+  },
+  "CUB": {
+    "level": "ADM2",
+    "count": 168,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "CYP": {
+    "level": "ADM2",
+    "count": 612,
+    "source": "Wikipedia, Cyprus Department of Land Registry and Geometry",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+    "url": "https://commons.wikimedia.org/wiki/File:Population_map_of_Cyprus.jpg",
+    "year": "2009"
+  },
+  "CZE": {
+    "level": "ADM3",
+    "count": 6257,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "DNK": {
+    "level": "ADM2",
+    "count": 98,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Map_DK.svg",
+    "year": "2018"
+  },
+  "DOM": {
+    "level": "ADM2",
+    "count": 155,
+    "source": "Caribbean GeoPortal, N/A",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://haiti.caribbeangeoportal.com/datasets/caribgeoportal::dom-adm2-pop/about",
+    "year": "2020"
+  },
+  "DZA": {
+    "level": "ADM3",
+    "count": 1540,
+    "source": "Open Street Map",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://osm-boundaries.com/",
+    "year": "2021"
+  },
+  "ECU": {
+    "level": "ADM2",
+    "count": 224,
+    "source": "INEC - Instituto Nacional de Estadística y Censos, OCHA ROLAC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/ecuador-admin-level-2-boundaries",
+    "year": "2019"
+  },
+  "EGY": {
+    "level": "ADM2",
+    "count": 365,
+    "source": "OCHA ROMENA/HDX, Central Agency for Public Mobilization and Statistics (CAPMAS)",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/egypt-administrative-boundaries-levels-0-3",
+    "year": "2020"
+  },
+  "ERI": {
+    "level": "ADM2",
+    "count": 58,
+    "source": "OCHA ROSEA, OCHA ROSEA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/eritrea-admin-level-1-boundaries",
+    "year": "2020"
+  },
+  "EST": {
+    "level": "ADM3",
+    "count": 4797,
+    "source": "OpenStreetMap, OSM Boundaries",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://osm-boundaries.com",
+    "year": "2020"
+  },
+  "ETH": {
+    "level": "ADM3",
+    "count": 690,
+    "source": "Open Africa, Code for Ethiopia",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://africaopendata.org/dataset/ethiopia-shapefiles",
+    "year": "2016"
+  },
+  "FIN": {
+    "level": "ADM3",
+    "count": 313,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "FJI": {
+    "level": "ADM3",
+    "count": 86,
+    "source": "SOPAC, Fiji Islands Bureau of Statistics, PacGeo",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "http://www.pacgeo.org/layers/geonode:fj_tikina",
+    "year": "2017"
+  },
+  "FSM": {
+    "level": "ADM2",
+    "count": 75,
+    "source": "OCHA ROP, Federated States of Micronesia Division of Statistics, 2010 Census of Population and Housing and Secretariat of the Pacific Community, Statistics for Development Division",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/fsm-2010-administrative-level-0-2-boundaries",
+    "year": "2019"
+  },
+  "GAB": {
+    "level": "ADM2",
+    "count": 49,
+    "source": "geoBoundaries, Wikimedia",
+    "license": "Creative Commons Attribution 3.0 License",
+    "url": "https://commons.wikimedia.org/wiki/File:Carte_des_d%C3%A9partements_du_gabon.jpg",
+    "year": "2018"
+  },
+  "GEO": {
+    "level": "ADM2",
+    "count": 68,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Georgia_districts.png",
+    "year": "2007"
+  },
+  "GHA": {
+    "level": "ADM2",
+    "count": 260,
+    "source": "USAID Ghana HPNO, Ghana Statistical Service",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://hub.arcgis.com/datasets/USAID-Ghana-HPNO::ghana-new-260-district/data?geometry=-14.962%2C4.146%2C12.900%2C11.757",
+    "year": "2019"
+  },
+  "GIN": {
+    "level": "ADM3",
+    "count": 340,
+    "source": "World Food Programme, OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/guinea-geodatabase",
+    "year": "2021"
+  },
+  "GMB": {
+    "level": "ADM3",
+    "count": 120,
+    "source": "Knippenberg, Erwin, & Moritz, Meyer. “The Hidden Potential of Mobile Phone Data: Insights on COVID-19 in the Gambia.” Data Blog, The World Bank Data Catalog",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://blogs.worldbank.org/opendata/hidden-potential-mobile-phone-data-insights-covid-19-gambia",
+    "year": "2020"
+  },
+  "GNB": {
+    "level": "ADM2",
+    "count": 39,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "GNQ": {
+    "level": "ADM2",
+    "count": 31,
+    "source": "World Resources Institute, Congo Forest Basin Atlas",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "http://gnq-data.forest-atlas.org/datasets/equatorial-guinea-gis-data-2013",
+    "year": "2013"
+  },
+  "GRC": {
+    "level": "ADM3",
+    "count": 326,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://commons.wikimedia.org/wiki/File:Kallikratis_dioikisi.png",
+    "year": "2010"
+  },
+  "GTM": {
+    "level": "ADM2",
+    "count": 342,
+    "source": "Coordinadora Nacional Para La Reducción De Desastres, OCHA FISS",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/guatemala-administrative-level-0-national-1-departments-and-2-municipalities",
+    "year": "2021"
+  },
+  "GUY": {
+    "level": "ADM2",
+    "count": 27,
+    "source": "DEVInfo LAC project, OCHA FISS",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/organization/ocha-fiss?q=guy&ext_page_size=25",
+    "year": "2019"
+  },
+  "HND": {
+    "level": "ADM2",
+    "count": 298,
+    "source": "Gobierno de la República de Honduras, Red Honduras",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://datos.gob.hn/en/dataset/limites-municipales/resource/0a086bb7-1e3e-4cb0-b7d8-e21a8417dc5f",
+    "year": "2019"
+  },
+  "HRV": {
+    "level": "ADM2",
+    "count": 560,
+    "source": "Open Street Map, geoBoundaries",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://osm-boundaries.com/",
+    "year": "2021"
+  },
+  "HTI": {
+    "level": "ADM3",
+    "count": 140,
+    "source": "FEWS NET",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://fews.net/fews-data/334?tid=5&field_data_portal_date_start%5Bvalue%5D%5Byear%5D=&field_data_portal_date_start%5Bvalue%5D%5Bmonth%5D=&field_data_portal_date_end%5Bvalue%5D%5Byear%5D=&field_data_portal_date_end%5Bvalue%5D%5Bmonth%5D=",
+    "year": "2018"
+  },
+  "HUN": {
+    "level": "ADM3",
+    "count": 3357,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "IRL": {
+    "level": "ADM3",
+    "count": 106,
+    "source": "Tailte Éireann",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data-osi.opendata.arcgis.com/datasets/b03f26c576d14331be20bbf943e870cd_0/explore?location=53.366820%2C-8.379002%2C7.59",
+    "year": "2019"
+  },
+  "IRN": {
+    "level": "ADM3",
+    "count": 1076,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "IRQ": {
+    "level": "ADM2",
+    "count": 101,
+    "source": "Iraq Central Statistics Office, OCHA Iraq",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/iraq-admin-level-1-boundaries",
+    "year": "2021"
+  },
+  "ISL": {
+    "level": "ADM2",
+    "count": 74,
+    "source": "National Land Survey of Iceland",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://gatt.lmi.is/geonetwork/srv/eng/catalog.search#/metadata/%7B7CF6A33E-2588-42A8-A483-0B6F729B528A%7D",
+    "year": "2016"
+  },
+  "ISR": {
+    "level": "ADM2",
+    "count": 15,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://commons.wikimedia.org/wiki/File:Districts_and_Subdistricts_of_Israel.svg",
+    "year": "2021"
+  },
+  "JAM": {
+    "level": "ADM3",
+    "count": 829,
+    "source": "Justin Meyers, Planning Office of Jamaica",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://github.com/justinelliotmeyers/official_jamaica_administrative_boundary_shapefile",
+    "year": "2017"
+  },
+  "JOR": {
+    "level": "ADM2",
+    "count": 52,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Jordan_nahias.png",
+    "year": "2006"
+  },
+  "KAZ": {
+    "level": "ADM2",
+    "count": 174,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "KEN": {
+    "level": "ADM3",
+    "count": 1452,
+    "source": "Benedict Aboki Omare and George Omare",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://github.com/benaboki/Kenya-County-Assembly-Boundaries",
+    "year": "2020"
+  },
+  "KGZ": {
+    "level": "ADM2",
+    "count": 41,
+    "source": "geoBoundaries, Wikipedia, Districts of Kyrgyzstan",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+    "url": "https://en.wikipedia.org/wiki/Districts_of_Kyrgyzstan#/media/File:Kyrgyzstan_districts_numbered.png",
+    "year": "2010"
+  },
+  "KHM": {
+    "level": "ADM3",
+    "count": 1633,
+    "source": "Open Development Mekong, Open Development Cambodia",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://opendevelopmentcambodia.net/dataset/?id=administrative-boundaries-of-cambodia-2014",
+    "year": "2014"
+  },
+  "KIR": {
+    "level": "ADM2",
+    "count": 24,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "KOS": {
+    "level": "ADM2",
+    "count": 38,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "KWT": {
+    "level": "ADM2",
+    "count": 138,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://www.openstreetmap.org/relation/305099#map=9/29.3171/47.7787",
+    "year": "2011"
+  },
+  "LAO": {
+    "level": "ADM2",
+    "count": 148,
+    "source": "National Geographic Department, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/lao-admin-boundaries",
+    "year": "2019"
+  },
+  "LBN": {
+    "level": "ADM2",
+    "count": 26,
+    "source": "geoBoundaries, Wikipedia",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Lebanon_municipalities.png",
+    "year": "2021"
+  },
+  "LBR": {
+    "level": "ADM2",
+    "count": 136,
+    "source": "UNMIL, OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/liberia-admin-level-2-boundaries",
+    "year": "2021"
+  },
+  "LBY": {
+    "level": "ADM1",
+    "count": 22,
+    "source": "Natural Earth",
+    "license": "Public Domain",
+    "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/",
+    "year": "2021"
+  },
+  "LCA": {
+    "level": "ADM2",
+    "count": 547,
+    "source": "Department of Physical Planning, Saint Lucia Open Data",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://data.govt.lc/dataset/st-lucia-communities",
+    "year": "2019"
+  },
+  "LKA": {
+    "level": "ADM3",
+    "count": 330,
+    "source": "OCHA ROAP, Survey Department of Sri Lanka",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/sri-lanka-administrative-levels-0-4-boundaries",
+    "year": "2020"
+  },
+  "LSO": {
+    "level": "ADM2",
+    "count": 80,
+    "source": "Brian Engelsma",
+    "license": "Other - Direct Permission",
+    "url": "https://github.com/bengelsma/Constituencies/raw/refs/heads/main/AfricanConstituencies.zip",
+    "year": "2021"
+  },
+  "LTU": {
+    "level": "ADM3",
+    "count": 544,
+    "source": "digitized from https://commons.wikimedia.org/wiki/File:Vilniaus_seniunijos_numeracija.png,",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Vilniaus_seniunijos_numeracija.png",
+    "year": "2017"
+  },
+  "LUX": {
+    "level": "ADM3",
+    "count": 102,
+    "source": "Le Gouvernement du Grande Duche de Luxembourg",
+    "license": "Public Domain",
+    "url": "https://data.public.lu/en/datasets/limites-administratives-du-grand-duche-de-luxembourg/",
+    "year": "2018"
+  },
+  "LVA": {
+    "level": "ADM2",
+    "count": 589,
+    "source": "Valsts zemes dienests",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.gov.lv/dati/lv/dataset/administrativo-teritoriju-karte/resource/85aab9e3-a65a-42c0-ab8f-be249f96c58d",
+    "year": "2021"
+  },
+  "MAR": {
+    "level": "ADM2",
+    "count": 75,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "MDA": {
+    "level": "ADM1",
+    "count": 37,
+    "source": "UNHCR, OCHA FISS",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/moldova-administrative-level-0-1-boundaries",
+    "year": "2020"
+  },
+  "MDG": {
+    "level": "ADM3",
+    "count": 1579,
+    "source": "Madagascar National Disaster Management Office (BNGRC), OCHA ROSA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/madagascar-administrative-level-0-4-boundaries",
+    "year": "2020"
+  },
+  "MDV": {
+    "level": "ADM2",
+    "count": 21,
+    "source": "Government of the Republic of Maldives, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/maldives-administrative-boundaries-polygon-polyline",
+    "year": "2017"
+  },
+  "MHL": {
+    "level": "ADM1",
+    "count": 24,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "MKD": {
+    "level": "ADM2",
+    "count": 84,
+    "source": "EuroGeographics, Regional IM Working Group - Europe",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.humdata.org/dataset/fyrom-administrative-levels-1-4-from-eurogeographics-and-ntes",
+    "year": "2016"
+  },
+  "MLI": {
+    "level": "ADM3",
+    "count": 701,
+    "source": "DNCT - Direction Nationale des Colelctivités Territorielles, DNP - Direction Nationale de la Population, United Nations Office for the Coordination of Humanitarian Affairs, Mali",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.humdata.org/dataset/mali-admin-boundaries-level-1-2-and-3-including-2017-population-desagregated-by-sexe",
+    "year": "2017"
+  },
+  "MLT": {
+    "level": "ADM1",
+    "count": 68,
+    "source": "geoBoundaries, d-maps.com",
+    "license": "Public Domain",
+    "url": "https://d-maps.com/carte.php?num_car=60336&lang=en",
+    "year": "2022"
+  },
+  "MMR": {
+    "level": "ADM3",
+    "count": 330,
+    "source": "The Myanmar Analytics Project, USAID",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://data.mmanalytics.org/dataset/0202393f-fbdc-4e4f-9ff2-5470aee60aef/resource/4c55b1a7-e9e1-40d6-9b16-c22e062727ec",
+    "year": "2019"
+  },
+  "MNE": {
+    "level": "ADM1",
+    "count": 23,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "MNG": {
+    "level": "ADM2",
+    "count": 339,
+    "source": "National Statistical Office of Mongolia, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/mongolia-administrative-boundaries-polygon-polyline",
+    "year": "2021"
+  },
+  "MOZ": {
+    "level": "ADM3",
+    "count": 411,
+    "source": "Mozambique INE (Instituto Nacional de Estatistica), OCHA ROSEA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/mozambique-administrative-levels-0-3",
+    "year": "2021"
+  },
+  "MRT": {
+    "level": "ADM2",
+    "count": 57,
+    "source": "World Food Programme, OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/mauritania-administrative-boundaries",
+    "year": "2020"
+  },
+  "MWI": {
+    "level": "ADM3",
+    "count": 245,
+    "source": "OpenStreetMap, MASDAP (Malawi Spatial Data Platform)",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "http://www.masdap.mw/layers/docker-osm:osm:osm_admin",
+    "year": "2019"
+  },
+  "MYS": {
+    "level": "ADM3",
+    "count": 1859,
+    "source": "Wikimedia Commons, geoBoundaries",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://commons.wikimedia.org/wiki/File:Map_of_Peninsular_Malaysia_with_third-level_administrative_divisions.svg",
+    "year": "2021"
+  },
+  "NAM": {
+    "level": "ADM2",
+    "count": 109,
+    "source": "Stanford Digital Repository, Namibia Statistics Agency",
+    "license": "Public Domain",
+    "url": "http://purl.stanford.edu/cs051py0596",
+    "year": "2007"
+  },
+  "NER": {
+    "level": "ADM3",
+    "count": 266,
+    "source": "OCHA ROWCA, Open Street Map",
+    "license": "Creative Commons Attribution 3.0 License",
+    "url": "https://www.citypopulation.de/en/niger/admin/",
+    "year": "2012"
+  },
+  "NGA": {
+    "level": "ADM2",
+    "count": 774,
+    "source": "GRID3",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.grid3.org/datasets/2bb616a49ee84f409427cc2143787113_0/explore",
+    "year": "2022"
+  },
+  "NIC": {
+    "level": "ADM2",
+    "count": 153,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "NLD": {
+    "level": "ADM2",
+    "count": 344,
+    "source": "National Georegister",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/208bc283-7c66-4ce7-8ad3-1cf3e8933fb5?tab=relations",
+    "year": "2022"
+  },
+  "NOR": {
+    "level": "ADM2",
+    "count": 363,
+    "source": "2021",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://kartkatalog.geonorge.no/metadata/norske-fylker-og-kommuner-illustrasjonsdata-2021-klippet-etter-kyst/f08fca3c-33ee-49b9-be9f-028ebba5e460",
+    "year": "2021"
+  },
+  "NPL": {
+    "level": "ADM3",
+    "count": 777,
+    "source": "Open Knowledge Nepal",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://localboundries.oknp.org/",
+    "year": "2020"
+  },
+  "NZL": {
+    "level": "ADM3",
+    "count": 245,
+    "source": "NZ Stats",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "http://www.stats.govt.nz/browse_for_stats/Maps_and_geography/Geographic-areas/digital-boundary-files.aspx",
+    "year": "2017"
+  },
+  "OMN": {
+    "level": "ADM2",
+    "count": 61,
+    "source": "Oman National Geographic Structure",
+    "license": "Other - Direct Permission",
+    "url": "http://nsdig2gapps.ncsi.gov.om/nsdiportal/",
+    "year": "2020"
+  },
+  "PAK": {
+    "level": "ADM3",
+    "count": 554,
+    "source": "Pathways Data Pvt. Ltd., https://www.pbs.gov.pk/content/population-census/",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://geonode.pathwaysdata.com/layers/geonode:PAK_ADM30/metadata_detail",
+    "year": "2017"
+  },
+  "PAN": {
+    "level": "ADM3",
+    "count": 633,
+    "source": "Milton Solano, of the Smithsonian Tropical Research Institute, on ArcGIS online, GIS Laboratory. Smithsonian Tropical Research Institute, Panama, 2013",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://www.arcgis.com/home/item.html?id=339ba1515a264217805efc29ec9d144a",
+    "year": "2012"
+  },
+  "PER": {
+    "level": "ADM2",
+    "count": 196,
+    "source": "Instituto Geográfico Nacional - IGN, OCHA ROLAC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/limites-de-peru",
+    "year": "2020"
+  },
+  "PHL": {
+    "level": "ADM3",
+    "count": 1647,
+    "source": "National Mapping and Resource Information Authority (NAMRIA), Philippines Statistics Authority (PSA), OCHA Philippines",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/philippines-administrative-levels-0-to-3",
+    "year": "2020"
+  },
+  "PLW": {
+    "level": "ADM2",
+    "count": 77,
+    "source": "Pacific Data Hub, SPC Statistics for Development Division (SDD)",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://pacificdata.org/data/geographic_data/2015_plw_phc_admin_boundaries/resource/fe6dd29b-6ec5-4a06-9aac-e8d84d895b21",
+    "year": "2015"
+  },
+  "PNG": {
+    "level": "ADM3",
+    "count": 326,
+    "source": "Papua New Guinea National Statistics Office, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/papua-new-guinea-admin-level-0-international-boundaries",
+    "year": "2019"
+  },
+  "POL": {
+    "level": "ADM3",
+    "count": 2480,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "PRK": {
+    "level": "ADM2",
+    "count": 179,
+    "source": "World Food Programme, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/dpr-korea-administrative-boundaries",
+    "year": "2019"
+  },
+  "PRT": {
+    "level": "ADM3",
+    "count": 2905,
+    "source": "geoBoundaries, DG Territory",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909",
+    "year": "2021"
+  },
+  "PRY": {
+    "level": "ADM2",
+    "count": 247,
+    "source": "Direcion General de Estadica, Encuestas y Censos",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "http://geo.stp.gov.py/user/dgeec/tables/paraguay_2012_barrrios_y_localidades/public",
+    "year": "2012"
+  },
+  "PSX": {
+    "level": "ADM2",
+    "count": 16,
+    "source": "Open Data Watch",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://opendatawatch.com/about/",
+    "year": "2017"
+  },
+  "QAT": {
+    "level": "ADM2",
+    "count": 79,
+    "source": "geoBoundaries, Qatar Open Data Portal",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://www.data.gov.qa/explore/dataset/gis-statistics/export/",
+    "year": "2015"
+  },
+  "ROU": {
+    "level": "ADM2",
+    "count": 3235,
+    "source": "Agentia Nationala de Cadastru si Publicitate Imobiliara",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "http://data.gov.ro/dataset/unitati-administrative",
+    "year": "2016"
+  },
+  "RWA": {
+    "level": "ADM3",
+    "count": 416,
+    "source": "Open Data Rwanda",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "http://geodata-nisr.opendata.arcgis.com/datasets/7083c6f446ae41c1bc69649f577f8a68_0",
+    "year": "2012"
+  },
+  "SAU": {
+    "level": "ADM2",
+    "count": 147,
+    "source": "geoBoundaries, OpenStreetMap",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://www.openstreetmap.org/",
+    "year": "2021"
+  },
+  "SDN": {
+    "level": "ADM2",
+    "count": 189,
+    "source": "OCHA ROSEA, Information Management Working Group",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/sudan-administrative-boundaries-levels-0-2",
+    "year": "2020"
+  },
+  "SDS": {
+    "level": "ADM2",
+    "count": 78,
+    "source": "South Sudan Information Management Working Group (IMWG), National Bureau of Statistics (NBS), and OCHA, OCHA South Sudan",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/south-sudan-administrative-boundaries",
+    "year": "2020"
+  },
+  "SEN": {
+    "level": "ADM3",
+    "count": 121,
+    "source": "Government of Senegal, OCHA ROWCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/senegal-administrative-boundaries",
+    "year": "2019"
+  },
+  "SGP": {
+    "level": "ADM2",
+    "count": 55,
+    "source": "geoBoundaries, Urban Redevelopment Authority",
+    "license": "Singapore Open Data License Version 1.0",
+    "url": "https://data.gov.sg/dataset/master-plan-2014-subzone-boundary-no-sea",
+    "year": "2016"
+  },
+  "SLB": {
+    "level": "ADM3",
+    "count": 183,
+    "source": "POPGIS",
+    "license": "Other - Direct Permission",
+    "url": "http://prism.spc.int/regional-data-and-tools/popgis2",
+    "year": "2014"
+  },
+  "SLE": {
+    "level": "ADM3",
+    "count": 165,
+    "source": "geoBoundaries, openAfrica",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://africaopendata.org/dataset/sierra-leone-admin-level-4-boundaries",
+    "year": "2016"
+  },
+  "SLV": {
+    "level": "ADM2",
+    "count": 272,
+    "source": "geoBoundaries",
+    "license": "Public Domain",
+    "url": "https://en.wikipedia.org/wiki/Municipalities_of_El_Salvador#/media/File:El_Salvador_municipalities.png",
+    "year": "2007"
+  },
+  "SOM": {
+    "level": "ADM2",
+    "count": 118,
+    "source": "Global Polio Eradication Initiative (GPEI), Frank Salet",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://polioeradication.org/",
+    "year": "2022"
+  },
+  "SRB": {
+    "level": "ADM2",
+    "count": 145,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "SUR": {
+    "level": "ADM2",
+    "count": 62,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Suriname_resorts.png",
+    "year": "2021"
+  },
+  "SVK": {
+    "level": "ADM3",
+    "count": 2941,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "SVN": {
+    "level": "ADM2",
+    "count": 213,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "SWE": {
+    "level": "ADM3",
+    "count": 2652,
+    "source": "Lantmateriet, Statistics Sweden",
+    "license": "Public Domain",
+    "url": "https://www.lantmateriet.se/sv/Kartor-och-geografisk-information/Kartor/distriktsindelning/",
+    "year": "2018"
+  },
+  "SWZ": {
+    "level": "ADM2",
+    "count": 53,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "SYC": {
+    "level": "ADM3",
+    "count": 27,
+    "source": "Seychelles National Bureau of Statistics, OCHA ROSEA",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.humdata.org/dataset/seychelles-subnational-administrative-boundaries",
+    "year": "2020"
+  },
+  "SYR": {
+    "level": "ADM3",
+    "count": 272,
+    "source": "United Nations Cartographic Section (UNCS) and United Nations Office for the Coordination of Humanitarian Affairs (UNOCHA), OCHA ROSC",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/syrian-arab-republic-administrative-boundaries-populated-places",
+    "year": "2017"
+  },
+  "TCD": {
+    "level": "ADM2",
+    "count": 70,
+    "source": "UNHCR Operational Data Portal",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://data.unhcr.org/en/geoservices/",
+    "year": "2024"
+  },
+  "TGO": {
+    "level": "ADM2",
+    "count": 37,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https//wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "TJK": {
+    "level": "ADM2",
+    "count": 58,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "TKM": {
+    "level": "ADM2",
+    "count": 66,
+    "source": "CIESIN",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+    "url": "http://sedac.ciesin.columbia.edu/data/set/grump-v1-population-density/maps/7",
+    "year": "2009"
+  },
+  "TLS": {
+    "level": "ADM2",
+    "count": 65,
+    "source": "WHO, OCHA ROAP",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/timor-leste-administrative-boundaries-levels-0-3",
+    "year": "2020"
+  },
+  "TON": {
+    "level": "ADM2",
+    "count": 23,
+    "source": "Pacific Data Hub",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://pacificdata.org/data/geographic_data/2016_ton_phc_admin_boundaries/resource/a825b058-0932-48ac-a3e2-9ec316e89372",
+    "year": "2020"
+  },
+  "TUN": {
+    "level": "ADM3",
+    "count": 2083,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "TUV": {
+    "level": "ADM3",
+    "count": 69,
+    "source": "POPGIS",
+    "license": "Other - Direct Permission",
+    "url": "http://prism.spc.int/regional-data-and-tools/popgis2",
+    "year": "2014"
+  },
+  "TZA": {
+    "level": "ADM3",
+    "count": 3644,
+    "source": "OpenStreetMap",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://twitter.com/WMgeoLab/status/1253049949132128257",
+    "year": "2015"
+  },
+  "UGA": {
+    "level": "ADM3",
+    "count": 137,
+    "source": "Wikimedia Commons, Wikimedia Commons",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://commons.wikimedia.org/wiki/File:Districts_of_Uganda_2020-07.png",
+    "year": "2020"
+  },
+  "UKR": {
+    "level": "ADM2",
+    "count": 495,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Public Domain",
+    "url": "https://en.wikipedia.org/wiki/File:Ukraine_raions.png",
+    "year": "2006"
+  },
+  "URY": {
+    "level": "ADM2",
+    "count": 124,
+    "source": "geoBoundaries, Wikimedia Commons",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+    "url": "https://commons.wikimedia.org/wiki/Category:Locator_maps_of_municipalities_of_Uruguay",
+    "year": "2013"
+  },
+  "UZB": {
+    "level": "ADM2",
+    "count": 199,
+    "source": "OCHA ROCCA",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/ubbekistan-update",
+    "year": "2020"
+  },
+  "VEN": {
+    "level": "ADM2",
+    "count": 335,
+    "source": "Efrain Porto Tapiquen Geografia, SIG y Estudios Ambientales",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://tapiquen-sig.jimdofree.com/descargas-gratuitas/venezuela/",
+    "year": "2015"
+  },
+  "VUT": {
+    "level": "ADM3",
+    "count": 929,
+    "source": "PopGIS3",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://pacificdata.org/data/dataset/2016_vut_phc_admin_boundaries/resource/edc67007-1a16-483b-8d6d-aaf713621c24",
+    "year": "2016"
+  },
+  "WSM": {
+    "level": "ADM2",
+    "count": 43,
+    "source": "Pacific Data Hub, SPC Statistics for Development Division (SDD)",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://pacificdata.org/data/geographic_data/2011_wsm_phc_admin_boundaries/resource/d5aee425-5e46-41f1-929e-3b7413ff1d4a",
+    "year": "2011"
+  },
+  "YEM": {
+    "level": "ADM2",
+    "count": 335,
+    "source": "Central Statistical Organization (CSO), OCHA Yemen",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/yemen-admin-boundaries",
+    "year": "2021"
+  },
+  "ZAF": {
+    "level": "ADM3",
+    "count": 213,
+    "source": "OCHA ROSEA, South African Municipal Demarcation Board",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/south-africa-admin-level-1-boundaries",
+    "year": "2020"
+  },
+  "ZMB": {
+    "level": "ADM2",
+    "count": 116,
+    "source": "GRID3, Office of the Surveyor General",
+    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://data.grid3.org/datasets/GRID3::grid3-zambia-administrative-boundaries-districts-2020/about",
+    "year": "2020"
+  },
+  "ZWE": {
+    "level": "ADM3",
+    "count": 1961,
+    "source": "OCHA ROSEA, Zimbabwe National Statistics Agency",
+    "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "url": "https://data.humdata.org/dataset/zimbabwe-administrative-levels-0-3-boundaries",
+    "year": "2020"
+  },
+  "ASM": {
+    "level": "ADM3",
+    "count": 16,
+    "source": "United States Census Bureau, MAF/TIGER",
+    "license": "Public Domain",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    "year": "2021"
+  },
+  "GUM": {
+    "level": "ADM2",
+    "count": 19,
+    "source": "United States Census Bureau, MAF/TIGER",
+    "license": "Public Domain",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    "year": "2021"
+  },
+  "PRI": {
+    "level": "ADM3",
+    "count": 901,
+    "source": "United States Census Bureau, MAF/TIGER",
+    "license": "Public Domain",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    "year": "2021"
+  },
+  "VIR": {
+    "level": "ADM3",
+    "count": 20,
+    "source": "United States Census Bureau, MAF/TIGER",
+    "license": "Public Domain",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    "year": "2021"
+  }
+}

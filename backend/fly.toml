@@ -1,0 +1,31 @@
+# Fly.io 설정. backend 폴더에서 `fly deploy`
+app = "yogijjeum-api"
+primary_region = "nrt"   # 도쿄 (서울 지역이 없어서 가장 가까운 곳)
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  SPRING_PROFILES_ACTIVE = "prod"
+  CORS_ALLOWED_ORIGINS = "https://yogijjeum.com,https://www.yogijjeum.com,https://yogijjeum.pages.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # 매일 첫 접속이 느려지지 않게 서버를 항상 켜 둔다
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/actuator/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "40s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# DB 접속 정보는 비밀값으로 넣는다 (fly secrets set DB_URL=... DB_USERNAME=... DB_PASSWORD=...)

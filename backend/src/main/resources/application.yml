@@ -5,25 +5,36 @@ spring:
     default: local
   jpa:
     open-in-view: false
+    hibernate:
+      # 테이블은 Flyway 마이그레이션(db/migration)이 만들고, Hibernate 는 맞는지만 확인한다
+      ddl-auto: validate
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
 
 yogijjeum:
   cors:
     allowed-origins: http://localhost:5173
 
 ---
-# 로컬 개발: 메모리 H2. 서버를 끄면 데이터가 사라진다.
+# 로컬 개발·테스트: 메모리 H2 를 PostgreSQL 흉내 모드로. 서버를 끄면 데이터가 사라진다.
 spring:
   config:
     activate:
       on-profile: local
   datasource:
-    url: jdbc:h2:mem:yogijjeum;MODE=MySQL;DB_CLOSE_DELAY=-1
-  jpa:
-    hibernate:
-      ddl-auto: create
+    url: jdbc:h2:mem:yogijjeum;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
 
 ---
-# 운영: MySQL. 접속 정보는 환경 변수로 넣는다.
+# 운영: PostgreSQL (Neon). 접속 정보는 환경 변수로 넣는다.
+#   DB_URL 예: jdbc:postgresql://<host>/<db>?sslmode=require
 spring:
   config:
     activate:
@@ -32,10 +43,8 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-  jpa:
-    hibernate:
-      # TODO: 배포 전에 Flyway 같은 마이그레이션 도구로 바꾸기
-      ddl-auto: update
+    hikari:
+      maximum-pool-size: 5
 
 yogijjeum:
   cors:

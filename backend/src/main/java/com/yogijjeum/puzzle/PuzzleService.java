@@ -1,12 +1,15 @@
 package com.yogijjeum.puzzle;
 
 import com.yogijjeum.global.BadRequestException;
+import com.yogijjeum.mode.GameMode;
 import com.yogijjeum.puzzle.dto.GuessResponse;
 import com.yogijjeum.puzzle.dto.RegionResponse;
 import com.yogijjeum.puzzle.dto.TodayPuzzleResponse;
 import com.yogijjeum.region.Region;
-import com.yogijjeum.region.RegionRegistry;
+import com.yogijjeum.region.RegionCatalog;
+import com.yogijjeum.region.Regions;
 import java.time.LocalDate;
+import java.util.List;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
@@ -14,53 +17,96 @@ import org.springframework.stereotype.Service;
 public class PuzzleService {
 
     private final PuzzleCalendar calendar;
-    private final RegionRegistry regions;
+    private final RegionCatalog catalog;
     private final DailyPuzzleRepository puzzleRepository;
 
-    public PuzzleService(PuzzleCalendar calendar, RegionRegistry regions, DailyPuzzleRepository puzzleRepository) {
+    public PuzzleService(PuzzleCalendar calendar, RegionCatalog catalog, DailyPuzzleRepository puzzleRepository) {
         this.calendar = calendar;
-        this.regions = regions;
+        this.catalog = catalog;
         this.puzzleRepository = puzzleRepository;
+        AnswerPicker.requireCoprime(AnswerPicker.DONG_STEP, catalog.dong().size());
     }
 
-    public TodayPuzzleResponse today() {
-        DailyPuzzle puzzle = todayPuzzle();
-        return new TodayPuzzleResponse(puzzle.getPuzzleNumber(), puzzle.getPuzzleDate(), regions.size());
+    public TodayPuzzleResponse today(GameMode mode) {
+        DailyPuzzle puzzle = todayPuzzle(mode);
+        int count = mode == GameMode.DONG ? catalog.dong().size() : catalog.worldCountries().size();
+        return new TodayPuzzleResponse(mode.path(), puzzle.getPuzzleNumber(), puzzle.getPuzzleDate(), count);
     }
 
-    public GuessResponse guess(String regionCode) {
-        Region guessed = regions.findByCode(regionCode)
-                .orElseThrow(() -> new BadRequestException("없는 행정동 코드입니다: " + regionCode));
-        DailyPuzzle puzzle = todayPuzzle();
+    public GuessResponse guess(GameMode mode, String regionCode) {
+        DailyPuzzle puzzle = todayPuzzle(mode);
         Region answer = answerOf(puzzle);
-        if (puzzle.isAnswer(regionCode)) {
-            return GuessResponse.correct(guessed.code(), RegionResponse.from(answer));
+        if (mode == GameMode.DONG) {
+            Region guessed = find(catalog.dong(), regionCode);
+            return puzzle.isAnswer(regionCode)
+                    ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
+                    : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer));
         }
-        return GuessResponse.wrong(guessed.code(), guessed.distanceKmTo(answer));
+        return guessWorld(puzzle, answer, regionCode);
     }
 
-    public RegionResponse giveUp() {
-        return RegionResponse.from(answerOf(todayPuzzle()));
+    public RegionResponse giveUp(GameMode mode) {
+        return RegionResponse.from(answerOf(todayPuzzle(mode)));
     }
 
-    private DailyPuzzle todayPuzzle() {
+    /** 세계 모드: 나라 코드면 1단계, "나라:지역" 코드면 2단계 추측이다. */
+    private GuessResponse guessWorld(DailyPuzzle puzzle, Region answer, String regionCode) {
+        String answerCountry = RegionCatalog.countryOf(puzzle.getAnswerCode());
+        if (regionCode.indexOf(':') < 0) {
+            // 1단계: 고른 나라 중심점 → 정답 나라 중심점
+            Region guessed = find(catalog.worldCountries(), regionCode);
+            Region target = find(catalog.worldCountries(), answerCountry);
+            return GuessResponse.country(regionCode, guessed.distanceKmTo(target), regionCode.equals(answerCountry));
+        }
+        if (!RegionCatalog.countryOf(regionCode).equals(answerCountry)) {
+            throw new BadRequestException("정답 나라 안의 지역만 고를 수 있습니다: " + regionCode);
+        }
+        Region guessed = find(detailOf(answerCountry), regionCode);
+        return puzzle.isAnswer(regionCode)
+                ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
+                : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer));
+    }
+
+    private DailyPuzzle todayPuzzle(GameMode mode) {
         LocalDate today = calendar.today();
-        return puzzleRepository.findByPuzzleDate(today).orElseGet(() -> create(today));
+        return puzzleRepository.findByModeAndPuzzleDate(mode, today).orElseGet(() -> create(mode, today));
     }
 
-    private DailyPuzzle create(LocalDate date) {
-        int index = AnswerPicker.pick(calendar.dayIndex(date), regions.size());
-        DailyPuzzle puzzle = new DailyPuzzle(date, calendar.puzzleNumber(date), regions.get(index).code());
+    private DailyPuzzle create(GameMode mode, LocalDate date) {
+        DailyPuzzle puzzle = new DailyPuzzle(mode, date, calendar.puzzleNumber(mode, date),
+                answerCodeFor(mode, calendar.dayIndex(mode, date)));
         try {
             return puzzleRepository.saveAndFlush(puzzle);
         } catch (DataIntegrityViolationException e) {
             // 동시에 들어온 다른 요청이 먼저 저장했으면 그걸 쓴다
-            return puzzleRepository.findByPuzzleDate(date).orElseThrow(() -> e);
+            return puzzleRepository.findByModeAndPuzzleDate(mode, date).orElseThrow(() -> e);
         }
     }
 
+    private String answerCodeFor(GameMode mode, long dayIndex) {
+        if (mode == GameMode.DONG) {
+            Regions dong = catalog.dong();
+            return dong.get(AnswerPicker.pick(dayIndex, dong.size(), AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET)).code();
+        }
+        List<String> countries = catalog.worldAnswerCountries();
+        int[] pick = AnswerPicker.pickWorld(dayIndex, countries.size(), i -> detailOf(countries.get(i)).size());
+        return detailOf(countries.get(pick[0])).get(pick[1]).code();
+    }
+
     private Region answerOf(DailyPuzzle puzzle) {
+        Regions regions = puzzle.getMode() == GameMode.DONG
+                ? catalog.dong()
+                : detailOf(RegionCatalog.countryOf(puzzle.getAnswerCode()));
         return regions.findByCode(puzzle.getAnswerCode())
-                .orElseThrow(() -> new IllegalStateException("저장된 정답 코드가 동 목록에 없습니다: " + puzzle.getAnswerCode()));
+                .orElseThrow(() -> new IllegalStateException("저장된 정답 코드가 지역 목록에 없습니다: " + puzzle.getAnswerCode()));
+    }
+
+    private Regions detailOf(String countryCode) {
+        return catalog.worldDetail(countryCode)
+                .orElseThrow(() -> new IllegalStateException("세부 지역이 없는 나라입니다: " + countryCode));
+    }
+
+    private static Region find(Regions regions, String code) {
+        return regions.findByCode(code).orElseThrow(() -> new BadRequestException("없는 지역 코드입니다: " + code));
     }
 }

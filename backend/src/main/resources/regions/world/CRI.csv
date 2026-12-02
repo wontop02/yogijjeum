@@ -1,0 +1,493 @@
+code,name,area_name,full_name,lat,lng
+CRI:72954202B10422572520774,Sanchez,Provincia San José,"Sanchez, Provincia San José, 코스타리카",9.914053,-84.018526
+CRI:72954202B10608779875916,Quebrada Grande,Provincia Guanacaste,"Quebrada Grande, Provincia Guanacaste, 코스타리카",10.415997,-84.930151
+CRI:72954202B10665758590514,Santa Rita,Provincia Guanacaste,"Santa Rita, Provincia Guanacaste, 코스타리카",10.039362,-85.282626
+CRI:72954202B1074045062923,Cinco Esquinas,Provincia San José,"Cinco Esquinas, Provincia San José, 코스타리카",9.946451,-84.082153
+CRI:72954202B10812277120063,Limon,Provincia Limón,"Limon, Provincia Limón, 코스타리카",9.982374,-83.073949
+CRI:72954202B10880587172008,Monte Verde,Provincia Puntarenas,"Monte Verde, Provincia Puntarenas, 코스타리카",10.291205,-84.825889
+CRI:72954202B10911272263966,San Ramon,Provincia Cartago,"San Ramon, Provincia Cartago, 코스타리카",9.937543,-83.988527
+CRI:72954202B11031119446744,Espiritu Santo,Provincia Puntarenas,"Espiritu Santo, Provincia Puntarenas, 코스타리카",9.989663,-84.680376
+CRI:72954202B1104823709614,Palmar,Provincia Puntarenas,"Palmar, Provincia Puntarenas, 코스타리카",8.932638,-83.411559
+CRI:72954202B1153607379640,San Rafael,Provincia San José,"San Rafael, Provincia San José, 코스타리카",9.824241,-84.279555
+CRI:72954202B11721516114712,Paracito,Provincia Heredia,"Paracito, Provincia Heredia, 코스타리카",9.998485,-84.028273
+CRI:72954202B11725528582500,Sarapiqui,Provincia Alajuela,"Sarapiqui, Provincia Alajuela, 코스타리카",10.264935,-84.187441
+CRI:72954202B11831972328279,Cirri Sur,Provincia Alajuela,"Cirri Sur, Provincia Alajuela, 코스타리카",10.152021,-84.366704
+CRI:72954202B11848019645119,Parrita,Provincia Puntarenas,"Parrita, Provincia Puntarenas, 코스타리카",9.559868,-84.322696
+CRI:72954202B11852171299369,San Isidro,Provincia Alajuela,"San Isidro, Provincia Alajuela, 코스타리카",9.997273,-84.434119
+CRI:72954202B1192956763632,Bijagua,Provincia Alajuela,"Bijagua, Provincia Alajuela, 코스타리카",10.751449,-85.044244
+CRI:72954202B1193514525934,San Antonio,Provincia San José,"San Antonio, Provincia San José, 코스타리카",9.726777,-84.053638
+CRI:72954202B11935331584523,Cabeceras,Provincia Guanacaste,"Cabeceras, Provincia Guanacaste, 코스타리카",10.369811,-84.858222
+CRI:72954202B1194484748997,Orotina,Provincia Alajuela,"Orotina, Provincia Alajuela, 코스타리카",9.903973,-84.525256
+CRI:72954202B12105040630772,Porvenir,Provincia Guanacaste,"Porvenir, Provincia Guanacaste, 코스타리카",9.917959,-85.279683
+CRI:72954202B12151846521957,Carmen,Provincia San José,"Carmen, Provincia San José, 코스타리카",9.936375,-84.069933
+CRI:72954202B12183348632285,Belen,Provincia Guanacaste,"Belen, Provincia Guanacaste, 코스타리카",10.396946,-85.591545
+CRI:72954202B12351841303551,Tempate,Provincia Guanacaste,"Tempate, Provincia Guanacaste, 코스타리카",10.399087,-85.739721
+CRI:72954202B12650177777007,Corredor,Provincia Puntarenas,"Corredor, Provincia Puntarenas, 코스타리카",8.625846,-82.942955
+CRI:72954202B12664396674707,Puerto Carrillo,Provincia Guanacaste,"Puerto Carrillo, Provincia Guanacaste, 코스타리카",9.927899,-85.447594
+CRI:72954202B12668822089740,Colima,Provincia San José,"Colima, Provincia San José, 코스타리카",9.957024,-84.090766
+CRI:72954202B12932305391345,San Juan,Provincia Alajuela,"San Juan, Provincia Alajuela, 코스타리카",10.104819,-84.462743
+CRI:72954202B13056714054195,Caso Negro,Provincia Alajuela,"Caso Negro, Provincia Alajuela, 코스타리카",10.925282,-84.810251
+CRI:72954202B13349949543276,Cangrejal,Provincia San José,"Cangrejal, Provincia San José, 코스타리카",9.743465,-84.189302
+CRI:72954202B13375700629612,Palmichal,Provincia San José,"Palmichal, Provincia San José, 코스타리카",9.833842,-84.177051
+CRI:72954202B13450449318571,San Jeronimo,Provincia Puntarenas,"San Jeronimo, Provincia Puntarenas, 코스타리카",10.058727,-84.652912
+CRI:72954202B13906666848090,Mata De Platano,Provincia San José,"Mata De Platano, Provincia San José, 코스타리카",9.954505,-84.002046
+CRI:72954202B13929321727109,Tuis,Provincia Cartago,"Tuis, Provincia Cartago, 코스타리카",9.856323,-83.563798
+CRI:72954202B14123738435375,Santa Rosa,Provincia Cartago,"Santa Rosa, Provincia Cartago, 코스타리카",10.003690,-83.844743
+CRI:72954202B14436246444876,Rio Naranjo,Provincia Guanacaste,"Rio Naranjo, Provincia Guanacaste, 코스타리카",10.674446,-85.105761
+CRI:72954202B14627402484142,Capellades,Provincia Cartago,"Capellades, Provincia Cartago, 코스타리카",9.957124,-83.795232
+CRI:72954202B14705770610943,Brunka,Provincia Puntarenas,"Brunka, Provincia Puntarenas, 코스타리카",9.238104,-83.382515
+CRI:72954202B15161275916947,Matambu,Provincia Guanacaste,"Matambu, Provincia Guanacaste, 코스타리카",10.087321,-85.417451
+CRI:72954202B15289339470305,Oriental,Provincia Cartago,"Oriental, Provincia Cartago, 코스타리카",9.861515,-83.916318
+CRI:72954202B15477901759933,Frailes,Provincia San José,"Frailes, Provincia San José, 코스타리카",9.754408,-84.064075
+CRI:72954202B15610562874315,Buenos Aires,Provincia Alajuela,"Buenos Aires, Provincia Alajuela, 코스타리카",10.071577,-84.432490
+CRI:72954202B15820474791275,San Jose,Provincia Alajuela,"San Jose, Provincia Alajuela, 코스타리카",10.008814,-84.246850
+CRI:72954202B15877369455729,Turrucares,Provincia Alajuela,"Turrucares, Provincia Alajuela, 코스타리카",9.944288,-84.325452
+CRI:72954202B16089072103164,Rio Cuarto,Provincia Alajuela,"Rio Cuarto, Provincia Alajuela, 코스타리카",10.317746,-84.224591
+CRI:72954202B16311840115964,Aguas Claras,Provincia Alajuela,"Aguas Claras, Provincia Alajuela, 코스타리카",10.848110,-85.241430
+CRI:72954202B16424946543673,San Juan,Provincia San José,"San Juan, Provincia San José, 코스타리카",9.963307,-84.074172
+CRI:72954202B16494143873081,Tres Equis,Provincia Cartago,"Tres Equis, Provincia Cartago, 코스타리카",9.955675,-83.574293
+CRI:72954202B16633522227111,San Sebastian,Provincia San José,"San Sebastian, Provincia San José, 코스타리카",9.910405,-84.082022
+CRI:72954202B16876423207112,Guaycara,Provincia Puntarenas,"Guaycara, Provincia Puntarenas, 코스타리카",8.712541,-83.076832
+CRI:72954202B17243216410268,San Lorenzo,Provincia San José,"San Lorenzo, Provincia San José, 코스타리카",9.560991,-84.030297
+CRI:72954202B17345279609778,Chires,Provincia San José,"Chires, Provincia San José, 코스타리카",9.659081,-84.401092
+CRI:72954202B1739817407767,San Pedro,Provincia Alajuela,"San Pedro, Provincia Alajuela, 코스타리카",10.136826,-84.313978
+CRI:72954202B17618504210092,Desamparados,Provincia San José,"Desamparados, Provincia San José, 코스타리카",9.896945,-84.069663
+CRI:72954202B17819967943537,Calas,Provincia Guanacaste,"Calas, Provincia Guanacaste, 코스타리카",10.447471,-85.093450
+CRI:72954202B17872448196456,Guacimo,Provincia Limón,"Guacimo, Provincia Limón, 코스타리카",10.172386,-83.705537
+CRI:72954202B1789615412382,La Colonia,Provincia Limón,"La Colonia, Provincia Limón, 코스타리카",10.259806,-83.813386
+CRI:72954202B1824267953400,San Diego,Provincia Cartago,"San Diego, Provincia Cartago, 코스타리카",9.892595,-83.994138
+CRI:72954202B18271936967450,Mogote,Provincia Guanacaste,"Mogote, Provincia Guanacaste, 코스타리카",10.700329,-85.272184
+CRI:72954202B18485425251006,Caldera,Provincia Puntarenas,"Caldera, Provincia Puntarenas, 코스타리카",9.925637,-84.698444
+CRI:72954202B18588091574038,Naranjito,Provincia Puntarenas,"Naranjito, Provincia Puntarenas, 코스타리카",9.477720,-84.077342
+CRI:72954202B18742362616959,San Jose,Provincia Heredia,"San Jose, Provincia Heredia, 코스타리카",10.026708,-84.029108
+CRI:72954202B18832663658144,Santa Rosa,Provincia Heredia,"Santa Rosa, Provincia Heredia, 코스타리카",9.971275,-84.100000
+CRI:72954202B19153439529416,San Isidro,Provincia Alajuela,"San Isidro, Provincia Alajuela, 코스타리카",10.124746,-84.267913
+CRI:72954202B19259676406250,San Luis,Provincia San José,"San Luis, Provincia San José, 코스타리카",9.834482,-84.465067
+CRI:72954202B19569643503758,San Antonio,Provincia Heredia,"San Antonio, Provincia Heredia, 코스타리카",9.977318,-84.178994
+CRI:72954202B19603348269297,Para,Provincia Heredia,"Para, Provincia Heredia, 코스타리카",10.001704,-84.034392
+CRI:72954202B19660540479140,Cot,Provincia Cartago,"Cot, Provincia Cartago, 코스타리카",9.889918,-83.869788
+CRI:72954202B19883072653566,Florida,Provincia Limón,"Florida, Provincia Limón, 코스타리카",10.045100,-83.624086
+CRI:72954202B19883442244822,Rio Segundo,Provincia Alajuela,"Rio Segundo, Provincia Alajuela, 코스타리카",10.000072,-84.196410
+CRI:72954202B20072263296008,Santa Rosa,Provincia Cartago,"Santa Rosa, Provincia Cartago, 코스타리카",9.935423,-83.711564
+CRI:72954202B20098575127608,La Ribera,Provincia Heredia,"La Ribera, Provincia Heredia, 코스타리카",9.993546,-84.180690
+CRI:72954202B20344551773189,Rio Blanco,Provincia Limón,"Rio Blanco, Provincia Limón, 코스타리카",9.975512,-83.156843
+CRI:72954202B20504211971355,Salitral,Provincia San José,"Salitral, Provincia San José, 코스타리카",9.893218,-84.170339
+CRI:72954202B20641917105812,Baru,Provincia San José,"Baru, Provincia San José, 코스타리카",9.318277,-83.818036
+CRI:72954202B20803031781296,Paramo,Provincia San José,"Paramo, Provincia San José, 코스타리카",9.498546,-83.755359
+CRI:72954202B20893855770957,Quesada,Provincia Alajuela,"Quesada, Provincia Alajuela, 코스타리카",10.327968,-84.413855
+CRI:72954202B20938516301178,Concepcion,Provincia San José,"Concepcion, Provincia San José, 코스타리카",9.892214,-84.093297
+CRI:72954202B21095905482597,Zapote,Provincia San José,"Zapote, Provincia San José, 코스타리카",9.919944,-84.059714
+CRI:72954202B21198188764004,Aserri,Provincia San José,"Aserri, Provincia San José, 코스타리카",9.857000,-84.107541
+CRI:72954202B21231824417427,San Isidro,Provincia Puntarenas,"San Isidro, Provincia Puntarenas, 코스타리카",10.052216,-84.721862
+CRI:72954202B21338576576034,Llorente,Provincia Heredia,"Llorente, Provincia Heredia, 코스타리카",9.998196,-84.161798
+CRI:72954202B21501188975534,Tabarcia,Provincia San José,"Tabarcia, Provincia San José, 코스타리카",9.845709,-84.220211
+CRI:72954202B21730284265959,Aguacaliente O San Francisco,Provincia Cartago,"Aguacaliente O San Francisco, Provincia Cartago, 코스타리카",9.801682,-83.914016
+CRI:72954202B21903884848669,San Lorenzo,Provincia Alajuela,"San Lorenzo, Provincia Alajuela, 코스타리카",10.271704,-84.615537
+CRI:72954202B22198314187509,Cabo Velas,Provincia Guanacaste,"Cabo Velas, Provincia Guanacaste, 코스타리카",10.370477,-85.813320
+CRI:72954202B22348478704255,Valle La Estrella,Provincia Limón,"Valle La Estrella, Provincia Limón, 코스타리카",9.715555,-83.166529
+CRI:72954202B22463235663534,El Tejar,Provincia Cartago,"El Tejar, Provincia Cartago, 코스타리카",9.845960,-83.947590
+CRI:72954202B22483880976636,San Francisco,Provincia Heredia,"San Francisco, Provincia Heredia, 코스타리카",9.990583,-84.137782
+CRI:72954202B22638813017548,Bahia Drake,Provincia Puntarenas,"Bahia Drake, Provincia Puntarenas, 코스타리카",8.639246,-83.623792
+CRI:72954202B22702813727754,Cartagena,Provincia Guanacaste,"Cartagena, Provincia Guanacaste, 코스타리카",10.367928,-85.680708
+CRI:72954202B23012236440542,Cutris,Provincia Alajuela,"Cutris, Provincia Alajuela, 코스타리카",10.707764,-84.345126
+CRI:72954202B23043408038228,Rosario,Provincia San José,"Rosario, Provincia San José, 코스타리카",9.801106,-84.085612
+CRI:72954202B23490947346942,Biolley,Provincia Puntarenas,"Biolley, Provincia Puntarenas, 코스타리카",9.045602,-83.035308
+CRI:72954202B24171899581280,Bagaces,Provincia Guanacaste,"Bagaces, Provincia Guanacaste, 코스타리카",10.467899,-85.283498
+CRI:72954202B24570214270337,Santo Domingo,Provincia Heredia,"Santo Domingo, Provincia Heredia, 코스타리카",9.980844,-84.090406
+CRI:72954202B24586230712813,Piedades,Provincia San José,"Piedades, Provincia San José, 코스타리카",9.916941,-84.207535
+CRI:72954202B24640432174738,Occidental,Provincia Cartago,"Occidental, Provincia Cartago, 코스타리카",9.862337,-83.927750
+CRI:72954202B24820947738538,San Rafael Abajo,Provincia San José,"San Rafael Abajo, Provincia San José, 코스타리카",9.895206,-84.082335
+CRI:72954202B25537570025371,Guayabo,Provincia San José,"Guayabo, Provincia San José, 코스타리카",9.858061,-84.267640
+CRI:72954202B25705507647466,San Jose De La Montaaa,Provincia Heredia,"San Jose De La Montaaa, Provincia Heredia, 코스타리카",10.091685,-84.111525
+CRI:72954202B2571928397452,Ipis,Provincia San José,"Ipis, Provincia San José, 코스타리카",9.963498,-84.021739
+CRI:72954202B25775012206525,Merced,Provincia San José,"Merced, Provincia San José, 코스타리카",9.939640,-84.089532
+CRI:72954202B2586603284076,Bahia Ballena,Provincia Puntarenas,"Bahia Ballena, Provincia Puntarenas, 코스타리카",9.175771,-83.726952
+CRI:72954202B25971153991376,Zarcero,Provincia Alajuela,"Zarcero, Provincia Alajuela, 코스타리카",10.190371,-84.376111
+CRI:72954202B26021903159135,Cascajal,Provincia San José,"Cascajal, Provincia San José, 코스타리카",10.032287,-83.928266
+CRI:72954202B26862714830516,Pocosol,Provincia Alajuela,"Pocosol, Provincia Alajuela, 코스타리카",10.756979,-84.472252
+CRI:72954202B26883665142410,Las Juntas,Provincia Guanacaste,"Las Juntas, Provincia Guanacaste, 코스타리카",10.249553,-84.996117
+CRI:72954202B27025458011410,Palmira,Provincia Guanacaste,"Palmira, Provincia Guanacaste, 코스타리카",10.545876,-85.591265
+CRI:72954202B27198919846935,Guaitil,Provincia San José,"Guaitil, Provincia San José, 코스타리카",9.789862,-84.236899
+CRI:72954202B27356498479205,Bebedero,Provincia Guanacaste,"Bebedero, Provincia Guanacaste, 코스타리카",10.373789,-85.155618
+CRI:72954202B27438795323709,Golfito,Provincia Puntarenas,"Golfito, Provincia Puntarenas, 코스타리카",8.655236,-83.175085
+CRI:72954202B27786950535303,Sabanilla,Provincia Alajuela,"Sabanilla, Provincia Alajuela, 코스타리카",10.120686,-84.204535
+CRI:72954202B2788723818162,San Rafael,Provincia Cartago,"San Rafael, Provincia Cartago, 코스타리카",9.903305,-83.969318
+CRI:72954202B27906010155306,Leon Xiii,Provincia San José,"Leon Xiii, Provincia San José, 코스타리카",9.959328,-84.101380
+CRI:72954202B28201871839082,Santa Elena,Provincia Guanacaste,"Santa Elena, Provincia Guanacaste, 코스타리카",10.893025,-85.696088
+CRI:72954202B28223788040086,Patalillo,Provincia San José,"Patalillo, Provincia San José, 코스타리카",9.975134,-84.022932
+CRI:72954202B28431150234329,Hacienda Vieja,Provincia Alajuela,"Hacienda Vieja, Provincia Alajuela, 코스타리카",9.923997,-84.486841
+CRI:72954202B28559004668444,Miramar,Provincia Puntarenas,"Miramar, Provincia Puntarenas, 코스타리카",10.112310,-84.739728
+CRI:72954202B28721734443114,La Fortuna,Provincia Guanacaste,"La Fortuna, Provincia Guanacaste, 코스타리카",10.661007,-85.166433
+CRI:72954202B28726382428570,Canalete,Provincia Alajuela,"Canalete, Provincia Alajuela, 코스타리카",10.830180,-85.065056
+CRI:72954202B28727570619,San Pedro,Provincia Heredia,"San Pedro, Provincia Heredia, 코스타리카",10.034251,-84.138834
+CRI:72954202B28737874643173,Piedras Negras,Provincia San José,"Piedras Negras, Provincia San José, 코스타리카",9.897303,-84.312551
+CRI:72954202B28810226084420,Labrador,Provincia Alajuela,"Labrador, Provincia Alajuela, 코스타리카",9.932234,-84.633120
+CRI:72954202B28995355316486,Cuajiniquil,Provincia Guanacaste,"Cuajiniquil, Provincia Guanacaste, 코스타리카",10.070081,-85.691322
+CRI:72954202B29121341841351,Pozos,Provincia San José,"Pozos, Provincia San José, 코스타리카",9.952628,-84.192365
+CRI:72954202B30371652509591,San Carlos,Provincia San José,"San Carlos, Provincia San José, 코스타리카",9.608968,-84.113556
+CRI:72954202B30428205619522,Macacona,Provincia Puntarenas,"Macacona, Provincia Puntarenas, 코스타리카",10.013071,-84.615615
+CRI:72954202B3084932457476,Birrisito,Provincia Cartago,"Birrisito, Provincia Cartago, 코스타리카",9.859222,-83.852180
+CRI:72954202B3102353780228,San Rafael Arriba,Provincia San José,"San Rafael Arriba, Provincia San José, 코스타리카",9.877419,-84.072730
+CRI:72954202B31157528053580,San Antonio,Provincia San José,"San Antonio, Provincia San José, 코스타리카",9.899770,-84.050298
+CRI:72954202B31177554147099,Pacuarito,Provincia Limón,"Pacuarito, Provincia Limón, 코스타리카",10.099353,-83.423843
+CRI:72954202B31690625667527,Copey,Provincia San José,"Copey, Provincia San José, 코스타리카",9.573541,-83.887013
+CRI:72954202B31708320542872,Carmona,Provincia Guanacaste,"Carmona, Provincia Guanacaste, 코스타리카",9.990431,-85.260656
+CRI:72954202B31789041154157,San Pedro,Provincia San José,"San Pedro, Provincia San José, 코스타리카",9.327220,-83.513125
+CRI:72954202B31822690871073,Siquirres,Provincia Limón,"Siquirres, Provincia Limón, 코스타리카",10.079768,-83.518112
+CRI:72954202B31942975592589,Nacascolo,Provincia Guanacaste,"Nacascolo, Provincia Guanacaste, 코스타리카",10.722188,-85.600275
+CRI:72954202B32038287238102,Guadalupe,Provincia San José,"Guadalupe, Provincia San José, 코스타리카",9.949827,-84.051219
+CRI:72954202B3224353794403,Tacares,Provincia Alajuela,"Tacares, Provincia Alajuela, 코스타리카",10.028643,-84.308925
+CRI:72954202B32436895351135,Cariari,Provincia Limón,"Cariari, Provincia Limón, 코스타리카",10.429579,-83.682766
+CRI:72954202B32448845923375,San Isidro,Provincia Cartago,"San Isidro, Provincia Cartago, 코스타리카",9.723062,-83.898468
+CRI:72954202B32655577198906,Alajuela,Provincia Alajuela,"Alajuela, Provincia Alajuela, 코스타리카",10.027367,-84.205426
+CRI:72954202B3268599734078,San Juan,Provincia Alajuela,"San Juan, Provincia Alajuela, 코스타리카",10.120512,-84.416682
+CRI:72954202B33000834058148,Tarbaca,Provincia San José,"Tarbaca, Provincia San José, 코스타리카",9.823055,-84.117077
+CRI:72954202B33340004247422,Santa Teresita,Provincia Cartago,"Santa Teresita, Provincia Cartago, 코스타리카",9.988516,-83.667846
+CRI:72954202B33352689070141,Quepos,Provincia Puntarenas,"Quepos, Provincia Puntarenas, 코스타리카",9.459706,-84.138293
+CRI:72954202B33443916187735,San Pedro,Provincia Heredia,"San Pedro, Provincia Heredia, 코스타리카",10.030980,-84.166992
+CRI:72954202B3371526068032,Duacari,Provincia Limón,"Duacari, Provincia Limón, 코스타리카",10.320198,-83.617183
+CRI:72954202B34181061931945,Bratsi,Provincia Limón,"Bratsi, Provincia Limón, 코스타리카",9.603679,-82.955665
+CRI:72954202B34315997034099,El Cairo,Provincia Limón,"El Cairo, Provincia Limón, 코스타리카",10.204130,-83.505475
+CRI:72954202B34533521758719,Quebradilla,Provincia Cartago,"Quebradilla, Provincia Cartago, 코스타리카",9.848982,-84.000569
+CRI:72954202B34566284923343,Canoas,Provincia Puntarenas,"Canoas, Provincia Puntarenas, 코스타리카",8.554161,-82.879719
+CRI:72954202B34660490952027,Candelarita,Provincia San José,"Candelarita, Provincia San José, 코스타리카",9.791241,-84.334993
+CRI:72954202B34675122900447,Quebrada Honda,Provincia Guanacaste,"Quebrada Honda, Provincia Guanacaste, 코스타리카",10.202498,-85.286161
+CRI:72954202B3530689915177,Dos Rios,Provincia Alajuela,"Dos Rios, Provincia Alajuela, 코스타리카",10.945288,-85.358098
+CRI:72954202B35442830265309,Mercedes,Provincia Heredia,"Mercedes, Provincia Heredia, 코스타리카",10.005191,-84.130130
+CRI:72954202B35493010237380,Hospital,Provincia San José,"Hospital, Provincia San José, 코스타리카",9.928029,-84.089171
+CRI:72954202B35660930996034,Guadalupe,Provincia Alajuela,"Guadalupe, Provincia Alajuela, 코스타리카",10.187325,-84.433242
+CRI:72954202B36125500042916,Guadalupe O Arenilla,Provincia Cartago,"Guadalupe O Arenilla, Provincia Cartago, 코스타리카",9.861598,-83.960257
+CRI:72954202B36666171310425,San Pablo,Provincia San José,"San Pablo, Provincia San José, 코스타리카",9.688121,-84.045716
+CRI:72954202B36832485009119,Santa Rita,Provincia Alajuela,"Santa Rita, Provincia Alajuela, 코스타리카",10.410528,-84.206570
+CRI:72954202B3693589623928,Palmira,Provincia Alajuela,"Palmira, Provincia Alajuela, 코스타리카",10.210386,-84.347200
+CRI:72954202B37282807760769,Aguas Zarcas,Provincia Alajuela,"Aguas Zarcas, Provincia Alajuela, 코스타리카",10.465721,-84.349080
+CRI:72954202B37348255087215,San Gabriel,Provincia San José,"San Gabriel, Provincia San José, 코스타리카",9.784766,-84.108951
+CRI:72954202B37591759355367,San Rafael,Provincia San José,"San Rafael, Provincia San José, 코스타리카",9.939711,-84.149912
+CRI:72954202B38363452287536,La Fortuna,Provincia Alajuela,"La Fortuna, Provincia Alajuela, 코스타리카",10.461857,-84.662548
+CRI:72954202B38432786636553,Pavon,Provincia Puntarenas,"Pavon, Provincia Puntarenas, 코스타리카",8.382009,-83.043284
+CRI:72954202B38577600954714,San Jose,Provincia Alajuela,"San Jose, Provincia Alajuela, 코스타리카",10.091318,-84.274430
+CRI:72954202B38620948914115,Llano Bonito,Provincia San José,"Llano Bonito, Provincia San José, 코스타리카",9.673918,-84.117566
+CRI:72954202B38903323829730,Santa Cecilia,Provincia Guanacaste,"Santa Cecilia, Provincia Guanacaste, 코스타리카",11.048813,-85.371984
+CRI:72954202B39302052607958,Monterrey,Provincia Alajuela,"Monterrey, Provincia Alajuela, 코스타리카",10.564454,-84.632687
+CRI:72954202B39378202490778,Liberia,Provincia Guanacaste,"Liberia, Provincia Guanacaste, 코스타리카",10.590172,-85.450321
+CRI:72954202B39956598855179,Zapotal,Provincia Guanacaste,"Zapotal, Provincia Guanacaste, 코스타리카",9.941235,-85.355853
+CRI:72954202B40145125843387,San Rafael,Provincia Cartago,"San Rafael, Provincia Cartago, 코스타리카",9.871762,-83.895911
+CRI:72954202B40151450328162,San Isidro De El General,Provincia San José,"San Isidro De El General, Provincia San José, 코스타리카",9.320725,-83.719686
+CRI:72954202B40196229153760,Libano,Provincia Guanacaste,"Libano, Provincia Guanacaste, 코스타리카",10.401780,-84.989431
+CRI:72954202B40275384601889,San Mateo,Provincia Alajuela,"San Mateo, Provincia Alajuela, 코스타리카",9.966405,-84.530989
+CRI:72954202B40977417731177,Juan Vilas,Provincia Cartago,"Juan Vilas, Provincia Cartago, 코스타리카",9.889850,-83.747543
+CRI:72954202B41300591503080,Isla Del Coco,Provincia Puntarenas,"Isla Del Coco, Provincia Puntarenas, 코스타리카",5.528320,-87.060831
+CRI:72954202B41563094364171,Katira,Provincia Alajuela,"Katira, Provincia Alajuela, 코스타리카",10.742732,-84.924293
+CRI:72954202B41664004961608,Jimenez,Provincia Limón,"Jimenez, Provincia Limón, 코스타리카",10.186236,-83.755492
+CRI:72954202B41694998896276,Dulce Nombre,Provincia Cartago,"Dulce Nombre, Provincia Cartago, 코스타리카",9.815575,-83.887204
+CRI:72954202B41728297702279,Zaragoza,Provincia Alajuela,"Zaragoza, Provincia Alajuela, 코스타리카",10.039485,-84.440243
+CRI:72954202B41845409229265,San Pablo,Provincia Guanacaste,"San Pablo, Provincia Guanacaste, 코스타리카",10.018102,-85.201625
+CRI:72954202B41857831192941,San Jeronimo,Provincia San José,"San Jeronimo, Provincia San José, 코스타리카",10.027669,-84.006086
+CRI:72954202B420534177354,Bolson,Provincia Guanacaste,"Bolson, Provincia Guanacaste, 코스타리카",10.349601,-85.450663
+CRI:72954202B42371910453690,La Suiza,Provincia Cartago,"La Suiza, Provincia Cartago, 코스타리카",9.778480,-83.620702
+CRI:72954202B42760729768692,Lepanto,Provincia Puntarenas,"Lepanto, Provincia Puntarenas, 코스타리카",9.901506,-85.131267
+CRI:72954202B42884170588875,Ulloa,Provincia Heredia,"Ulloa, Provincia Heredia, 코스타리카",9.976261,-84.135406
+CRI:72954202B4298130765969,Telire,Provincia Limón,"Telire, Provincia Limón, 코스타리카",9.439534,-83.160499
+CRI:72954202B43120297546567,Vuelta De Jorco,Provincia San José,"Vuelta De Jorco, Provincia San José, 코스타리카",9.774016,-84.137152
+CRI:72954202B43473521988340,El Roble,Provincia Puntarenas,"El Roble, Provincia Puntarenas, 코스타리카",9.982757,-84.744617
+CRI:72954202B43712083672546,Puente De Piedra,Provincia Alajuela,"Puente De Piedra, Provincia Alajuela, 코스타리카",10.034586,-84.337159
+CRI:72954202B44054673601477,Salitrillos,Provincia San José,"Salitrillos, Provincia San José, 코스타리카",9.845368,-84.083640
+CRI:72954202B44055237246531,Rio Jimenez,Provincia Limón,"Rio Jimenez, Provincia Limón, 코스타리카",10.309653,-83.505264
+CRI:72954202B44251877494219,Rincon De Sabanilla,Provincia Heredia,"Rincon De Sabanilla, Provincia Heredia, 코스타리카",9.983392,-84.106739
+CRI:72954202B44333322143218,Chomes,Provincia Puntarenas,"Chomes, Provincia Puntarenas, 코스타리카",10.094461,-84.910257
+CRI:72954202B44361639298551,Cabas Dulces,Provincia Guanacaste,"Cabas Dulces, Provincia Guanacaste, 코스타리카",10.760381,-85.450841
+CRI:72954202B44604433541414,Cahuita,Provincia Limón,"Cahuita, Provincia Limón, 코스타리카",9.668416,-82.805801
+CRI:72954202B44728756780289,Lagunillas,Provincia Puntarenas,"Lagunillas, Provincia Puntarenas, 코스타리카",9.831927,-84.632404
+CRI:72954202B44907357807915,San Juan,Provincia Cartago,"San Juan, Provincia Cartago, 코스타리카",9.910704,-84.006404
+CRI:72954202B45053739643036,La Isabel,Provincia Cartago,"La Isabel, Provincia Cartago, 코스타리카",9.929229,-83.661290
+CRI:72954202B45215242482509,San Juan,Provincia Alajuela,"San Juan, Provincia Alajuela, 코스타리카",10.132915,-84.235892
+CRI:72954202B45413527118582,La Victoria,Provincia Cartago,"La Victoria, Provincia Cartago, 코스타리카",9.921090,-83.741713
+CRI:72954202B45468823054124,San Pablo,Provincia Heredia,"San Pablo, Provincia Heredia, 코스타리카",10.039548,-84.115598
+CRI:72954202B45968658754878,Anselmo Llorente,Provincia San José,"Anselmo Llorente, Provincia San José, 코스타리카",9.955808,-84.069003
+CRI:72954202B45972461466770,Pejibaye,Provincia San José,"Pejibaye, Provincia San José, 코스타리카",9.138992,-83.558571
+CRI:72954202B46313055284533,Potrero Cerrado,Provincia Cartago,"Potrero Cerrado, Provincia Cartago, 코스타리카",9.931064,-83.873881
+CRI:72954202B47045280828374,Tierras Morenas,Provincia Guanacaste,"Tierras Morenas, Provincia Guanacaste, 코스타리카",10.583400,-84.998477
+CRI:72954202B47370722907218,Picagres,Provincia San José,"Picagres, Provincia San José, 코스타리카",9.908996,-84.370583
+CRI:72954202B47417114278501,Santa Rosa,Provincia Guanacaste,"Santa Rosa, Provincia Guanacaste, 코스타리카",10.504062,-85.009084
+CRI:72954202B47513786529301,Tronadora,Provincia Guanacaste,"Tronadora, Provincia Guanacaste, 코스타리카",10.424503,-84.835974
+CRI:72954202B47869211500320,Brasil,Provincia San José,"Brasil, Provincia San José, 코스타리카",9.936876,-84.229387
+CRI:72954202B4822322166013,Bejuco,Provincia Guanacaste,"Bejuco, Provincia Guanacaste, 코스타리카",9.839563,-85.276630
+CRI:72954202B48354427858695,Sabana Redonda,Provincia Alajuela,"Sabana Redonda, Provincia Alajuela, 코스타리카",10.142056,-84.215022
+CRI:72954202B48488541008279,San Ignacio,Provincia San José,"San Ignacio, Provincia San José, 코스타리카",9.799811,-84.162628
+CRI:72954202B48517412813192,Monterrey,Provincia San José,"Monterrey, Provincia San José, 코스타리카",9.749305,-84.114381
+CRI:72954202B48685424290922,San Antonio,Provincia San José,"San Antonio, Provincia San José, 코스타리카",9.895225,-84.140187
+CRI:72954202B48706804722799,Chira,Provincia Puntarenas,"Chira, Provincia Puntarenas, 코스타리카",10.099021,-85.149302
+CRI:72954202B48786740143371,Granadilla,Provincia San José,"Granadilla, Provincia San José, 코스타리카",9.930442,-84.022439
+CRI:72954202B48831103100004,Monte Romo,Provincia Guanacaste,"Monte Romo, Provincia Guanacaste, 코스타리카",9.965287,-85.390126
+CRI:72954202B4896858275577,Tapesco,Provincia Alajuela,"Tapesco, Provincia Alajuela, 코스타리카",10.217949,-84.407166
+CRI:72954202B49972932780616,San Francisco,Provincia Heredia,"San Francisco, Provincia Heredia, 코스타리카",10.008195,-84.066750
+CRI:72954202B50015592948520,El Mastate,Provincia Alajuela,"El Mastate, Provincia Alajuela, 코스타리카",9.914246,-84.551706
+CRI:72954202B50028733366615,Zapote,Provincia Alajuela,"Zapote, Provincia Alajuela, 코스타리카",10.246415,-84.458163
+CRI:72954202B5019096341287,San Jose O Pizote,Provincia Alajuela,"San Jose O Pizote, Provincia Alajuela, 코스타리카",10.961454,-85.175114
+CRI:72954202B50235795076828,Cajon,Provincia San José,"Cajon, Provincia San José, 코스타리카",9.331178,-83.585602
+CRI:72954202B50337658896719,Tambor,Provincia Alajuela,"Tambor, Provincia Alajuela, 코스타리카",10.027705,-84.257228
+CRI:72954202B50349813046427,San Rafael,Provincia San José,"San Rafael, Provincia San José, 코스타리카",9.946317,-83.994297
+CRI:72954202B5049838653700,Tures,Provincia Heredia,"Tures, Provincia Heredia, 코스타리카",9.994099,-84.056788
+CRI:72954202B50554701119308,Mercedes,Provincia San José,"Mercedes, Provincia San José, 코스타리카",9.943819,-84.049093
+CRI:72954202B50832353034860,Piedades Norte,Provincia Alajuela,"Piedades Norte, Provincia Alajuela, 코스타리카",10.147639,-84.537744
+CRI:72954202B51266944944457,Potrero Grande,Provincia Puntarenas,"Potrero Grande, Provincia Puntarenas, 코스타리카",9.102489,-83.146348
+CRI:72954202B51434659123297,Florencia,Provincia Alajuela,"Florencia, Provincia Alajuela, 코스타리카",10.397110,-84.490744
+CRI:72954202B51552400820826,San Isidro,Provincia Alajuela,"San Isidro, Provincia Alajuela, 코스타리카",10.093111,-84.192395
+CRI:72954202B51767263919550,San Isidro,Provincia Heredia,"San Isidro, Provincia Heredia, 코스타리카",10.012195,-84.054433
+CRI:72954202B51961243754235,Desamparaditos,Provincia San José,"Desamparaditos, Provincia San José, 코스타리카",9.879724,-84.341413
+CRI:72954202B51967820189471,San Pablo,Provincia San José,"San Pablo, Provincia San José, 코스타리카",9.906925,-84.452393
+CRI:72954202B5203664276477,Santiago,Provincia Cartago,"Santiago, Provincia Cartago, 코스타리카",9.868345,-83.810300
+CRI:72954202B52142620607187,Tayutic,Provincia Cartago,"Tayutic, Provincia Cartago, 코스타리카",9.803037,-83.544745
+CRI:72954202B52360287718049,Volcan,Provincia Puntarenas,"Volcan, Provincia Puntarenas, 코스타리카",9.248132,-83.450671
+CRI:72954202B52528173802498,Escobal,Provincia Alajuela,"Escobal, Provincia Alajuela, 코스타리카",9.941956,-84.424448
+CRI:72954202B52569757515866,Venado,Provincia Alajuela,"Venado, Provincia Alajuela, 코스타리카",10.565135,-84.767243
+CRI:72954202B52917933064632,Calle Blancos,Provincia San José,"Calle Blancos, Provincia San José, 코스타리카",9.949039,-84.067888
+CRI:72954202B52939404199221,Palmira,Provincia Guanacaste,"Palmira, Provincia Guanacaste, 코스타리카",10.595311,-85.081562
+CRI:72954202B53023085526521,Coyolar,Provincia Alajuela,"Coyolar, Provincia Alajuela, 코스타리카",9.871384,-84.573982
+CRI:72954202B53032834113406,Reventazon,Provincia Limón,"Reventazon, Provincia Limón, 코스타리카",10.235438,-83.393476
+CRI:72954202B53180499956487,Santiago,Provincia Heredia,"Santiago, Provincia Heredia, 코스타리카",10.006849,-84.100569
+CRI:72954202B5361547901580,Yolillal,Provincia Alajuela,"Yolillal, Provincia Alajuela, 코스타리카",10.906697,-84.938401
+CRI:72954202B53862049480458,Buenos Aires,Provincia Puntarenas,"Buenos Aires, Provincia Puntarenas, 코스타리카",9.201937,-83.277490
+CRI:72954202B53981499181491,La Amistad,Provincia San José,"La Amistad, Provincia San José, 코스타리카",9.194356,-83.536052
+CRI:72954202B54069469815273,San Antonio,Provincia San José,"San Antonio, Provincia San José, 코스타리카",9.873660,-84.124237
+CRI:72954202B54542930794912,Sierra,Provincia Guanacaste,"Sierra, Provincia Guanacaste, 코스타리카",10.322847,-84.897774
+CRI:72954202B54596230125438,Sixaola,Provincia Limón,"Sixaola, Provincia Limón, 코스타리카",9.562959,-82.664049
+CRI:72954202B54724704146694,La Garita,Provincia Guanacaste,"La Garita, Provincia Guanacaste, 코스타리카",11.073935,-85.507276
+CRI:72954202B54910716818202,San Antonio,Provincia Alajuela,"San Antonio, Provincia Alajuela, 코스타리카",9.989427,-84.245226
+CRI:72954202B55055598872607,Paquera,Provincia Puntarenas,"Paquera, Provincia Puntarenas, 코스타리카",9.820137,-84.993378
+CRI:72954202B55420034166081,Sabanilla,Provincia San José,"Sabanilla, Provincia San José, 코스타리카",9.944592,-84.033122
+CRI:72954202B55609299529608,San Joaquin,Provincia Heredia,"San Joaquin, Provincia Heredia, 코스타리카",10.006409,-84.154412
+CRI:72954202B55676801161212,Jaris,Provincia San José,"Jaris, Provincia San José, 코스타리카",9.875934,-84.283383
+CRI:72954202B55824898841688,Cipreses,Provincia Cartago,"Cipreses, Provincia Cartago, 코스타리카",9.893806,-83.842489
+CRI:72954202B5601368789322,San Pedro,Provincia San José,"San Pedro, Provincia San José, 코스타리카",9.933758,-84.047755
+CRI:72954202B56087625514420,Gravilias,Provincia San José,"Gravilias, Provincia San José, 코스타리카",9.886123,-84.057688
+CRI:72954202B56383352858987,Mayorga,Provincia Guanacaste,"Mayorga, Provincia Guanacaste, 코스타리카",10.863262,-85.493135
+CRI:72954202B56426548129826,Escazu,Provincia San José,"Escazu, Provincia San José, 코스타리카",9.919156,-84.149797
+CRI:72954202B5643296575906,Palmitos,Provincia Alajuela,"Palmitos, Provincia Alajuela, 코스타리카",10.097276,-84.425589
+CRI:72954202B57057981439545,Tucurrique,Provincia Cartago,"Tucurrique, Provincia Cartago, 코스타리카",9.842948,-83.732027
+CRI:72954202B57123727521639,Piedades Sur,Provincia Alajuela,"Piedades Sur, Provincia Alajuela, 코스타리카",10.094277,-84.573228
+CRI:72954202B57380200104226,Filadelfia,Provincia Guanacaste,"Filadelfia, Provincia Guanacaste, 코스타리카",10.407593,-85.468225
+CRI:72954202B57383709065673,Pavas,Provincia San José,"Pavas, Provincia San José, 코스타리카",9.950017,-84.136472
+CRI:72954202B57481466141674,Belen De Nosarita,Provincia Guanacaste,"Belen De Nosarita, Provincia Guanacaste, 코스타리카",9.995235,-85.515031
+CRI:72954202B57483961132080,Llano Grande,Provincia Cartago,"Llano Grande, Provincia Cartago, 코스타리카",9.939901,-83.912407
+CRI:72954202B57690131742577,Jesus Maria,Provincia Alajuela,"Jesus Maria, Provincia Alajuela, 코스타리카",9.959037,-84.584967
+CRI:72954202B57917951848589,El Amparo,Provincia Alajuela,"El Amparo, Provincia Alajuela, 코스타리카",10.832186,-84.666159
+CRI:72954202B57966268844995,San Vicente,Provincia San José,"San Vicente, Provincia San José, 코스타리카",9.963340,-84.049103
+CRI:72954202B58047109443086,San Roque,Provincia Heredia,"San Roque, Provincia Heredia, 코스타리카",10.015609,-84.135956
+CRI:72954202B58890800367424,Santa Eulalia,Provincia Alajuela,"Santa Eulalia, Provincia Alajuela, 코스타리카",10.015037,-84.377421
+CRI:72954202B59111351400897,Puraba,Provincia Heredia,"Puraba, Provincia Heredia, 코스타리카",10.063854,-84.155024
+CRI:72954202B59203054898144,Puerto Cortes,Provincia Puntarenas,"Puerto Cortes, Provincia Puntarenas, 코스타리카",9.023263,-83.578256
+CRI:72954202B59312971017013,Grifo Alto,Provincia San José,"Grifo Alto, Provincia San José, 코스타리카",9.878804,-84.395710
+CRI:72954202B59400756409901,Los Chiles,Provincia Alajuela,"Los Chiles, Provincia Alajuela, 코스타리카",10.962688,-84.604295
+CRI:72954202B5940748478146,Mercedes Sur,Provincia San José,"Mercedes Sur, Provincia San José, 코스타리카",9.773950,-84.410103
+CRI:72954202B59445730336111,Santa Barbara,Provincia Heredia,"Santa Barbara, Provincia Heredia, 코스타리카",10.035875,-84.159135
+CRI:72954202B59487413431403,Rivas,Provincia San José,"Rivas, Provincia San José, 코스타리카",9.484526,-83.604919
+CRI:72954202B59547410797965,Veintisiete De Abril,Provincia Guanacaste,"Veintisiete De Abril, Provincia Guanacaste, 코스타리카",10.197191,-85.728061
+CRI:72954202B59603054051987,Colorado,Provincia Guanacaste,"Colorado, Provincia Guanacaste, 코스타리카",10.212618,-85.115654
+CRI:72954202B59616802150069,Purral,Provincia San José,"Purral, Provincia San José, 코스타리카",9.959869,-84.012926
+CRI:72954202B59678782562211,San Jose,Provincia Alajuela,"San Jose, Provincia Alajuela, 코스타리카",10.151664,-84.406595
+CRI:72954202B60110912225488,Llanuras Del Gaspar,Provincia Heredia,"Llanuras Del Gaspar, Provincia Heredia, 코스타리카",10.672284,-83.846095
+CRI:72954202B6031788691769,Laurel,Provincia Puntarenas,"Laurel, Provincia Puntarenas, 코스타리카",8.448920,-82.969891
+CRI:72954202B60319970403283,Sarchi Sur,Provincia Alajuela,"Sarchi Sur, Provincia Alajuela, 코스타리카",10.080745,-84.342761
+CRI:72954202B60426497172972,Tilaran,Provincia Guanacaste,"Tilaran, Provincia Guanacaste, 코스타리카",10.479328,-84.896211
+CRI:72954202B60996495999670,San Francisco,Provincia San José,"San Francisco, Provincia San José, 코스타리카",9.941945,-84.072058
+CRI:72954202B61214901589692,San Rafael,Provincia Alajuela,"San Rafael, Provincia Alajuela, 코스타리카",10.098962,-84.258126
+CRI:72954202B61273763151286,Llanos De Santa Lucia,Provincia Cartago,"Llanos De Santa Lucia, Provincia Cartago, 코스타리카",9.850152,-83.881750
+CRI:72954202B61387981656501,San Pedro,Provincia Alajuela,"San Pedro, Provincia Alajuela, 코스타리카",10.075326,-84.247896
+CRI:72954202B61437040569648,Santa Maria,Provincia San José,"Santa Maria, Provincia San José, 코스타리카",9.588485,-83.962945
+CRI:72954202B61586833545170,Limoncito,Provincia Puntarenas,"Limoncito, Provincia Puntarenas, 코스타리카",8.845408,-83.046680
+CRI:72954202B61622521362736,El Rosario,Provincia Alajuela,"El Rosario, Provincia Alajuela, 코스타리카",10.047725,-84.380390
+CRI:72954202B61632547946977,Carara,Provincia San José,"Carara, Provincia San José, 코스타리카",9.681063,-84.525245
+CRI:72954202B61795172211280,Desmonte,Provincia Alajuela,"Desmonte, Provincia Alajuela, 코스타리카",9.965496,-84.476363
+CRI:72954202B61992617887181,Manzanillo,Provincia Puntarenas,"Manzanillo, Provincia Puntarenas, 코스타리카",10.138160,-85.008468
+CRI:72954202B62010424028770,Santo Tomas,Provincia Heredia,"Santo Tomas, Provincia Heredia, 코스타리카",9.979292,-84.076979
+CRI:72954202B6310084560110,Pocora,Provincia Limón,"Pocora, Provincia Limón, 코스타리카",10.132251,-83.623729
+CRI:72954202B63261676504798,Santiago,Provincia Alajuela,"Santiago, Provincia Alajuela, 코스타리카",10.037380,-84.529972
+CRI:72954202B63520134783075,San Vicente,Provincia Heredia,"San Vicente, Provincia Heredia, 코스타리카",9.990203,-84.078358
+CRI:72954202B63569013807447,Carmen,Provincia Cartago,"Carmen, Provincia Cartago, 코스타리카",9.879451,-83.914251
+CRI:72954202B63782416755627,Tobosi,Provincia Cartago,"Tobosi, Provincia Cartago, 코스타리카",9.824839,-83.992270
+CRI:72954202B63930217298290,Tres Rios,Provincia Cartago,"Tres Rios, Provincia Cartago, 코스타리카",9.909515,-83.986833
+CRI:72954202B63982787635512,Santa Cruz,Provincia Cartago,"Santa Cruz, Provincia Cartago, 코스타리카",10.007288,-83.754839
+CRI:72954202B64027092576709,Pepas Blancas,Provincia Alajuela,"Pepas Blancas, Provincia Alajuela, 코스타리카",10.375720,-84.677164
+CRI:72954202B64408754500915,San Marcos,Provincia San José,"San Marcos, Provincia San José, 코스타리카",9.672960,-84.003356
+CRI:72954202B64457371908746,Sierpe,Provincia Puntarenas,"Sierpe, Provincia Puntarenas, 코스타리카",8.803226,-83.494268
+CRI:72954202B64613249300831,Cervantes,Provincia Cartago,"Cervantes, Provincia Cartago, 코스타리카",9.891619,-83.805352
+CRI:72954202B64836738359795,Puerto Viejo,Provincia Heredia,"Puerto Viejo, Provincia Heredia, 코스타리카",10.530886,-83.950212
+CRI:72954202B65410368736124,San Francisco De Dos Rios,Provincia San José,"San Francisco De Dos Rios, Provincia San José, 코스타리카",9.909030,-84.059436
+CRI:72954202B65645576126015,San Miguel,Provincia San José,"San Miguel, Provincia San José, 코스타리카",9.838045,-84.052328
+CRI:72954202B66119979095746,Guapiles,Provincia Limón,"Guapiles, Provincia Limón, 코스타리카",10.158998,-83.861217
+CRI:72954202B66157915635344,San Andres,Provincia San José,"San Andres, Provincia San José, 코스타리카",9.722571,-84.078589
+CRI:72954202B66183642142443,Tarcoles,Provincia Puntarenas,"Tarcoles, Provincia Puntarenas, 코스타리카",9.745346,-84.606808
+CRI:72954202B6624351563716,Angeles,Provincia Alajuela,"Angeles, Provincia Alajuela, 코스타리카",10.182052,-84.509342
+CRI:72954202B6640961744590,La Ceiba,Provincia Alajuela,"La Ceiba, Provincia Alajuela, 코스타리카",9.898456,-84.623604
+CRI:72954202B66491269245095,Roxana,Provincia Limón,"Roxana, Provincia Limón, 코스타리카",10.365067,-83.661528
+CRI:72954202B66965524813145,Grecia,Provincia Alajuela,"Grecia, Provincia Alajuela, 코스타리카",10.067791,-84.312909
+CRI:72954202B66981453569953,Mansion,Provincia Guanacaste,"Mansion, Provincia Guanacaste, 코스타리카",10.107538,-85.317982
+CRI:72954202B67429283223328,Diria,Provincia Guanacaste,"Diria, Provincia Guanacaste, 코스타리카",10.285994,-85.525039
+CRI:72954202B67479179835167,Damas,Provincia San José,"Damas, Provincia San José, 코스타리카",9.888489,-84.045595
+CRI:72954202B67598735589261,Buenavista,Provincia Alajuela,"Buenavista, Provincia Alajuela, 코스타리카",10.289369,-84.480300
+CRI:72954202B68078663974165,La Trinidad,Provincia San José,"La Trinidad, Provincia San José, 코스타리카",9.980312,-84.034811
+CRI:72954202B68157227908566,Matama,Provincia Limón,"Matama, Provincia Limón, 코스타리카",9.869750,-83.119760
+CRI:72954202B68413761619354,Matina,Provincia Limón,"Matina, Provincia Limón, 코스타리카",9.960298,-83.295164
+CRI:72954202B68487737061867,Sarchi Norte,Provincia Alajuela,"Sarchi Norte, Provincia Alajuela, 코스타리카",10.140300,-84.328096
+CRI:72954202B68558492824777,Pavones,Provincia Cartago,"Pavones, Provincia Cartago, 코스타리카",9.916408,-83.620218
+CRI:72954202B69430858468626,Orosi,Provincia Cartago,"Orosi, Provincia Cartago, 코스타리카",9.681964,-83.758650
+CRI:72954202B70524770604662,Concepcion,Provincia Heredia,"Concepcion, Provincia Heredia, 코스타리카",10.042725,-84.065972
+CRI:72954202B70666767403729,Patio De Agua,Provincia Cartago,"Patio De Agua, Provincia Cartago, 코스타리카",9.789873,-84.010299
+CRI:72954202B70731604199661,San Jorge,Provincia Alajuela,"San Jorge, Provincia Alajuela, 코스타리카",10.718781,-84.609999
+CRI:72954202B70783903056647,Pilas,Provincia Puntarenas,"Pilas, Provincia Puntarenas, 코스타리카",9.094267,-83.424717
+CRI:72954202B71087153304999,La Union,Provincia Puntarenas,"La Union, Provincia Puntarenas, 코스타리카",10.193983,-84.702974
+CRI:72954202B71109650695442,Uruca,Provincia San José,"Uruca, Provincia San José, 코스타리카",9.925835,-84.194488
+CRI:72954202B71221610203388,San Rafael,Provincia Alajuela,"San Rafael, Provincia Alajuela, 코스타리카",10.029235,-84.474841
+CRI:72954202B71322164371824,Tirrases,Provincia San José,"Tirrases, Provincia San José, 코스타리카",9.901014,-84.031890
+CRI:72954202B7135779996695,Brisas,Provincia Alajuela,"Brisas, Provincia Alajuela, 코스타리카",10.241710,-84.387079
+CRI:72954202B71413815922100,Rita,Provincia Limón,"Rita, Provincia Limón, 코스타리카",10.458860,-83.772982
+CRI:72954202B71820038399605,Pacayas,Provincia Cartago,"Pacayas, Provincia Cartago, 코스타리카",9.936578,-83.820333
+CRI:72954202B71859517617083,San Juan De Dios,Provincia San José,"San Juan De Dios, Provincia San José, 코스타리카",9.880531,-84.090182
+CRI:72954202B71878694193185,San Josecito,Provincia San José,"San Josecito, Provincia San José, 코스타리카",9.890415,-84.104322
+CRI:72954202B72089315657083,Gutierrez Braun,Provincia Puntarenas,"Gutierrez Braun, Provincia Puntarenas, 코스타리카",8.952882,-82.866840
+CRI:72954202B72210113849096,Changuena,Provincia Puntarenas,"Changuena, Provincia Puntarenas, 코스타리카",8.890645,-83.179472
+CRI:72954202B72441867963729,Acapulco,Provincia Puntarenas,"Acapulco, Provincia Puntarenas, 코스타리카",10.160425,-84.806840
+CRI:72954202B73086242271706,San Jeronimo,Provincia Alajuela,"San Jeronimo, Provincia Alajuela, 코스타리카",10.121285,-84.357609
+CRI:72954202B7340394920384,Desamparados,Provincia Alajuela,"Desamparados, Provincia Alajuela, 코스타리카",10.027146,-84.185284
+CRI:72954202B7375160463119,La Virgen,Provincia Heredia,"La Virgen, Provincia Heredia, 코스타리카",10.439650,-84.092591
+CRI:72954202B73817180539964,Rancho Redondo,Provincia San José,"Rancho Redondo, Provincia San José, 코스타리카",9.962728,-83.944535
+CRI:72954202B73867826570666,Carrillos,Provincia Alajuela,"Carrillos, Provincia Alajuela, 코스타리카",10.037080,-84.272868
+CRI:72954202B74044824471591,La Cuesta,Provincia Puntarenas,"La Cuesta, Provincia Puntarenas, 코스타리카",8.480625,-82.869239
+CRI:72954202B74146427487451,Santo Domingo,Provincia Heredia,"Santo Domingo, Provincia Heredia, 코스타리카",10.114042,-84.146861
+CRI:72954202B74635726718570,Cureua,Provincia Heredia,"Cureua, Provincia Heredia, 코스타리카",10.689158,-84.075964
+CRI:72954202B75264175530367,Barranca,Provincia Puntarenas,"Barranca, Provincia Puntarenas, 코스타리카",10.006520,-84.708241
+CRI:72954202B75339970245386,Puente Salas,Provincia Heredia,"Puente Salas, Provincia Heredia, 코스타리카",10.045119,-84.129464
+CRI:72954202B7546578631936,Toro Amarillo,Provincia Alajuela,"Toro Amarillo, Provincia Alajuela, 코스타리카",10.224550,-84.286031
+CRI:72954202B75991725960466,Rio Nuevo,Provincia San José,"Rio Nuevo, Provincia San José, 코스타리카",9.443521,-83.861264
+CRI:72954202B76153759753201,Peralta,Provincia Cartago,"Peralta, Provincia Cartago, 코스타리카",9.967909,-83.624229
+CRI:72954202B7623890238276,San Juan Grande,Provincia Puntarenas,"San Juan Grande, Provincia Puntarenas, 코스타리카",9.971157,-84.653568
+CRI:72954202B76523772185116,Carrandi,Provincia Limón,"Carrandi, Provincia Limón, 코스타리카",10.029836,-83.229660
+CRI:72954202B76616812460689,Santiago,Provincia Alajuela,"Santiago, Provincia Alajuela, 코스타리카",10.020956,-84.446815
+CRI:72954202B7702862516197,Las Horquetas,Provincia Heredia,"Las Horquetas, Provincia Heredia, 코스타리카",10.306705,-83.960347
+CRI:72954202B77339915750621,San Antonio,Provincia Guanacaste,"San Antonio, Provincia Guanacaste, 코스타리카",10.261345,-85.405671
+CRI:72954202B77555196432907,San Nicolas,Provincia Cartago,"San Nicolas, Provincia Cartago, 코스타리카",9.893953,-83.940712
+CRI:72954202B77632320037918,Upala,Provincia Alajuela,"Upala, Provincia Alajuela, 코스타리카",10.857954,-84.983383
+CRI:72954202B77675942175762,Concepcion,Provincia Alajuela,"Concepcion, Provincia Alajuela, 코스타리카",9.955222,-84.371557
+CRI:72954202B77739567467011,Mercedes,Provincia Limón,"Mercedes, Provincia Limón, 코스타리카",10.140640,-83.655041
+CRI:72954202B78385927821903,Nosara,Provincia Guanacaste,"Nosara, Provincia Guanacaste, 코스타리카",9.975495,-85.624935
+CRI:72954202B78452425535611,Curridabat,Provincia San José,"Curridabat, Provincia San José, 코스타리카",9.915708,-84.038179
+CRI:72954202B78587103117464,Garita,Provincia Alajuela,"Garita, Provincia Alajuela, 코스타리카",9.987353,-84.303878
+CRI:72954202B78792969172717,Atenas,Provincia Alajuela,"Atenas, Provincia Alajuela, 코스타리카",9.983721,-84.368309
+CRI:72954202B78798204434287,Jesus,Provincia Alajuela,"Jesus, Provincia Alajuela, 코스타리카",9.963395,-84.434818
+CRI:72954202B78910940616951,Santa Ana,Provincia San José,"Santa Ana, Provincia San José, 코스타리카",9.931523,-84.176149
+CRI:72954202B79597097504096,Platanares,Provincia San José,"Platanares, Provincia San José, 코스타리카",9.194947,-83.643614
+CRI:72954202B79627680347512,Piedras Blancas,Provincia Puntarenas,"Piedras Blancas, Provincia Puntarenas, 코스타리카",8.814620,-83.262767
+CRI:72954202B79723246463613,San Juan,Provincia Heredia,"San Juan, Provincia Heredia, 코스타리카",10.020245,-84.159875
+CRI:72954202B80383027801781,Concepcion,Provincia Cartago,"Concepcion, Provincia Cartago, 코스타리카",9.926128,-83.992928
+CRI:72954202B80646800365740,Mercedes,Provincia Alajuela,"Mercedes, Provincia Alajuela, 코스타리카",9.985990,-84.404074
+CRI:72954202B80743517563385,Pittier,Provincia Puntarenas,"Pittier, Provincia Puntarenas, 코스타리카",8.980684,-82.960619
+CRI:72954202B80964303345527,Santiago,Provincia San José,"Santiago, Provincia San José, 코스타리카",9.820177,-84.305989
+CRI:72954202B811119661505,Barva,Provincia Heredia,"Barva, Provincia Heredia, 코스타리카",10.020277,-84.123820
+CRI:72954202B81194746010927,Curubande,Provincia Guanacaste,"Curubande, Provincia Guanacaste, 코스타리카",10.699504,-85.438731
+CRI:72954202B81582002865194,Esquipulas,Provincia Alajuela,"Esquipulas, Provincia Alajuela, 코스타리카",10.058743,-84.419470
+CRI:72954202B81715963241266,Tierra Blanca,Provincia Cartago,"Tierra Blanca, Provincia Cartago, 코스타리카",9.926491,-83.892009
+CRI:72954202B8172655114767,Cote,Provincia Alajuela,"Cote, Provincia Alajuela, 코스타리카",10.618957,-84.902639
+CRI:72954202B8175643509487,Bolivar,Provincia Alajuela,"Bolivar, Provincia Alajuela, 코스타리카",10.136453,-84.297746
+CRI:72954202B82488271878479,Colorado,Provincia Limón,"Colorado, Provincia Limón, 코스타리카",10.625168,-83.622346
+CRI:72954202B82508513362223,Daniel Flores,Provincia San José,"Daniel Flores, Provincia San José, 코스타리카",9.303201,-83.664428
+CRI:72954202B82602815682518,San Rafael,Provincia San José,"San Rafael, Provincia San José, 코스타리카",9.979404,-83.954696
+CRI:72954202B82842808481215,Pitahaya,Provincia Puntarenas,"Pitahaya, Provincia Puntarenas, 코스타리카",10.042436,-84.831498
+CRI:72954202B82987661984282,San Felipe,Provincia San José,"San Felipe, Provincia San José, 코스타리카",9.909684,-84.114223
+CRI:72954202B82995581024716,Paraiso,Provincia Cartago,"Paraiso, Provincia Cartago, 코스타리카",9.832773,-83.849687
+CRI:72954202B83510125271186,San Pedro,Provincia San José,"San Pedro, Provincia San José, 코스타리카",9.875664,-84.448462
+CRI:72954202B83756585207911,Tamarindo,Provincia Guanacaste,"Tamarindo, Provincia Guanacaste, 코스타리카",10.288764,-85.798223
+CRI:72954202B83931586934696,San Juan,Provincia Guanacaste,"San Juan, Provincia Guanacaste, 코스타리카",10.229931,-84.925956
+CRI:72954202B84741223085866,Aguabuena,Provincia Puntarenas,"Aguabuena, Provincia Puntarenas, 코스타리카",8.739959,-82.945880
+CRI:72954202B84791671345591,Carrizal,Provincia Alajuela,"Carrizal, Provincia Alajuela, 코스타리카",10.083625,-84.173714
+CRI:72954202B85039483284211,Puntarenas,Provincia Puntarenas,"Puntarenas, Provincia Puntarenas, 코스타리카",10.003454,-84.802538
+CRI:72954202B85048672320,San Isidro,Provincia San José,"San Isidro, Provincia San José, 코스타리카",9.675899,-84.079792
+CRI:72954202B8544748653616,Palmares,Provincia Alajuela,"Palmares, Provincia Alajuela, 코스타리카",10.054697,-84.432270
+CRI:72954202B8552158139212,Turrialba,Provincia Cartago,"Turrialba, Provincia Cartago, 코스타리카",9.886093,-83.685172
+CRI:72954202B85852413876244,Naranjo,Provincia Alajuela,"Naranjo, Provincia Alajuela, 코스타리카",10.100462,-84.390029
+CRI:72954202B86051543745001,Boruca,Provincia Puntarenas,"Boruca, Provincia Puntarenas, 코스타리카",9.010141,-83.325022
+CRI:72954202B86221540290382,Sabalito,Provincia Puntarenas,"Sabalito, Provincia Puntarenas, 코스타리카",8.878053,-82.833267
+CRI:72954202B86412746484364,Santa Isabel,Provincia Alajuela,"Santa Isabel, Provincia Alajuela, 코스타리카",10.489385,-84.197510
+CRI:72954202B86487241259598,Santa Cruz,Provincia Guanacaste,"Santa Cruz, Provincia Guanacaste, 코스타리카",10.238040,-85.602889
+CRI:72954202B86542942471458,Venecia,Provincia Alajuela,"Venecia, Provincia Alajuela, 코스타리카",10.335660,-84.289080
+CRI:72954202B86863253992782,Patarra,Provincia San José,"Patarra, Provincia San José, 코스타리카",9.864792,-84.024539
+CRI:72954202B87159914364494,Candelaria,Provincia Alajuela,"Candelaria, Provincia Alajuela, 코스타리카",10.029861,-84.422608
+CRI:72954202B87298066656456,Cachi,Provincia Cartago,"Cachi, Provincia Cartago, 코스타리카",9.829334,-83.792023
+CRI:72954202B87326724791191,Hojancha,Provincia Guanacaste,"Hojancha, Provincia Guanacaste, 코스타리카",10.041303,-85.425581
+CRI:72954202B8750386922903,La Asuncion,Provincia Heredia,"La Asuncion, Provincia Heredia, 코스타리카",9.978566,-84.166325
+CRI:72954202B87741230479685,Chirripo,Provincia Cartago,"Chirripo, Provincia Cartago, 코스타리카",9.765953,-83.484805
+CRI:72954202B87849561947886,Hatillo,Provincia San José,"Hatillo, Provincia San José, 코스타리카",9.918365,-84.102018
+CRI:72954202B87880334505322,Cobano,Provincia Puntarenas,"Cobano, Provincia Puntarenas, 코스타리카",9.694548,-85.124710
+CRI:72954202B8790359441513,Sardinal,Provincia Guanacaste,"Sardinal, Provincia Guanacaste, 코스타리카",10.518092,-85.673386
+CRI:72954202B88003759305108,Huacas,Provincia Guanacaste,"Huacas, Provincia Guanacaste, 코스타리카",10.028884,-85.361100
+CRI:72954202B88063871214423,Quitirrisi,Provincia San José,"Quitirrisi, Provincia San José, 코스타리카",9.879799,-84.234493
+CRI:72954202B88302349489153,Volio,Provincia Alajuela,"Volio, Provincia Alajuela, 코스타리카",10.150920,-84.453777
+CRI:72954202B88576244989141,Angeles,Provincia Heredia,"Angeles, Provincia Heredia, 코스타리카",10.057317,-84.086637
+CRI:72954202B88902639838566,Savegre,Provincia Puntarenas,"Savegre, Provincia Puntarenas, 코스타리카",9.356533,-83.946312
+CRI:72954202B89039855341669,Alajuelita,Provincia San José,"Alajuelita, Provincia San José, 코스타리카",9.903199,-84.100525
+CRI:72954202B89589061273234,Buenavista,Provincia Alajuela,"Buenavista, Provincia Alajuela, 코스타리카",10.775510,-84.816680
+CRI:72954202B89676296319040,Corralillo,Provincia Cartago,"Corralillo, Provincia Cartago, 코스타리카",9.788211,-84.050292
+CRI:72954202B8989342623385,San Rafael,Provincia Alajuela,"San Rafael, Provincia Alajuela, 코스타리카",10.680633,-84.788349
+CRI:72954202B89925951815221,Uruca,Provincia San José,"Uruca, Provincia San José, 코스타리카",9.956909,-84.122690
+CRI:72954202B89989661159065,San Josecito,Provincia Heredia,"San Josecito, Provincia Heredia, 코스타리카",10.011521,-84.110687
+CRI:72954202B9015383509109,Jardin,Provincia San José,"Jardin, Provincia San José, 코스타리카",9.691284,-83.949676
+CRI:72954202B90349528821170,Nicoya,Provincia Guanacaste,"Nicoya, Provincia Guanacaste, 코스타리카",10.119960,-85.504987
+CRI:72954202B90405458776616,Heredia,Provincia Heredia,"Heredia, Provincia Heredia, 코스타리카",9.998915,-84.114911
+CRI:72954202B90813137579485,San Pablo,Provincia Heredia,"San Pablo, Provincia Heredia, 코스타리카",9.998612,-84.091002
+CRI:72954202B90997550593212,Colon,Provincia San José,"Colon, Provincia San José, 코스타리카",9.911489,-84.259376
+CRI:72954202B91063097629310,Catedral,Provincia San José,"Catedral, Provincia San José, 코스타리카",9.925773,-84.072886
+CRI:72954202B91542006502449,La Cruz,Provincia Guanacaste,"La Cruz, Provincia Guanacaste, 코스타리카",11.070134,-85.621290
+CRI:72954202B91551990803778,San Cristobal,Provincia San José,"San Cristobal, Provincia San José, 코스타리카",9.755359,-83.997440
+CRI:72954202B91568645679012,Barrantes,Provincia Heredia,"Barrantes, Provincia Heredia, 코스타리카",10.014618,-84.150190
+CRI:72954202B91648233992607,San Miguel,Provincia Heredia,"San Miguel, Provincia Heredia, 코스타리카",9.982709,-84.052805
+CRI:72954202B91701848395698,Zapotal,Provincia Alajuela,"Zapotal, Provincia Alajuela, 코스타리카",10.145330,-84.637713
+CRI:72954202B92132586225121,La Palmera,Provincia Alajuela,"La Palmera, Provincia Alajuela, 코스타리카",10.397958,-84.384558
+CRI:72954202B92262136386439,San Rafael,Provincia Heredia,"San Rafael, Provincia Heredia, 코스타리카",10.015422,-84.099225
+CRI:72954202B9227344740631,San Roque,Provincia Alajuela,"San Roque, Provincia Alajuela, 코스타리카",10.122884,-84.287338
+CRI:72954202B92712639696195,Rio Azul,Provincia Cartago,"Rio Azul, Provincia Cartago, 코스타리카",9.888202,-84.020187
+CRI:72954202B92713957170214,Chacarita,Provincia Puntarenas,"Chacarita, Provincia Puntarenas, 코스타리카",9.983814,-84.771530
+CRI:72954202B9293028912434,Colinas,Provincia Puntarenas,"Colinas, Provincia Puntarenas, 코스타리카",9.035097,-83.453355
+CRI:72954202B92934735143225,Varablanca,Provincia Heredia,"Varablanca, Provincia Heredia, 코스타리카",10.165836,-84.070479
+CRI:72954202B93028860849837,Samara,Provincia Guanacaste,"Samara, Provincia Guanacaste, 코스타리카",9.910788,-85.538794
+CRI:72954202B93161681042321,Alfaro,Provincia Alajuela,"Alfaro, Provincia Alajuela, 코스타리카",10.087860,-84.501527
+CRI:72954202B93397652029706,Guacimal,Provincia Puntarenas,"Guacimal, Provincia Puntarenas, 코스타리카",10.218996,-84.830859
+CRI:72954202B93411362793085,La Granja,Provincia Alajuela,"La Granja, Provincia Alajuela, 코스타리카",10.054444,-84.447858
+CRI:72954202B93423612054454,San Rafael,Provincia Puntarenas,"San Rafael, Provincia Puntarenas, 코스타리카",9.980794,-84.600417
+CRI:72954202B93440277506316,Dulce Nombre,Provincia Cartago,"Dulce Nombre, Provincia Cartago, 코스타리카",9.936031,-83.959353
+CRI:72954202B93492348088240,Alegria,Provincia Limón,"Alegria, Provincia Limón, 코스타리카",10.117734,-83.592199
+CRI:72954202B93606070907265,Concepcion,Provincia Heredia,"Concepcion, Provincia Heredia, 코스타리카",10.041103,-84.038873
+CRI:72954202B93621804670771,San Isidro,Provincia Alajuela,"San Isidro, Provincia Alajuela, 코스타리카",10.086557,-84.451023
+CRI:72954202B93707187302270,El General,Provincia San José,"El General, Provincia San José, 코스타리카",9.372512,-83.627047
+CRI:72954202B93908922878953,Jaco,Provincia Puntarenas,"Jaco, Provincia Puntarenas, 코스타리카",9.626682,-84.600484
+CRI:72954202B94225240787602,Laguna,Provincia Alajuela,"Laguna, Provincia Alajuela, 코스타리카",10.213828,-84.445236
+CRI:72954202B94663834346743,San Vito,Provincia Puntarenas,"San Vito, Provincia Puntarenas, 코스타리카",8.837811,-82.977337
+CRI:72954202B94774712340049,Arancibia,Provincia Puntarenas,"Arancibia, Provincia Puntarenas, 코스타리카",10.233342,-84.719595
+CRI:72954202B9504526957492,Los Guido,Provincia San José,"Los Guido, Provincia San José, 코스타리카",9.871380,-84.047922
+CRI:72954202B95559717588675,Batan,Provincia Limón,"Batan, Provincia Limón, 코스타리카",10.089067,-83.352259
+CRI:72954202B95598829764713,San Jose,Provincia Alajuela,"San Jose, Provincia Alajuela, 코스타리카",10.013071,-84.407564
+CRI:72954202B95653026553869,Porozal,Provincia Guanacaste,"Porozal, Provincia Guanacaste, 코스타리카",10.275428,-85.183222
+CRI:72954202B95735173613934,Rodriguez,Provincia Alajuela,"Rodriguez, Provincia Alajuela, 코스타리카",10.121018,-84.348049
+CRI:72954202B95775344302012,Barbacoas,Provincia San José,"Barbacoas, Provincia San José, 코스타리카",9.855640,-84.362576
+CRI:72954202B9579872106701,Jesus,Provincia Heredia,"Jesus, Provincia Heredia, 코스타리카",10.055174,-84.144580
+CRI:72954202B95880685732127,San Miguel,Provincia Guanacaste,"San Miguel, Provincia Guanacaste, 코스타리카",10.342750,-85.070232
+CRI:72954202B96358392717237,Legua,Provincia San José,"Legua, Provincia San José, 코스타리카",9.669007,-84.162119
+CRI:72954202B96381570577143,Mata Redonda,Provincia San José,"Mata Redonda, Provincia San José, 코스타리카",9.935061,-84.108784
+CRI:72954202B96523355317568,Germania,Provincia Limón,"Germania, Provincia Limón, 코스타리카",10.164257,-83.561589
+CRI:72954202B96782730532796,San Ramon,Provincia Alajuela,"San Ramon, Provincia Alajuela, 코스타리카",10.087195,-84.469744
+CRI:72954202B96984561319195,Sabanillas,Provincia San José,"Sabanillas, Provincia San José, 코스타리카",9.702041,-84.264185
+CRI:72954202B96985994732431,Delicias,Provincia Alajuela,"Delicias, Provincia Alajuela, 코스타리카",10.961128,-85.069260
+CRI:72954202B97084276115326,Concepcion,Provincia Alajuela,"Concepcion, Provincia Alajuela, 코스타리카",10.126400,-84.436611
+CRI:72954202B97389684972189,Pejibaye,Provincia Cartago,"Pejibaye, Provincia Cartago, 코스타리카",9.774854,-83.691856
+CRI:72954202B97480933225480,Puerto Jimenez,Provincia Puntarenas,"Puerto Jimenez, Provincia Puntarenas, 코스타리카",8.518388,-83.448633
+CRI:72954202B97877898215307,Guacima,Provincia Alajuela,"Guacima, Provincia Alajuela, 코스타리카",9.958732,-84.261666
+CRI:72954202B97878854131167,San Antonio,Provincia San José,"San Antonio, Provincia San José, 코스타리카",9.862086,-84.300521
+CRI:72954202B98230637962559,San Miguel,Provincia Alajuela,"San Miguel, Provincia Alajuela, 코스타리카",10.072640,-84.393983
+CRI:72954202B98286117625224,La Tigra,Provincia Alajuela,"La Tigra, Provincia Alajuela, 코스타리카",10.349832,-84.588265
+CRI:72954202B98468660573271,San Juan De Mata,Provincia San José,"San Juan De Mata, Provincia San José, 코스타리카",9.824687,-84.524523
+CRI:72954202B98576583036764,Santa Cruz,Provincia San José,"Santa Cruz, Provincia San José, 코스타리카",9.725543,-84.012703
+CRI:72954202B98609286732654,Pital,Provincia Alajuela,"Pital, Provincia Alajuela, 코스타리카",10.582729,-84.242382
+CRI:72954202B98718706150211,San Isidro,Provincia San José,"San Isidro, Provincia San José, 코스타리카",9.972267,-83.995199
+CRI:72954202B98760909130089,Dulce Nombre De Jesus,Provincia San José,"Dulce Nombre De Jesus, Provincia San José, 코스타리카",10.089992,-83.979898
+CRI:72954202B98808648972911,San Rafael,Provincia Alajuela,"San Rafael, Provincia Alajuela, 코스타리카",9.961191,-84.224517
+CRI:72954202B99221164946435,Arenal,Provincia Guanacaste,"Arenal, Provincia Guanacaste, 코스타리카",10.517392,-84.847989
+CRI:72954202B99946367929309,Santa Lucia,Provincia Heredia,"Santa Lucia, Provincia Heredia, 코스타리카",10.023604,-84.112388
