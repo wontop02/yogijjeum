@@ -10,6 +10,8 @@ import com.yogijjeum.region.RegionCatalog;
 import com.yogijjeum.region.Regions;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +21,9 @@ public class PuzzleService {
     private final PuzzleCalendar calendar;
     private final RegionCatalog catalog;
     private final DailyPuzzleRepository puzzleRepository;
+    // 오늘 정답은 하루 동안 안 바뀌니 모드별로 기억해 두고, 날짜가 바뀌었을 때만 DB에 묻는다.
+    // 요청마다 DB를 깨우지 않아야 Neon 무료 요금제의 DB가 쉬는 동안 잠들 수 있다.
+    private final Map<GameMode, DailyPuzzle> todayCache = new ConcurrentHashMap<>();
 
     public PuzzleService(PuzzleCalendar calendar, RegionCatalog catalog, DailyPuzzleRepository puzzleRepository) {
         this.calendar = calendar;
@@ -69,7 +74,13 @@ public class PuzzleService {
 
     private DailyPuzzle todayPuzzle(GameMode mode) {
         LocalDate today = calendar.today();
-        return puzzleRepository.findByModeAndPuzzleDate(mode, today).orElseGet(() -> create(mode, today));
+        DailyPuzzle cached = todayCache.get(mode);
+        if (cached != null && cached.getPuzzleDate().equals(today)) {
+            return cached;
+        }
+        DailyPuzzle puzzle = puzzleRepository.findByModeAndPuzzleDate(mode, today).orElseGet(() -> create(mode, today));
+        todayCache.put(mode, puzzle);
+        return puzzle;
     }
 
     private DailyPuzzle create(GameMode mode, LocalDate date) {
