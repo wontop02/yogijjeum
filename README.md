@@ -7,7 +7,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `frontend/` | 웹 화면. 지금은 프로토타입을 옮겨 온 정적 페이지(`index.html` + `data/dong.topo.json`). 아직 백엔드에 연결하지 않았다 |
+| `frontend/` | 웹 화면. 정적 페이지(`index.html` + `data/dong.topo.json`). 정답·거리는 백엔드 API에 묻는다 (로컬에서는 http://localhost:8080) |
 | `backend/` | 정답 관리·거리 계산 API. Java 21, Spring Boot 4, Gradle |
 | `scripts/` | 경계 데이터 가공(`build-boundaries.sh`), 백엔드용 동 목록 만들기(`export-regions.mjs`) |
 | `docs/` | 문서 |
