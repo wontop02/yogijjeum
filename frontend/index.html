@@ -88,6 +88,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 .sel-name span { color: var(--muted); font-size: 12px; }
 .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 11px 16px; font-weight: 700; white-space: nowrap; }
 .go:disabled { opacity: 0.4; cursor: default; }
+.err { margin: 0; color: var(--hot); font-size: 12px; line-height: 1.5; }
 
 .list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
 .list-head { display: grid; grid-template-columns: 28px 1fr 90px; gap: 8px; padding: 8px 8px 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
@@ -159,6 +160,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
         <div class="sel-name" id="selName"><span>지도에서 동네를 눌러 고르세요</span></div>
         <button class="go" id="go" disabled>여기다!</button>
       </div>
+      <p class="err" id="err" role="alert" hidden></p>
     </div>
 
     <div class="list-wrap">
@@ -176,8 +178,9 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 (() => {
-  const EPOCH = Date.UTC(2026, 11, 2);           // 1번 문제 날짜 (KST 기준)
-  const R_KM = 6371;
+  // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 같은 주소의 /api 로 보낸다
+  const API_BASE = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8080'
+    ? 'http://localhost:8080' : '';
   const TIERS = [
     { max: 5,   key: 'hot',  emo: '🟥', name: '코앞' },
     { max: 20,  key: 'warm', emo: '🟧', name: '뜨거움' },
@@ -187,21 +190,58 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   ];
   const tierOf = km => TIERS.find(t => km < t.max);
 
-  // ---------- 날짜 (KST) ----------
-  function kstToday() {
-    const now = new Date(Date.now() + 9 * 3600e3);
-    return { y: now.getUTCFullYear(), m: now.getUTCMonth(), d: now.getUTCDate() };
+  // ---------- 서버 ----------
+  async function api(path, body) {
+    let res;
+    try {
+      res = await fetch(API_BASE + path, body === undefined ? {} : {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+    } catch (e) {
+      throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || `서버 오류가 났어요. (${res.status})`);
+    return data;
   }
-  const T = kstToday();
-  const dateStr = `${T.y}.${String(T.m + 1).padStart(2, '0')}.${String(T.d).padStart(2, '0')}`;
-  const dayIdx = Math.round((Date.UTC(T.y, T.m, T.d) - EPOCH) / 86400e3);
-  const storeKey = 'odn2:' + dateStr;   // 정답 순서를 바꾸면 접두어도 바꿔서 예전 기록을 버림
 
   // ---------- 상태 ----------
-  let feats = [], N = 0, answer = -1;
-  let state = { guesses: [], hints: [], status: 'play' }; // play | won | gave
-  try { const s = JSON.parse(localStorage.getItem(storeKey)); if (s && Array.isArray(s.guesses)) state = s; } catch (e) {}
-  const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {} };
+  // 정답은 서버만 안다. 브라우저에는 고른 동과 서버가 알려 준 거리만 남긴다.
+  let puzzle = null;                  // { number, date, regionCount }
+  let feats = [], N = 0, answer = -1;  // answer: 맞히거나 포기한 뒤에만 정해지는 정답 동 순번
+  const byCode = new Map();
+  let state = { guesses: [], status: 'play' }; // guesses: feats 순번. status: play | won | gave
+  const storeKey = () => 'yogi:' + puzzle.date;
+  const save = () => {
+    try {
+      localStorage.setItem(storeKey(), JSON.stringify({
+        guesses: state.guesses.map(i => ({ code: feats[i].code, km: feats[i].km })),
+        status: state.status,
+        answerCode: answer >= 0 ? feats[answer].code : null,
+      }));
+    } catch (e) {}
+  };
+  function restore() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(storeKey())); } catch (e) {}
+    if (!s || !Array.isArray(s.guesses)) return;
+    for (const g of s.guesses) {
+      const i = byCode.get(g.code);
+      if (i === undefined || typeof g.km !== 'number') continue;
+      feats[i].km = g.km;
+      state.guesses.push(i);
+    }
+    if (s.status === 'won' || s.status === 'gave') {
+      state.status = s.status;
+      setAnswer(s.answerCode);
+    }
+  }
+  function setAnswer(code) {
+    answer = byCode.has(code) ? byCode.get(code) : -1;
+    if (answer >= 0) feats[answer].km = 0;
+  }
+  const errEl = () => document.getElementById('err');
+  function showError(msg) { const el = errEl(); el.textContent = msg; el.hidden = !msg; }
 
   let selected = -1, hover = -1;
 
@@ -401,14 +441,25 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   }
   goBtn.onclick = () => guess();
 
-  function guess() {
-    if (selected < 0 || state.status !== 'play' || state.guesses.includes(selected)) return;
-    state.guesses.push(selected);
-    if (selected === answer) state.status = 'won';
-    save();
-    select(selected);
-    renderAll();
-    if (state.status === 'won') zoomTo(answer, 4);
+  let pending = false;
+  async function guess() {
+    if (pending || selected < 0 || state.status !== 'play' || state.guesses.includes(selected)) return;
+    const i = selected;
+    pending = true; goBtn.disabled = true; goBtn.textContent = '확인 중…'; showError('');
+    try {
+      const res = await api('/api/puzzles/today/guesses', { regionCode: feats[i].code });
+      feats[i].km = res.correct ? 0 : res.distanceKm;
+      state.guesses.push(i);
+      if (res.correct) { state.status = 'won'; setAnswer(res.answer.code); }
+      save();
+      renderAll();
+      if (state.status === 'won') zoomTo(answer, 4);
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      pending = false; goBtn.textContent = '여기다!';
+      if (selected >= 0) select(selected);
+    }
   }
 
   // ---------- 목록 ----------
@@ -433,7 +484,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     const order = gs.map((g, n) => ({ g, n })).sort((a, b) => feats[a.g].km - feats[b.g].km);
     listEl.innerHTML = `<div class="list-head"><span>#</span><span>동네</span><span style="text-align:right">거리</span></div>`;
     for (const { g, n } of order) {
-      const f = feats[g], a = feats[answer];
+      const f = feats[g];
       const row = document.createElement('div');
       row.className = 'row' + (g === latest ? ' latest' : '');
       const win = g === answer;
@@ -454,7 +505,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     const gs = state.guesses;
     const emo = gs.map(g => g === answer ? '🎯' : tierOf(feats[g].km).emo).join('');
     const head = state.status === 'won' ? `${gs.length}번 만에 찾음` : `포기 (${gs.length}번 시도)`;
-    return `요기쯤 #${dayIdx + 1} ${head}\n${emo}`;
+    return `요기쯤 #${puzzle.number} ${head}\n${emo}`;
   }
   function renderResult() {
     const p = document.getElementById('picker');
@@ -497,12 +548,16 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   giveBtn.onclick = () => {
     if (state.status !== 'play') return;
     if (!giveArmed) { giveArmed = true; giveBtn.textContent = '정말 포기할까요? 한 번 더 누르기'; setTimeout(() => { giveArmed = false; renderFoot(); }, 4000); return; }
-    state.status = 'gave'; save(); renderAll(); zoomTo(answer, 4);
+    giveArmed = false; giveBtn.disabled = true; showError('');
+    api('/api/puzzles/today/give-up', {})
+      .then(res => { state.status = 'gave'; setAnswer(res.code); save(); renderAll(); zoomTo(answer, 4); })
+      .catch(e => { showError(e.message); renderFoot(); })
+      .finally(() => { giveBtn.disabled = false; });
   };
   const renderFoot = () => { giveBtn.hidden = state.status !== 'play'; giveBtn.textContent = '포기하기'; };
 
   function renderAll() {
-    document.getElementById('puzzleNo').textContent = `#${dayIdx + 1} · ${dateStr}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
+    document.getElementById('puzzleNo').textContent = `#${puzzle.number} · ${puzzle.date.replaceAll('-', '.')}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
     renderList(); renderResult(); renderFoot(); draw();
   }
 
@@ -549,7 +604,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   new MutationObserver(rethem).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   // ---------- 데이터 ----------
-  fetch('data/dong.topo.json').then(r => r.json()).then(topo => {
+  Promise.all([
+    fetch('data/dong.topo.json').then(r => { if (!r.ok) throw new Error('지도 데이터를 불러오지 못했어요. 새로고침해 주세요.'); return r.json(); }),
+    api('/api/puzzles/today'),
+  ]).then(([topo, today]) => {
+    puzzle = today;
     const obj = topo.objects.dong;
     const fc = topojson.feature(topo, obj);
     fc.features.sort((a, b) => a.properties.adm_cd2.localeCompare(b.properties.adm_cd2));
@@ -558,24 +617,21 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     N = fc.features.length;
     document.getElementById('total').textContent = N.toLocaleString('ko-KR');
 
-    // 오늘의 정답: 날마다 겹치지 않게 순열로 뽑기
-    answer = (((dayIdx * 1297 + 2011) % N) + N) % N;
-    const ac = d3.geoCentroid(fc.features[answer]);
+    if (N !== puzzle.regionCount) console.warn(`지도 동 개수(${N})와 서버 동 개수(${puzzle.regionCount})가 다릅니다.`);
 
     feats = fc.features.map((f, i) => {
       const P = f.properties;
       const parts = P.adm_nm.split(' ');
       const c = d3.geoCentroid(f);
-      const km = d3.geoDistance(c, ac) * R_KM;
+      byCode.set(P.adm_cd2, i);
       return {
-        name: P.adm_nm, sidonm: P.sidonm, sggnm: P.sggnm, short: parts[parts.length - 1],
+        code: P.adm_cd2, name: P.adm_nm, sidonm: P.sidonm, sggnm: P.sggnm, short: parts[parts.length - 1],
         key: norm(P.adm_nm),
         p: new Path2D(geoPath(f)), b: geoPath.bounds(f), c: projection(c), geo: c,
-        km,
+        km: null, // 고른 뒤 서버가 알려 준 정답까지 거리
       };
     });
-    // 저장된 기록이 다른 데이터로 만들어졌으면 버리기
-    state.guesses = state.guesses.filter(g => g >= 0 && g < N);
+    restore();
 
     const objs = { type: 'GeometryCollection', geometries: obj.geometries.slice() };
     meshSido = new Path2D(geoPath(topojson.mesh(topo, obj, (a, b) => a !== b && a.properties.sidonm !== b.properties.sidonm)));
@@ -588,7 +644,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     renderAll();
     if (state.status !== 'play') zoomTo(answer, 4);
   }).catch(err => {
-    document.getElementById('loading').textContent = '지도 데이터를 불러오지 못했어요. 새로고침해 주세요.';
+    document.getElementById('loading').textContent = err.message || '게임을 불러오지 못했어요. 새로고침해 주세요.';
     console.error(err);
   });
 
