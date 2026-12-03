@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
-  공유 카드(frontend/og.png, 1200×630) 만드는 페이지.
-  게임 화면처럼 흰 지도 위에 예시 기록 몇 개(정답 괴산읍)를 범례 색으로 칠한다.
-  만드는 법은 scripts/og-card.sh 참고. 주소 뒤 #map / #zoom / #solo / #blocks 로 모양을 고르고, +type 으로 글자 다듬은 판, +suit 로 SUIT 글꼴을 쓴다 (예: #blocks+type).
+  공유 카드(frontend/og.png, 1200×630) 만드는 페이지. scripts/og-card.sh 로 PNG 를 만든다.
+  지금 쓰는 모양은 #blocks+type+nolegend: 시·군을 이웃끼리 묶어 단순하게 깎은 지도에
+  예시 정답(괴산군)에서 멀수록 차가운 범례 색을 칠하고, 왼쪽 흰 판에 로고와 문구를 둔다.
+  다른 모양(지난 시안): #map, #zoom, #solo, #blocks-all, 덧붙이는 것 +km, +suit, -dark
 -->
 <html lang="ko"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
