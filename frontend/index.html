@@ -1112,12 +1112,22 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   const panel = document.getElementById('panel');
   const sheetBar = document.getElementById('sheetBar');
   const sheetOpen = () => panel.classList.contains('open');
+  const SHEET_SEEN = 'yogi:sheet-seen';
   function setSheet(open) {
     if (sheetOpen() === open) return;
     panel.classList.toggle('open', open);
     sheetBar.setAttribute('aria-expanded', open);
     document.getElementById('sheetMore').textContent = open ? '지도 보기 ▼' : '기록·설명 ▲';
     if (open) panel.scrollTop = 0;
+    else try { localStorage.setItem(SHEET_SEEN, '1'); } catch (e) {}
+  }
+  // 폰으로 처음 온 사람에게는 설명이 보이게 펼쳐서 시작한다. 한 번 접으면 다음부터는 접힌 채로
+  function openSheetForNewcomer() {
+    let seen = true;
+    try { seen = !!localStorage.getItem(SHEET_SEEN); } catch (e) {}
+    if (seen || !matchMedia('(max-width: 760px)').matches || state.status !== 'play' || state.guesses.length) return;
+    app.style.setProperty('--peek', panel.offsetHeight + 'px');
+    setSheet(true);
   }
   new ResizeObserver(() => { if (!sheetOpen()) app.style.setProperty('--peek', panel.offsetHeight + 'px'); }).observe(panel);
   // 손잡이는 눌러도 되고 위·아래로 밀어도 된다
@@ -1208,6 +1218,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
       else await showStage('country');
     }
     if (state.status !== 'play') zoomTo(answerIndex(), 4);
+    openSheetForNewcomer();
     // 오늘 처음 들어왔는지(기록 없음), 하던 게임을 이어 하는지, 이미 끝낸 게임을 다시 보는지
     track('game_opened', { ...gameProps(), state: state.status !== 'play' ? 'finished' : state.guesses.length ? 'resumed' : 'new' });
   })().catch(err => {
