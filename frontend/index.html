@@ -650,8 +650,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     const [[w, s], [e, n]] = d3.geoBounds(fc);
     const extentKm = d3.geoDistance([w, s], [e, n]) * R_KM;
     const mesh = filter => new Path2D(path(topojson.mesh(topo, obj, filter)));
+    // 세계 나라 지도는 지구본처럼 옆으로 끝없이 이어지게 한다. wrap 은 지구 한 바퀴의 폭, wx0 은 경도 -180 의 x
+    const wrap = stageKey === 'country' ? 2 * Math.PI * projection.scale() : 0;
+    const wx0 = wrap ? projection([-180, 0])[0] : 0;
     return {
-      key: stageKey, cfg, feats, byCode, iso,
+      key: stageKey, cfg, feats, byCode, iso, wrap, wx0,
       bounds: path.bounds(fc), extentKm,
       meshTop: mesh((a, b) => a !== b && cfg.topOf(a.properties) !== cfg.topOf(b.properties)),
       meshMid: cfg.midOf ? mesh((a, b) => a !== b && cfg.midOf(a.properties) !== cfg.midOf(b.properties)) : null,
@@ -748,16 +751,58 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = C.sea; ctx.fillRect(0, 0, W, H);
     const k = tz.k * fit.s;
-    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tz.k * fit.ox + tz.x), dpr * (tz.k * fit.oy + tz.y));
-
     const [vx0, vy0] = toBase([0, 0]), [vx1, vy1] = toBase([W, H]);
+    const colorCache = new Map();
+    for (const off of copyOffsets(vx0, vx1)) {
+      ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tz.k * fit.ox + tz.x + k * off), dpr * (tz.k * fit.oy + tz.y));
+      drawCopy(vx0 - off, vy0, vx1 - off, vy1, k, colorCache);
+    }
+
+    // 라벨과 핀
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.font = '600 11px "Pretendard Variable", Pretendard, sans-serif';
+    const ans = answerIndex();
+    const labelled = new Set(guessesOf(layer.key).slice(-6).map(g => layer.byCode.get(g.code)).filter(i => i !== undefined));
+    if (selected >= 0) labelled.add(selected);
+    if (state.status !== 'play' && ans >= 0) labelled.add(ans);
+    for (const off of copyOffsets(vx0, vx1)) for (const i of labelled) {
+      const [x, y] = toScreen([feats[i].c[0] + off, feats[i].c[1]]);
+      if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
+      const isAns = i === ans && state.status !== 'play';
+      ctx.fillStyle = isAns ? C.accent : C.ink;
+      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = C.panel; ctx.stroke();
+      ctx.fillStyle = isAns ? C.accent : C.ink;
+      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
+      const km = kmOf(feats[i].code);
+      const txt = feats[i].short + (km !== undefined && !isAns && km > 0 ? ` ${fmtKm(km)}` : '');
+      ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
+      ctx.fillText(txt, x, y - 7);
+    }
+    document.getElementById('scaleNote').textContent = `×${tz.k < 10 ? tz.k.toFixed(1) : Math.round(tz.k)}`;
+  }
+
+  // 화면 가로 범위 [vx0, vx1](지도 좌표)에 걸치는 지도 복사본들의 x 이동량. 이어지지 않는 지도는 [0] 하나
+  function copyOffsets(vx0, vx1) {
+    const { wrap, bounds } = layer;
+    if (!wrap) return [0];
+    const offs = [];
+    for (let n = Math.ceil((vx0 - bounds[1][0]) / wrap); n <= Math.floor((vx1 - bounds[0][0]) / wrap); n++) offs.push(n * wrap);
+    return offs;
+  }
+
+  // 지도 한 장 그리기. vx0~vy1 은 이 복사본 기준으로 옮긴 화면 범위
+  function drawCopy(vx0, vy0, vx1, vy1, k, colorCache) {
+    const { feats } = layer;
     const visible = [];
     for (let i = 0; i < feats.length; i++) {
       const b = feats[i].b;
       if (b[1][0] < vx0 || b[0][0] > vx1 || b[1][1] < vy0 || b[0][1] > vy1) continue;
       visible.push(i);
     }
-    const colors = new Map(visible.map(i => [i, colorFor(i)]));
+    for (const i of visible) if (!colorCache.has(i)) colorCache.set(i, colorFor(i));
+    const colors = colorCache;
     ctx.fillStyle = C.land;
     for (const i of visible) if (!colors.get(i)) ctx.fill(feats[i].p);
     for (const i of visible) {
@@ -782,36 +827,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     if (selected >= 0) {
       ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4 / k; ctx.stroke(feats[selected].p);
     }
-
-    // 라벨과 핀
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    ctx.font = '600 11px "Pretendard Variable", Pretendard, sans-serif';
-    const ans = answerIndex();
-    const labelled = new Set(guessesOf(layer.key).slice(-6).map(g => layer.byCode.get(g.code)).filter(i => i !== undefined));
-    if (selected >= 0) labelled.add(selected);
-    if (state.status !== 'play' && ans >= 0) labelled.add(ans);
-    for (const i of labelled) {
-      const [x, y] = toScreen(feats[i].c);
-      if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
-      const isAns = i === ans && state.status !== 'play';
-      ctx.fillStyle = isAns ? C.accent : C.ink;
-      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = C.panel; ctx.stroke();
-      ctx.fillStyle = isAns ? C.accent : C.ink;
-      ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
-      const km = kmOf(feats[i].code);
-      const txt = feats[i].short + (km !== undefined && !isAns && km > 0 ? ` ${fmtKm(km)}` : '');
-      ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
-      ctx.fillText(txt, x, y - 7);
-    }
-    document.getElementById('scaleNote').textContent = `×${tz.k < 10 ? tz.k.toFixed(1) : Math.round(tz.k)}`;
   }
 
   function hitAt(sx, sy) {
     if (!layer) return -1;
-    const [bx, by] = toBase([sx, sy]);
-    const { feats } = layer;
+    let [bx, by] = toBase([sx, sy]);
+    const { feats, wrap, wx0 } = layer;
+    // 옆 복사본을 눌렀으면 원래 지도 위치로 돌린다
+    if (wrap) bx = wx0 + ((bx - wx0) % wrap + wrap) % wrap;
     for (let i = 0; i < feats.length; i++) {
       const b = feats[i].b;
       if (bx < b[0][0] || bx > b[1][0] || by < b[0][1] || by > b[1][1]) continue;
@@ -824,7 +847,13 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   // 휠 이벤트는 핀치(ctrl+휠)일 때만 확대. 두 손가락 스크롤은 아래에서 이동으로 처리
   const zoom = d3.zoom().scaleExtent([1, 300])
     .filter(e => e.type === 'wheel' ? e.ctrlKey : !e.ctrlKey && !e.button)
-    .on('zoom', e => { tz = e.transform; draw(); });
+    .on('zoom', e => { tz = e.transform; draw(); })
+    .on('end', () => {
+      // 이어지는 지도를 한참 돌렸으면, 보이는 모습은 그대로 두고 원래 지도 근처로 위치값을 되돌린다
+      if (!layer || !layer.wrap) return;
+      const n = Math.round((toBase([W / 2, H / 2])[0] - (layer.wx0 + layer.wrap / 2)) / layer.wrap);
+      if (n) sel.call(zoom.transform, tz.translate(fit.s * n * layer.wrap, 0));
+    });
   const sel = d3.select(canvas).call(zoom);
   canvas.addEventListener('wheel', e => {
     if (e.ctrlKey) return;
@@ -841,8 +870,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   function zoomTo(i, minK) {
     if (i < 0) return;
     const b = layer.feats[i].b;
-    const qx0 = fit.s * b[0][0] + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
-    const qx1 = fit.s * b[1][0] + fit.ox, qy1 = fit.s * b[1][1] + fit.oy;
+    // 이어지는 지도면 지금 보는 곳에서 가장 가까운 복사본으로 간다
+    const off = layer.wrap ? Math.round((toBase([W / 2, H / 2])[0] - (b[0][0] + b[1][0]) / 2) / layer.wrap) * layer.wrap : 0;
+    const qx0 = fit.s * (b[0][0] + off) + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
+    const qx1 = fit.s * (b[1][0] + off) + fit.ox, qy1 = fit.s * b[1][1] + fit.oy;
     let k = Math.min(0.35 * W / Math.max(qx1 - qx0, 1e-3), 0.35 * H / Math.max(qy1 - qy0, 1e-3));
     k = Math.max(minK || 1, Math.min(k, layer.cfg.maxZoom * 0.4));
     const cx = (qx0 + qx1) / 2, cy = (qy0 + qy1) / 2;
