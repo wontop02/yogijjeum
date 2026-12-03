@@ -631,9 +631,26 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   let fit = { s: 1, ox: 0, oy: 0 };
   let tz = d3.zoomIdentity;
 
+  // 원본 경계 데이터는 날짜변경선(경도 ±180)에 걸친 나라를 그 선에서 잘라 둔다(러시아 추코트카, 피지 등).
+  // 잘린 자리가 해안선처럼 그려지지 않게 ±180 위를 따라가는 선분은 뺀다
+  function dropDateLine(geo) {
+    const onLine = (p, q) => Math.abs(p[0]) > 179.999 && Math.abs(p[0] - q[0]) < 1e-6;
+    const lines = [];
+    for (const line of geo.coordinates) {
+      let cur = [line[0]];
+      for (let i = 1; i < line.length; i++) {
+        if (onLine(line[i - 1], line[i])) { if (cur.length > 1) lines.push(cur); cur = [line[i]]; }
+        else cur.push(line[i]);
+      }
+      if (cur.length > 1) lines.push(cur);
+    }
+    return { type: 'MultiLineString', coordinates: lines };
+  }
+
   function buildLayer(stageKey, cfg, topo, iso) {
     const obj = topo.objects[cfg.object];
     const fc = topojson.feature(topo, obj);
+    fc.features.forEach((f, i) => { f.geom = obj.geometries[i]; });   // 테두리 선을 따로 뽑을 때 쓴다
     const regionOf = f => cfg.region(f.properties);
     fc.features.sort((a, b) => { const x = regionOf(a).code, y = regionOf(b).code; return x < y ? -1 : x > y ? 1 : 0; });
     // 나라 가운데 경도를 기준으로 돌려서 날짜변경선에 걸친 나라(러시아, 미국 등)도 한 덩어리로 보이게 한다
@@ -642,19 +659,35 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     projection.fitSize([BASE, BASE * 0.8], fc);
     const path = d3.geoPath(projection);
     const byCode = new Map();
+    const wrapped = stageKey === 'country';
     const feats = fc.features.map((f, i) => {
       const r = regionOf(f);
       byCode.set(r.code, i);
-      return { ...r, p: new Path2D(path(f)), b: path.bounds(f), c: projection(d3.geoCentroid(f)) };
+      const g = d3.geoCentroid(f), c = projection(g);
+      let zb = null;
+      if (wrapped) {
+        // 날짜변경선에 걸친 나라(러시아, 피지 등)는 지도 양 끝으로 갈라져 범위가 지도 전체가 된다.
+        // 나라 중심을 가운데로 돌린 지도에서 범위를 재서, 이어진 지도 위의 한 덩어리 범위로 쓴다 (이동할 때)
+        const rot = d3.geoMercator().scale(projection.scale()).translate(projection.translate()).rotate([-g[0], 0]);
+        const rb = d3.geoPath(rot).bounds(f), dx = c[0] - rot(g)[0];
+        zb = [[rb[0][0] + dx, rb[0][1]], [rb[1][0] + dx, rb[1][1]]];
+      }
+      return { ...r, p: new Path2D(path(f)), b: path.bounds(f), zb, c, geom: f.geom };
     });
     const [[w, s], [e, n]] = d3.geoBounds(fc);
     const extentKm = d3.geoDistance([w, s], [e, n]) * R_KM;
-    const mesh = filter => new Path2D(path(topojson.mesh(topo, obj, filter)));
+    const mesh = filter => new Path2D(path(dropDateLine(topojson.mesh(topo, obj, filter))));
     // 세계 나라 지도는 지구본처럼 옆으로 끝없이 이어지게 한다. wrap 은 지구 한 바퀴의 폭, wx0 은 경도 -180 의 x
     const wrap = stageKey === 'country' ? 2 * Math.PI * projection.scale() : 0;
     const wx0 = wrap ? projection([-180, 0])[0] : 0;
+    // 나라 하나의 테두리 선. 날짜변경선에서 잘린 자리에는 선을 긋지 않는다 (선택 표시용, 필요할 때 만든다)
+    const outlines = new Map();
+    const outline = i => {
+      if (!outlines.has(i)) { const g = feats[i].geom; outlines.set(i, mesh((a, b) => a === g || b === g)); }
+      return outlines.get(i);
+    };
     return {
-      key: stageKey, cfg, feats, byCode, iso, wrap, wx0,
+      key: stageKey, cfg, feats, byCode, iso, wrap, wx0, outline,
       bounds: path.bounds(fc), extentKm,
       meshTop: mesh((a, b) => a !== b && cfg.topOf(a.properties) !== cfg.topOf(b.properties)),
       meshMid: cfg.midOf ? mesh((a, b) => a !== b && cfg.midOf(a.properties) !== cfg.midOf(b.properties)) : null,
@@ -792,6 +825,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     const labelled = new Set(guessesOf(layer.key).slice(-6).map(g => layer.byCode.get(g.code)).filter(i => i !== undefined));
     if (selected >= 0) labelled.add(selected);
     if (state.status !== 'play' && ans >= 0) labelled.add(ans);
+    // 마우스를 올린 곳의 중심점. 거리는 이 점끼리 잰다
+    if (hover >= 0 && !labelled.has(hover)) for (const off of copyOffsets(vx0, vx1)) {
+      const [x, y] = toScreen([feats[hover].c[0] + off, feats[hover].c[1]]);
+      if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.lineWidth = 2; ctx.strokeStyle = C.panel; ctx.stroke();
+      ctx.fillStyle = C.ink; ctx.fill();
+    }
     for (const off of copyOffsets(vx0, vx1)) for (const i of labelled) {
       const [x, y] = toScreen([feats[i].c[0] + off, feats[i].c[1]]);
       if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
@@ -842,7 +883,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
 
     ctx.globalAlpha = Math.min(1, Math.max(0.25, (tz.k - 1) / 4 + 0.3));
     ctx.strokeStyle = C.line; ctx.lineWidth = 0.5 / k;
-    for (const i of visible) ctx.stroke(feats[i].p);
+    // 이어지는 지도는 나라 경계·해안선을 아래 mesh 로만 그린다. 나라마다 테두리를 그리면 날짜변경선 자리에 세로선이 생긴다
+    if (!layer.wrap) for (const i of visible) ctx.stroke(feats[i].p);
     ctx.globalAlpha = 1;
     if (layer.meshMid && tz.k > 1.6) {
       ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.8, (tz.k - 1.6) / 3 + 0.25);
@@ -852,7 +894,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1 / k; ctx.stroke(layer.meshCoast);
 
     if (selected >= 0) {
-      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4 / k; ctx.stroke(feats[selected].p);
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4 / k; ctx.stroke(layer.wrap ? layer.outline(selected) : feats[selected].p);
     }
   }
 
@@ -896,7 +938,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
 
   function zoomTo(i, minK) {
     if (i < 0) return;
-    const b = layer.feats[i].b;
+    const b = layer.feats[i].zb || layer.feats[i].b;
     // 이어지는 지도면 지금 보는 곳에서 가장 가까운 복사본으로 간다
     const off = layer.wrap ? Math.round((toBase([W / 2, H / 2])[0] - (b[0][0] + b[1][0]) / 2) / layer.wrap) * layer.wrap : 0;
     const qx0 = fit.s * (b[0][0] + off) + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
