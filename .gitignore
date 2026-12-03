@@ -24,6 +24,8 @@ dist/
 *.key
 *.p12
 .fly/
+# wrangler(Cloudflare) 가 실행한 폴더에 만드는 계정·캐시
+.wrangler/
 
 # Claude Code 로컬 설정
 .claude/
