@@ -70,8 +70,11 @@ PostHog **요기쯤 조직 > Default project** (US Cloud)에 쌓는다. 키는 `
 | `guess_made` | 추측할 때마다 | `stage`, `guess_no`, `km`, `correct`, `country_correct` |
 | `country_found` | 세계 모드에서 정답 나라를 맞혔을 때 | `country`, `guesses` |
 | `game_won` | 정답을 맞혔을 때 | `guesses`, `country_guesses`, `detail_guesses` |
+| `giveup_clicked` | 포기하기 버튼을 눌러 확인 창이 떴을 때 | `guesses`, `stage` |
+| `giveup_canceled` | 확인 창에서 계속 찾기를 골랐을 때 | `guesses`, `stage` |
 | `game_given_up` | 포기했을 때 | `guesses`, `stage` |
 | `result_copied` | 결과 복사를 눌렀을 때 | `status`, `guesses` |
+| `feedback_opened` | 의견 보내기 창이 열렸을 때 | `status`, `guesses` |
 | `credits_opened` | 전체 출처 창을 열었을 때 | |
 | `load_failed` | 게임을 불러오지 못했을 때 | `message` |
 | `survey sent` | 의견 보내기를 했을 때 (PostHog 설문 '요기쯤 의견함') | 종류, 내용, `mode`, `puzzle`, `stage`, `guesses` |

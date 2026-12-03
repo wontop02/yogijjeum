@@ -516,6 +516,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   const fbStatus = document.getElementById('fbStatus');
   const fbMessage = document.getElementById('fbMessage');
   function openFeedback() {
+    track('feedback_opened', { ...gameProps(), status: state?.status, guesses: state?.guesses?.length ?? 0 });
     fbStatus.textContent = '';
     document.getElementById('fbSend').disabled = false;
     feedbackDialog.showModal();
@@ -1036,10 +1037,15 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     if (state.status !== 'play') return;
     giveDialog.returnValue = '';
     giveDialog.showModal();
+    track('giveup_clicked', { ...gameProps(), guesses: state.guesses.length, stage: layer.key });
   };
   giveDialog.addEventListener('click', e => { if (e.target === giveDialog) giveDialog.close('cancel'); }); // 바깥을 누르면 닫기
   giveDialog.addEventListener('close', () => {
-    if (giveDialog.returnValue !== 'giveup' || state.status !== 'play') return;
+    if (state.status !== 'play') return;
+    if (giveDialog.returnValue !== 'giveup') {
+      track('giveup_canceled', { ...gameProps(), guesses: state.guesses.length, stage: layer.key });
+      return;
+    }
     giveBtn.disabled = true; showError('');
     api(apiPath('/give-up'), {})
       .then(async res => {
