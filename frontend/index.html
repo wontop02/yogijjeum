@@ -792,6 +792,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
   function resize() {
     const r = wrap.getBoundingClientRect();
+    // 지도 칸 크기가 바뀌기 전에 보던 곳(가운데 지점)과 실제 배율을 기억해 둔다
+    const keep = layer && W && H ? { c: toBase([W / 2, H / 2]), s: tz.k * fit.s } : null;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -799,6 +801,15 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     if (layer) {
       // 화면 크기가 바뀌면 가장 작게 줄일 수 있는 배율도 바뀐다
       setZoomLimits();
+      if (keep) {
+        // 보던 곳을 그대로 가운데에 둔다. 안 그러면 지도 기준이 바뀌어 엉뚱한 곳으로 밀려난다
+        const k = keep.s / fit.s;
+        sel.interrupt().call(zoom.transform, d3.zoomIdentity
+          .translate(W / 2 - k * (fit.s * keep.c[0] + fit.ox), H / 2 - k * (fit.s * keep.c[1] + fit.oy)).scale(k));
+      }
+      // 정답·고른 곳으로 가는 중에 칸 크기가 바뀌면(폰에서 결과가 시트에 붙어 지도가 줄어들 때)
+      // 지금 보이는 곳에서부터 새 크기 기준으로 그곳까지 부드럽게 다시 간다
+      if (focus) zoomTo(focus.i, focus.minK);
       if (tz.k < minScale()) sel.call(zoom.transform, homeTransform());
     }
     draw();
@@ -964,16 +975,21 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     if (e.ctrlKey) return;
     e.preventDefault();
     const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+    focus = null;
     sel.call(zoom.translateBy, -e.deltaX * f / tz.k, -e.deltaY * f / tz.k);
   }, { passive: false });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tr = () => reduce ? sel : sel.transition().duration(650);
-  document.getElementById('zin').onclick = () => tr().call(zoom.scaleBy, 2);
-  document.getElementById('zout').onclick = () => tr().call(zoom.scaleBy, 0.5);
-  document.getElementById('zreset').onclick = () => tr().call(zoom.transform, homeTransform());
+  document.getElementById('zin').onclick = () => (focus = null, tr()).call(zoom.scaleBy, 2);
+  document.getElementById('zout').onclick = () => (focus = null, tr()).call(zoom.scaleBy, 0.5);
+  document.getElementById('zreset').onclick = () => (focus = null, tr()).call(zoom.transform, homeTransform());
 
+  // zoomTo 로 간 곳. 사람이 지도를 직접 움직이기 전까지 기억해서, 지도 칸 크기가 바뀌어도 그곳에 다시 맞춘다
+  let focus = null;
+  zoom.on('start.focus', e => { if (e.sourceEvent) focus = null; });
   function zoomTo(i, minK) {
     if (i < 0) return;
+    focus = { i, minK };
     const b = layer.feats[i].zb || layer.feats[i].b;
     // 이어지는 지도면 지금 보는 곳에서 가장 가까운 복사본으로 간다
     const off = layer.wrap ? Math.round((toBase([W / 2, H / 2])[0] - (b[0][0] + b[1][0]) / 2) / layer.wrap) * layer.wrap : 0;
@@ -982,7 +998,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     let k = Math.min(0.35 * W / Math.max(qx1 - qx0, 1e-3), 0.35 * H / Math.max(qy1 - qy0, 1e-3));
     k = Math.max(minK || 1, minScale(), Math.min(k, layer.cfg.maxZoom * 0.4));
     const cx = (qx0 + qx1) / 2, cy = (qy0 + qy1) / 2;
-    tr().call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k));
+    const t = d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k);
+    tr().call(zoom.transform, t);
   }
 
   // ---------- 포인터 ----------
