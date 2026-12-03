@@ -18,3 +18,16 @@ dist/
 # Env
 .env
 .env.*
+
+# 비밀값 (절대 올리지 않는다, AGENTS.md 참고)
+*.pem
+*.key
+*.p12
+.fly/
+
+# Claude Code 로컬 설정
+.claude/
+
+# AI 작업 규칙 (로컬에만 둔다)
+AGENTS.md
+CLAUDE.md
