@@ -6,12 +6,20 @@ import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend')
-PAGES = {'/world', '/world/'}  # frontend/_redirects 와 맞춘다
+PAGES = {'/world'}  # frontend/_redirects 와 맞춘다
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
+
+    def do_GET(self):
+        if self.path.split('?', 1)[0] == '/world/':  # 끝 / 는 없는 주소로 옮긴다 (_redirects 와 같게)
+            self.send_response(301)
+            self.send_header('Location', '/world')
+            self.end_headers()
+            return
+        super().do_GET()
 
     def translate_path(self, path):
         if path.split('?', 1)[0].split('#', 1)[0] in PAGES:
