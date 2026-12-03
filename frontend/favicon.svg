@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 작은 크기(32px 이하)용: 조각을 6개로 줄였다. 범례 다섯 색이 다 보이게 회색은 넓은 오른쪽 위 조각에 -->
+  <clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#t)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">
+    <polygon fill="#e3bd37" points="0,0 34,0 28,22 10,34 0,32"/>
+    <polygon fill="#aab7c0" points="34,0 64,0 64,32 46,30 28,22"/>
+    <polygon fill="#ee8a26" points="10,34 28,22 46,30 40,50 20,50"/>
+    <polygon fill="#d7301f" points="0,32 10,34 20,50 14,64 0,64"/>
+    <polygon fill="#5f8fc4" points="46,30 64,32 64,64 48,64 40,50"/>
+    <polygon fill="#ee8a26" points="20,50 40,50 48,64 14,64"/>
+  </g>
+</svg>

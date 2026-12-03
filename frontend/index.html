@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>요기쯤 - 매일 동네·나라 맞히기 게임</title>
 <link rel="canonical" href="https://yogijjeum.com">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="오늘의 동네는 어디쯤? 지도에서 고를 때마다 정답까지 거리만 알려 주는 매일 위치 맞히기 게임. 동네·세계 모드.">
 <meta name="naver-site-verification" content="1faf241c9219758d596cae68212fce646cd1bbf1">
 <!-- 링크 미리보기 (카카오톡·디스코드·X 등) -->
@@ -79,7 +82,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 
 .head { padding: 18px 20px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
+h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; display: flex; align-items: center; gap: 0.32em; }
+.logo { width: 1em; height: 1em; flex: none; }
 .no { font-size: 12px; color: var(--muted); }
 .lede { color: var(--muted); line-height: 1.55; font-size: 13px; }
 .lede p { margin: 0; }
@@ -244,7 +248,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
       <span class="sheet-more" id="sheetMore">기록·설명 ▲</span>
     </button>
     <header class="head">
-      <div class="brand"><h1>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
+      <div class="brand"><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="logoClip"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#logoClip)" style="stroke:var(--panel)" stroke-width="3.2" stroke-linejoin="round"><polygon fill="#e3bd37" points="0,0 34,0 28,22 10,34 0,32"/><polygon fill="#aab7c0" points="34,0 64,0 64,32 46,30 28,22"/><polygon fill="#ee8a26" points="10,34 28,22 46,30 40,50 20,50"/><polygon fill="#d7301f" points="0,32 10,34 20,50 14,64 0,64"/><polygon fill="#5f8fc4" points="46,30 64,32 64,64 48,64 40,50"/><polygon fill="#ee8a26" points="20,50 40,50 48,64 14,64"/></g></svg>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
       <nav class="modes" aria-label="게임 모드">
         <a href="/" data-mode="dong">동네</a>
         <a href="/world" data-mode="world">세계</a>
