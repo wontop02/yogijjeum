@@ -16,7 +16,7 @@
 | `frontend/` | 웹 화면. 정적 페이지(`index.html` + `data/`의 경계 파일). 정답·거리는 백엔드 API에 묻는다 (로컬에서는 http://localhost:8080) |
 | `backend/` | 정답 관리·거리 계산 API. Java 21, Spring Boot 4, Gradle |
 | `scripts/` | 경계 데이터 가공(`build-boundaries.sh`, `build-world.sh`), 백엔드용 지역 목록 만들기(`export-regions.mjs`). 세계 모드 나라 목록은 `world-countries.mjs` |
-| `docs/` | 문서 (`decisions.md`: 무엇을 왜 골랐는지) |
+| `docs/` | 문서 (`decisions/`: 무엇을 왜 골랐는지, 결정 하나당 파일 하나) |
 
 ## 로컬 실행
 
