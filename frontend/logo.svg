@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 요기쯤 로고: 동네 조각을 정답(주황)에서 멀수록 차가운 색으로 칠한 지도 -->
+  <clipPath id="t"><rect width="64" height="64" rx="15"/></clipPath>
+  <g clip-path="url(#t)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">
+    <polygon fill="#8fc1ec" points="0,0 22,0 20,18 12,36 0,30"/>
+    <polygon fill="#3f7fd0" points="22,0 44,0 40,14 20,18"/>
+    <polygon fill="#3f7fd0" points="44,0 64,0 64,28 54,26 40,14"/>
+    <polygon fill="#ffd24a" points="20,18 40,14 54,26 46,40 30,32 12,36"/>
+    <polygon fill="#ffd24a" points="0,30 12,36 24,50 16,64 0,64"/>
+    <polygon fill="#f39a3c" points="12,36 30,32 46,40 40,56 24,50"/>
+    <polygon fill="#8fc1ec" points="54,26 64,28 64,64 52,64 40,56 46,40"/>
+    <polygon fill="#ffd24a" points="24,50 40,56 52,64 16,64"/>
+  </g>
+</svg>
