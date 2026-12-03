@@ -49,6 +49,12 @@ body.type .legend { gap: 18px; margin-top: 34px; }
 body.type .legend span { font-size: 17px; font-weight: 600; gap: 7px; padding: 0; color: var(--muted); }
 body.type .legend i { width: 12px; height: 12px; border-radius: 3px; }
 body.type .url { font-size: 19px; font-weight: 700; letter-spacing: 0; margin-top: 12px; color: var(--ink); opacity: .5; }
+/* +km: 범례에 거리(km)를 붙여 "요기쯤!"이 정답이 아니라 5km 안이라는 걸 보이게. +nolegend: 범례 없앰 */
+body.type.km .legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 22px; }
+body.type .legend em { font-style: normal; font-weight: 500; opacity: .75; }
+body:not(.km) .legend em { display: none; }
+body.nolegend .legend { display: none; }
+body.nolegend .url { margin-top: 30px; }
 body.suit { font-family: "SUIT Variable", SUIT, "Pretendard Variable", sans-serif; }
 body.suit .sub, body.suit .title b { font-weight: 800; }
 </style></head>
@@ -67,7 +73,7 @@ body.suit .sub, body.suit .title b { font-weight: 800; }
   <div class="sub">거리만 보고 찾는 <br class="br">오늘의 동네</div>
   <div class="desc">고를 때마다 정답까지 몇 km인지만 알려 줘요.</div>
   <div class="legend">
-    <span><i style="background:var(--hot)"></i>요기쯤!</span><span><i style="background:var(--warm)"></i>요근처</span><span><i style="background:var(--mild)"></i>조기쯤</span><span><i style="background:var(--cool)"></i>저기쯤</span><span><i style="background:var(--cold)"></i>저멀리</span>
+    <span><i style="background:var(--hot)"></i>요기쯤! <em>~5km</em></span><span><i style="background:var(--warm)"></i>요근처 <em>~20km</em></span><span><i style="background:var(--mild)"></i>조기쯤 <em>~60km</em></span><span><i style="background:var(--cool)"></i>저기쯤 <em>~150km</em></span><span><i style="background:var(--cold)"></i>저멀리 <em>150km~</em></span>
   </div>
   <div class="url">yogijjeum.com</div>
 </div>
