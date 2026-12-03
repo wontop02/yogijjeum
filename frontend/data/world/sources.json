@@ -1414,38 +1414,6 @@
     "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
     "year": "2021"
   },
-  "BEN": {
-    "level": "ADM2",
-    "count": 77,
-    "source": "Map Maker Ltd., Stanford earthworks",
-    "license": "Public Domain",
-    "url": "https://earthworks.stanford.edu/catalog/stanford-rq343zx0554",
-    "year": "2007"
-  },
-  "CZE": {
-    "level": "ADM2",
-    "count": 77,
-    "source": "geoBoundaries, Wikimedia Commons",
-    "license": "Public Domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Okresy_%C4%8CR_2007.PNG",
-    "year": "2010"
-  },
-  "HUN": {
-    "level": "ADM2",
-    "count": 198,
-    "source": "OpenStreetMap, Wambacher",
-    "license": "Open Data Commons Open Database License 1.0",
-    "url": "https://wambachers-osm.website/boundaries/",
-    "year": "2017"
-  },
-  "PRT": {
-    "level": "ADM2",
-    "count": 311,
-    "source": "Wikipedia",
-    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
-    "url": "https://en.wikipedia.org/wiki/File:Pt(covid19.png",
-    "year": "2020"
-  },
   "JPN": {
     "level": "ADM2",
     "count": 1745,
@@ -1460,6 +1428,38 @@
     "source": "Open Street Map",
     "license": "Creative Commons Attribution-ShareAlike 2.0",
     "url": "https://osm-boundaries.com/",
+    "year": "2021"
+  },
+  "BEN": {
+    "level": "ADM3",
+    "count": 546,
+    "source": "uMap, Open Street Map",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://umap.openstreetmap.fr/ja/map/trouee-bassila_546586#8/9.112/3.379",
+    "year": "2021"
+  },
+  "CZE": {
+    "level": "ADM3",
+    "count": 6257,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "HUN": {
+    "level": "ADM3",
+    "count": 3357,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "PRT": {
+    "level": "ADM3",
+    "count": 2905,
+    "source": "geoBoundaries, DG Territory",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909",
     "year": "2021"
   }
 }

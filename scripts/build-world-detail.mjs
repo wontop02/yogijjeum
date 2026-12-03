@@ -65,8 +65,9 @@ try {
 
       // 섬 조각 단위로 쪼개 줄인 뒤 다시 합치고(작은 섬 보존), 중심점이 들어가는 ADM1 이름을 parent 로 붙인다
       mapshaper([unitFile,
-        // 이름 없는 지역, 글자가 '?'로 사라진 지역은 정답·선택 대상에서 뺀다
-        '-filter', 'Boolean(shapeName) && shapeName.indexOf("?") < 0',
+        // 이름이 없거나 글자가 하나도 없는 지역(예: '?????')은 정답·선택 대상에서 뺀다.
+        // 글자 일부만 사라진 이름(예: 'Uhr6nov')은 남겨 두고 repair-lost-names.mjs 로 되살린다.
+        '-filter', 'Boolean(shapeName) && /[A-Za-z]/.test(shapeName)',
         '-explode', '-simplify', simplifyFor(Number(meta.admUnitCount)), 'keep-shapes',
         '-dissolve', 'shapeID', 'copy-fields=shapeName',
         ...joinParent,

@@ -20,3 +20,5 @@ npx -y mapshaper@0.6.102 "$TMP/countries.geojson" -explode -simplify 8% keep-sha
 echo "wrote frontend/data/world/countries.topo.json"
 
 node "$ROOT/scripts/build-world-detail.mjs" "$@"
+# 원본에서 글자가 사라지거나 바뀐 이름(체코·포르투갈·베냉·헝가리)을 위키데이터 이름으로 되살린다
+node "$ROOT/scripts/repair-lost-names.mjs"
