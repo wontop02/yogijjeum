@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>요기쯤</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<title>요기쯤 - 매일 동네 맞히기 게임</title>
+<link rel="canonical" href="https://yogijjeum.com/">
+<meta name="description" content="오늘의 동네는 어디쯤? 지도에서 고를 때마다 정답까지 거리만 알려 주는 매일 위치 맞히기 게임. 동네·세계 모드.">
+<!-- 링크 미리보기 (카카오톡·디스코드·X 등) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="요기쯤">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yogijjeum.com/">
+<meta property="og:title" content="요기쯤 · 오늘의 동네는 어디쯤?">
+<meta property="og:description" content="지도에서 고를 때마다 정답까지 거리만 알려 줘요. 매일 자정에 새 문제.">
+<meta property="og:image" content="https://yogijjeum.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="요기쯤: 한국 지도 위에 정답 위치 점이 찍힌 그림">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* Layout: survey map fills the screen; a field-notebook panel sits to the right (below on phones) */
+/* 지도가 화면을 채우고, 오른쪽(폰에서는 아래)에 기록 패널이 붙는다 */
 :root {
-  --sea: #d6e2e6;
-  --land: #fbfcf8;
-  --line: #b4c0bf;
-  --line-strong: #6f8187;
-  --ink: #1b2930;
-  --muted: #5d6e74;
-  --panel: #f2f5f3;
-  --panel-2: #e6ecea;
-  --accent: #d4501c;
+  --sea: #e8ecee;
+  --land: #ffffff;
+  --line: #dcdfe1;
+  --line-strong: #8c9499;
+  --ink: #141414;
+  --muted: #6e7479;
+  --panel: #ffffff;
+  --panel-2: #f3f4f5;
+  --accent: #e8491d;
   --accent-ink: #ffffff;
   --hot: #d7301f;
   --warm: #ee8a26;
   --mild: #e3bd37;
   --cool: #5f8fc4;
   --cold: #aab7c0;
-  --f-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sea: #0d171c; --land: #1a272e; --line: #31424b; --line-strong: #7e939b;
-    --ink: #e3ebe8; --muted: #93a5aa; --panel: #111c22; --panel-2: #1a2930;
-    --accent: #f26a35; --accent-ink: #1b0d06;
+    --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d;
+    --ink: #eceeef; --muted: #9aa1a6; --panel: #17191b; --panel-2: #212427;
+    --accent: #ff6a3d; --accent-ink: #1a0a04;
     --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --sea: #0d171c; --land: #1a272e; --line: #31424b; --line-strong: #7e939b;
-  --ink: #e3ebe8; --muted: #93a5aa; --panel: #111c22; --panel-2: #1a2930;
-  --accent: #f26a35; --accent-ink: #1b0d06;
+  --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d;
+  --ink: #eceeef; --muted: #9aa1a6; --panel: #17191b; --panel-2: #212427;
+  --accent: #ff6a3d; --accent-ink: #1a0a04;
   --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
   color-scheme: dark;
 }
 html, body { height: 100%; }
-body { margin: 0; background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 14px; }
+body { margin: 0; background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 14px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -60,88 +70,111 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .panel { width: 380px; flex: none; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); min-height: 0; }
 
 .map-tools { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 6px; }
-.map-tools button { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--land); font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.map-tools button { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--land); font-size: 18px; line-height: 1; display: grid; place-items: center; }
 .map-tools button:hover { border-color: var(--line-strong); }
-.scale-note { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
-.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); padding: 5px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; transform: translate(12px, -50%); }
+.scale-note { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 10px; font-size: 11px; color: var(--muted); pointer-events: none; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); padding: 4px 7px; border-radius: 3px; font-size: 12px; white-space: nowrap; transform: translate(12px, -50%); }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; padding: 16px; text-align: center; }
 
-.head { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.head { padding: 18px 20px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; letter-spacing: -0.01em; }
-.no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.lede { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
-.modes { display: flex; gap: 4px; padding: 3px; border-radius: 9px; background: var(--panel-2); width: max-content; }
-.modes a { padding: 6px 14px; border-radius: 7px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 13px; }
-.modes a[aria-current="page"] { background: var(--land); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
+.no { font-size: 12px; color: var(--muted); }
+.lede { color: var(--muted); line-height: 1.55; font-size: 13px; }
+.lede p { margin: 0; }
+.lede p + p { margin-top: 8px; }
+.lede .q { color: var(--ink); font-size: 15px; font-weight: 600; }
+.modes { display: flex; gap: 18px; order: 9; margin-top: 2px; }
+.modes a { padding: 8px 0 9px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.modes a:hover { color: var(--ink); }
+.modes a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 .picker { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
 .search { position: relative; }
-.search input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); color: var(--ink); font: inherit; }
+.search input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--land); color: var(--ink); font: inherit; }
 .search input::placeholder { color: var(--muted); }
-.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--land); border: 1px solid var(--line); border-radius: 8px; list-style: none; margin: 0; padding: 4px; z-index: 5; max-height: 260px; overflow: auto; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
-.sugg li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.search input:focus { border-color: var(--ink); outline: none; }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--land); border: 1px solid var(--line-strong); border-radius: 4px; list-style: none; margin: 0; padding: 2px; z-index: 5; max-height: 260px; overflow: auto; }
+.sugg li { padding: 8px 10px; border-radius: 2px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 .sugg li small { color: var(--muted); text-align: right; }
 .sugg li[aria-selected="true"], .sugg li:hover { background: var(--panel-2); }
 .sel { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .sel-name { flex: 1; min-width: 0; line-height: 1.35; }
 .sel-name b { display: block; font-size: 15px; }
 .sel-name span { color: var(--muted); font-size: 12px; }
-.go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 11px 16px; font-weight: 700; white-space: nowrap; }
-.go:disabled { opacity: 0.4; cursor: default; }
+.go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 11px 18px; font-weight: 700; white-space: nowrap; }
+.go:not(:disabled):hover { filter: brightness(0.94); }
+.go:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
 .err { margin: 0; color: var(--hot); font-size: 12px; line-height: 1.5; }
 
 .list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
-.list-head { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; padding: 8px 8px 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-.row { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
+.list-head { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; padding: 10px 8px 6px; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; align-items: center; padding: 9px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .row:hover { background: var(--panel-2); }
-.row.latest { background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
-.row .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row.latest { background: var(--panel-2); }
+.row.latest .n { color: var(--ink); font-weight: 700; }
+.row .n { font-size: 12px; color: var(--muted); }
 .row .nm { min-width: 0; }
 .row .nm b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .nm span { font-size: 11px; color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row .km { font-family: var(--f-mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
-.empty { padding: 18px 10px; color: var(--muted); line-height: 1.7; font-size: 13px; }
-.empty ol { margin: 6px 0 0; padding-left: 18px; }
-.legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; }
+.row .km { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.empty { padding: 10px 8px; color: var(--muted); line-height: 1.65; font-size: 13px; }
+.empty p { margin: 0 0 4px; }
+.legend { display: flex; gap: 4px 12px; flex-wrap: wrap; padding: 12px 8px 4px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; gap: 5px; align-items: center; }
 
-.foot { padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+.foot { padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 11px; color: var(--muted); }
 .foot a { color: inherit; }
-.giveup { border: 0; background: none; text-decoration: underline; color: var(--muted); font-size: 12px; padding: 4px; white-space: nowrap; flex: none; }
+.foot-actions { display: flex; gap: 8px; }
+.fb-open { flex: 1; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 4px; background: var(--land); color: var(--ink); font-weight: 600; font-size: 14px; }
+.fb-open:hover { background: var(--panel-2); }
+.giveup { padding: 10px 14px; border: 1px solid var(--hot); border-radius: 4px; background: none; color: var(--hot); font-weight: 600; font-size: 14px; white-space: nowrap; flex: none; }
+.giveup:hover { background: color-mix(in srgb, var(--hot) 8%, transparent); }
+.credits.confirm { width: min(380px, calc(100vw - 32px)); }
+.credits.confirm .credits-body { padding: 20px; }
+.confirm h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+.confirm p { margin: 0; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.btn-plain { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 4px; background: none; color: var(--ink); font-weight: 600; }
+.go.danger { background: var(--hot); }
 #credit { min-width: 0; line-height: 1.5; }
 
-.result { margin: 14px 20px 0; padding: 16px; border-radius: 10px; background: var(--ink); color: var(--panel); display: grid; gap: 10px; }
-.result h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
-.result p { margin: 0; line-height: 1.5; font-size: 13px; }
-.result .emo { font-size: 15px; letter-spacing: 1px; word-break: break-all; line-height: 1.5; }
-.result .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.result .next { font-family: var(--f-mono); font-size: 12px; opacity: 0.8; }
-.result .go { padding: 9px 14px; }
+.result { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.result h2 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+.result .ans { margin: -6px 0 0; color: var(--muted); font-size: 14px; }
+.result .actions { display: flex; gap: 12px; align-items: center; }
+.result .next { font-size: 12px; color: var(--muted); }
+.result .go { padding: 10px 16px; }
+/* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
+.marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.marks i { width: 12px; height: 12px; border-radius: 2px; }
+.marks i.hit { background: var(--ink); }
+.marks .to { color: var(--muted); font-size: 12px; width: 28px; }
+.marks-rows { display: grid; gap: 6px; }
+.summary .marks i { width: 9px; height: 9px; }
 
-.stages { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
-.stages li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.stages li[aria-current="step"] { background: var(--ink); border-color: var(--ink); color: var(--panel); font-weight: 500; }
-.stages li.done { border-style: dashed; }
-.summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 2px; padding: 10px 8px; border-bottom: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.stages li + li::before { content: "→"; margin-right: 6px; }
+.stages li[aria-current="step"] { color: var(--ink); font-weight: 700; }
+.stages li.done { text-decoration: line-through; }
+.summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 2px; padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .summary b { color: var(--ink); font-weight: 500; }
-.summary .emo { letter-spacing: 1px; }
 .feedback { width: min(480px, calc(100vw - 32px)); }
 .feedback form { display: flex; flex-direction: column; min-height: 0; }
 .fb-kinds { border: 0; margin: 10px 0 4px; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
 .fb-kinds legend, .fb-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; padding: 0; }
 .fb-kinds label { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); }
 .fb-label { display: block; margin-top: 10px; }
-.feedback textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); color: var(--ink); font: inherit; resize: vertical; }
+.feedback textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--land); color: var(--ink); font: inherit; resize: vertical; }
 .fb-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .fb-status { font-size: 12px; color: var(--muted); }
 .credit-link { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline; font-size: inherit; }
-.credits { width: min(680px, calc(100vw - 32px)); max-height: min(80vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / 0.25); }
-.credits::backdrop { background: rgb(0 0 0 / 0.35); }
+.credits { width: min(680px, calc(100vw - 32px)); max-height: min(80vh, 760px); padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.credits::backdrop { background: rgb(0 0 0 / 0.4); }
 .credits[open] { display: flex; flex-direction: column; }
 .credits-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.credits-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
+.credits-head h2 { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
 .credits-close { border: 0; background: none; font-size: 18px; padding: 4px 8px; color: var(--muted); }
 .credits-body { overflow: auto; padding: 4px 20px 20px; font-size: 13px; line-height: 1.6; }
 .credits-body h3 { font-size: 14px; margin: 18px 0 6px; }
@@ -154,7 +187,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 .credits-body td:nth-child(1), .credits-body td:nth-child(2), .credits-body th { white-space: nowrap; }
 .credits-body td:nth-child(4) { min-width: 140px; }
 .credits-body cite { font-style: normal; }
-.notice { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--panel-2); font-size: 13px; line-height: 1.5; }
+.notice { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); font-size: 13px; line-height: 1.5; }
 
 @media (max-width: 760px) {
   .app { flex-direction: column; height: auto; min-height: 100%; }
@@ -164,7 +197,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   .head, .picker, .foot { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .list-wrap { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
   .result { margin-left: max(16px, env(safe-area-inset-left, 0px)); margin-right: max(16px, env(safe-area-inset-right, 0px)); }
-  h1 { font-size: 26px; }
+  h1 { font-size: 24px; }
 }
 </style>
 </head>
@@ -173,7 +206,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 <div class="app">
   <div class="map-wrap">
     <canvas id="map"></canvas>
-    <div class="loading" id="loading">지도를 펼치는 중…</div>
+    <div class="loading" id="loading">불러오는 중…</div>
     <div class="map-tools">
       <button id="zin" aria-label="확대">+</button>
       <button id="zout" aria-label="축소">−</button>
@@ -187,13 +220,13 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     <header class="head">
       <div class="brand"><h1>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
       <nav class="modes" aria-label="게임 모드">
-        <a href="#dong" data-mode="dong">동네</a>
-        <a href="#world" data-mode="world">세계</a>
+        <a href="/" data-mode="dong">동네</a>
+        <a href="/world" data-mode="world">세계</a>
       </nav>
-      <p class="lede" id="lede"></p>
+      <div class="lede" id="lede"></div>
       <ol class="stages" id="stages" hidden>
-        <li data-stage="country">1단계 · 나라 찾기</li>
-        <li data-stage="detail">2단계 · <span id="stageCountry">그 나라</span> 안에서 찾기</li>
+        <li data-stage="country">나라</li>
+        <li data-stage="detail"><span id="stageCountry">그 나라</span> 안 지역</li>
       </ol>
     </header>
 
@@ -206,7 +239,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       </div>
       <div class="sel">
         <div class="sel-name" id="selName"></div>
-        <button class="go" id="go" disabled>여기다!</button>
+        <button class="go" id="go" disabled>요기쯤!</button>
       </div>
       <p class="err" id="err" role="alert" hidden></p>
     </div>
@@ -216,8 +249,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     </div>
 
     <footer class="foot">
+      <div class="foot-actions">
+        <button class="fb-open" type="button" data-open-feedback>의견 보내기 · 버그 제보</button>
+        <button class="giveup" type="button" id="giveup">포기하기</button>
+      </div>
       <span id="credit"></span>
-      <button class="giveup" id="giveup">포기하기</button>
     </footer>
   </aside>
 </div>
@@ -229,7 +265,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       <button class="credits-close" type="button" id="feedbackClose" aria-label="닫기">✕</button>
     </div>
     <div class="credits-body">
-      <p>버그를 찾았거나 바라는 점이 있으면 알려 주세요. 지금 하고 있는 모드와 문제 번호가 같이 전달돼요.</p>
+      <p>버그나 바라는 점을 적어 주세요. 지금 모드와 문제 번호가 같이 전달돼요.</p>
       <fieldset class="fb-kinds">
         <legend>종류</legend>
         <label><input type="radio" name="kind" value="버그 제보" id="fbBug" checked> 버그 제보</label>
@@ -241,6 +277,19 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       <div class="fb-actions">
         <span class="fb-status" id="fbStatus" role="status"></span>
         <button class="go" type="submit" id="fbSend">보내기</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="credits confirm" id="giveupDialog" aria-labelledby="giveupTitle">
+  <form method="dialog">
+    <div class="credits-body">
+      <h2 id="giveupTitle">정말 포기할까요?</h2>
+      <p>오늘의 정답이 공개되고, 오늘 문제는 더 이상 풀 수 없어요.</p>
+      <div class="confirm-actions">
+        <button class="btn-plain" value="cancel" autofocus>계속 찾기</button>
+        <button class="go danger" value="giveup">포기하기</button>
       </div>
     </div>
   </form>
@@ -291,7 +340,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   // 동네 모드는 한 단계, 세계 모드는 나라(1단계) → 그 나라 안 세부 지역(2단계) 두 단계다.
   const STAGES = {
     dong: {
-      topo: 'data/dong.topo.json', object: 'dong', unit: '동네',
+      topo: '/data/dong.topo.json', object: 'dong', unit: '동네',
       region: p => {
         const parts = p.adm_nm.split(' ');
         return {
@@ -306,7 +355,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       placeholder: '동 이름으로 찾기 (예: 역삼1동)',
     },
     country: {
-      topo: 'data/world/countries.topo.json', object: 'region', unit: '나라',
+      topo: '/data/world/countries.topo.json', object: 'region', unit: '나라',
       region: p => ({ code: p.code, short: p.name, area: p.name_en, areaShort: p.name_en, suggArea: p.name_en, full: p.name, key: norm(p.name + p.name_en) }),
       topOf: p => p.code,
       midOf: null,
@@ -315,7 +364,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       placeholder: '나라 이름으로 찾기 (예: 브라질, Japan)',
     },
     detail: iso => ({
-      topo: `data/world/${iso}.topo.json`, object: 'region', unit: '지역',
+      topo: `/data/world/${iso}.topo.json`, object: 'region', unit: '지역',
       region: raw => {
         // 원본 이름에 줄바꿈이 섞인 경우가 있다
         const p = { ...raw, name: clean(raw.name), parent: clean(raw.parent) };
@@ -336,20 +385,42 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   const MODES = {
     dong: {
       label: '동네',
-      lede: () => '전국 <b>3,559</b>개 행정동 가운데 오늘 숨겨진 동네 하나를 찾으세요. 지도에서 동네를 고르면 정답까지의 거리를 알려 드립니다.',
+      lede: () => `전국 3,559개 동 중 오늘의 동네는 어디쯤?
+
+동네를 클릭/검색 후 <b>요기쯤!</b>을 누르거나, 더블클릭 하세요.
+고를 때마다 정답까지의 거리를 알려줘요.
+지역의 중심 간 거리예요.
+
+매일 자정에 새 문제가 나와요.`,
       credit: () => '경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS · 단순화해서 씀',
     },
     world: {
       label: '세계',
-      lede: () => '먼저 오늘의 정답이 있는 <b>나라</b>를 찾고, 이어서 그 나라 안의 <b>지역</b>을 찾으세요. 고를 때마다 정답까지의 거리를 알려 드립니다.',
+      lede: () => `전 세계 257개 나라 중 오늘의 나라는 어디쯤?
+
+나라를 찾으면 그 나라 안에서 지역을 찾아요.
+나라·지역을 클릭/검색 후 <b>요기쯤!</b>을 누르거나, 더블클릭 하세요.
+고를 때마다 정답까지의 거리를 알려줘요.
+지역의 중심 간 거리예요.
+
+매일 자정에 새 문제가 나와요.`,
       credit: src => src
         ? `경계: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> · <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.source)}</a> (${licenseLink(src.license)})${isOsm(src) ? ' · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>' : ''} · 단순화해서 씀`
         : '경계: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (퍼블릭 도메인) · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> · 단순화해서 씀',
     },
   };
-  const modeKey = location.hash === '#world' ? 'world' : 'dong';
+  // 모드는 주소 경로로 정한다: / = 동네, /world = 세계.
+  // 예전 주소(#world, #dong)로 들어오면 새 주소로 바꿔 준다
+  if (location.hash === '#world' || location.hash === '#dong') {
+    history.replaceState(null, '', location.hash === '#world' ? '/world' : '/');
+  }
+  const modeKey = location.pathname.replace(/\/+$/, '') === '/world' ? 'world' : 'dong';
   const MODE = MODES[modeKey];
-  window.addEventListener('hashchange', () => location.reload());
+  // 세계 모드는 검색 결과에 따로 나오도록 제목·대표 주소를 바꾼다
+  if (modeKey === 'world') {
+    document.title = '요기쯤 세계 - 매일 나라·지역 맞히기 게임';
+    document.querySelector('link[rel="canonical"]').href = 'https://yogijjeum.com/world';
+  }
   document.querySelectorAll('.modes a').forEach(a => {
     if (a.dataset.mode === modeKey) a.setAttribute('aria-current', 'page');
   });
@@ -384,8 +455,8 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       creditsDialog.showModal();
       try {
         const [src, countries] = await Promise.all([
-          loadJson('data/world/sources.json'),
-          loadJson('data/world/countries.topo.json'),
+          loadJson('/data/world/sources.json'),
+          loadJson('/data/world/countries.topo.json'),
         ]);
         const names = new Map(topojson.feature(countries, countries.objects.region).features.map(f => [f.properties.code, f.properties.name]));
         document.getElementById('creditsBody').innerHTML = creditsHtml(src, names);
@@ -476,7 +547,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       viewport: `${window.innerWidth}x${window.innerHeight}`,
     }, { send_instantly: true }); // 보내고 바로 창을 닫아도 빠지지 않게 모아 보내지 않고 즉시 보낸다
     fbMessage.value = '';
-    fbStatus.textContent = '고마워요! 잘 받았어요.';
+    fbStatus.textContent = '잘 받았어요. 고마워요.';
     document.getElementById('fbSend').disabled = true;
     setTimeout(() => feedbackDialog.close(), 1200);
   });
@@ -484,11 +555,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 
   const TIER_LOOK = [
-    { key: 'hot', emo: '🟥', name: '코앞' },
-    { key: 'warm', emo: '🟧', name: '뜨거움' },
-    { key: 'mild', emo: '🟨', name: '따뜻함' },
-    { key: 'cool', emo: '🟦', name: '쌀쌀함' },
-    { key: 'cold', emo: '⬜', name: '꽁꽁' },
+    { key: 'hot', emo: '🟥', name: '요기쯤!' },
+    { key: 'warm', emo: '🟧', name: '요 근처' },
+    { key: 'mild', emo: '🟨', name: '조기쯤' },
+    { key: 'cool', emo: '🟦', name: '저기쯤' },
+    { key: 'cold', emo: '⬜', name: '저 멀리' },
   ];
   const tiersFrom = maxes => TIER_LOOK.map((t, i) => ({ ...t, max: i < maxes.length ? maxes[i] : Infinity }));
   const tiersByStage = { dong: tiersFrom(STAGES.dong.tiers()), country: tiersFrom(STAGES.country.tiers()), detail: null };
@@ -590,7 +661,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   async function showStage(stageKey, iso) {
     const cfg = stageKey === 'detail' ? STAGES.detail(iso) : STAGES[stageKey];
     document.getElementById('loading').hidden = false;
-    document.getElementById('loading').textContent = '지도를 펼치는 중…';
+    document.getElementById('loading').textContent = '불러오는 중…';
     const topo = await loadJson(cfg.topo);
     layer = buildLayer(stageKey, cfg, topo, iso);
     if (stageKey === 'detail') tiersByStage.detail = tiersFrom(cfg.tiers(layer.extentKm));
@@ -605,14 +676,15 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
   // ---------- 문구 ----------
   function applyStageText() {
     const cfg = layer.cfg;
-    document.getElementById('lede').innerHTML = MODE.lede();
+    // 설명 글: 줄바꿈은 그대로 줄바꿈, 빈 줄은 새 문단. 첫 문단은 질문이라 진하게
+    document.getElementById('lede').innerHTML = MODE.lede().split(/\n\s*\n/)
+      .map((para, i) => `<p${i === 0 ? ' class="q"' : ''}>${para.trim().replace(/\n/g, '<br>')}</p>`).join('');
     document.getElementById('credit').innerHTML = MODE.credit(layer.key === 'detail' ? sources[layer.iso] : null)
-      + ' · <button class="credit-link" type="button" data-open-credits>전체 출처</button>'
-      + ' · <button class="credit-link" type="button" data-open-feedback>의견 보내기</button>';
+      + ' · <button class="credit-link" type="button" data-open-credits>전체 출처</button>';
     const q = document.getElementById('q');
     q.placeholder = cfg.placeholder;
     q.setAttribute('aria-label', `${cfg.unit} 이름 검색`);
-    selName.innerHTML = `<span>지도에서 ${cfg.unit}${josa(cfg.unit, '을', '를')} 눌러 고르세요</span>`;
+    selName.innerHTML = `<span>지도에서 ${cfg.unit}${josa(cfg.unit, '을', '를')} 골라 주세요</span>`;
     goBtn.disabled = true;
     canvas.setAttribute('aria-label', `${cfg.unit} 지도. ${cfg.unit}${josa(cfg.unit, '을', '를')} 눌러 선택하세요.`);
     const stages = document.getElementById('stages');
@@ -713,7 +785,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     // 라벨과 핀
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    ctx.font = '600 11px "IBM Plex Sans KR", sans-serif';
+    ctx.font = '600 11px "Pretendard Variable", Pretendard, sans-serif';
     const ans = answerIndex();
     const labelled = new Set(guessesOf(layer.key).slice(-6).map(g => layer.byCode.get(g.code)).filter(i => i !== undefined));
     if (selected >= 0) labelled.add(selected);
@@ -838,14 +910,14 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
         track('country_found', { ...gameProps(), country: f.code, guesses: state.guesses.length });
         save();
         await showStage('detail', f.code);
-        showNotice(`정답 나라는 <b>${escapeHtml(f.short)}</b>예요. 이제 ${escapeHtml(f.short)} 안에서 정답 지역을 찾아보세요.`);
+        showNotice(`정답 나라는 <b>${escapeHtml(f.short)}</b>. 이제 이 안에서 지역을 찾아요.`);
       } else {
         save(); renderAll();
       }
     } catch (e) {
       showError(e.message);
     } finally {
-      pending = false; goBtn.textContent = '여기다!';
+      pending = false; goBtn.textContent = '요기쯤!';
       if (selected >= 0 && layer.feats[selected]) select(selected);
     }
   }
@@ -863,21 +935,17 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     let html = '';
     if (layer.key === 'detail') {
       const cg = guessesOf('country');
-      html += `<div class="summary"><span>1단계 · <b>${escapeHtml(countryNames.get(state.country) || '')}</b> ${cg.length}번 만에 찾음</span><span class="emo">${cg.map(emoOf).join('')}</span></div>`;
+      // 나라를 찾고 넘어왔으면 몇 번 만에 찾았는지, 나라 단계에서 포기했으면 못 찾았다고
+      const found = state.country && cg.some(g => g.code === state.country);
+      const what = found
+        ? `<b>${escapeHtml(countryNames.get(state.country) || '')}</b> ${cg.length}번 만에 찾음`
+        : `나라 못 찾음${cg.length ? ` (${cg.length}번 시도)` : ''}`;
+      html += `<div class="summary"><span>1단계 · ${what}</span><span class="marks">${marksOf(cg)}</span></div>`;
     }
     if (notice && layer.key === 'detail' && !gs.length) html += `<p class="notice">${notice}</p>`;
+    // 거리 범례는 기록이 있든 없든 목록 위에 늘 보인다
+    html += `<div class="legend">${tiersByStage[layer.key].map(t => `<span><i class="dot" style="background:var(--${t.key})"></i>${t.name} ${t.max < Infinity ? '~' + t.max.toLocaleString('ko-KR') + 'km' : ''}</span>`).join('')}</div>`;
     if (!gs.length) {
-      const tiers = tiersByStage[layer.key];
-      html += `<div class="empty">
-        <b>이렇게 찾아요</b>
-        <ol>
-          <li>지도를 눌러 ${unit}${josa(unit, '을', '를')} 고르고 <b>여기다!</b>를 누르세요. 더블클릭하면 바로 추측해요.</li>
-          <li>고른 ${unit}의 중심에서 정답 ${unit}의 중심까지 거리(km)를 알려 줘요. 방향은 알려 주지 않아요.</li>
-          ${modeKey === 'world' && layer.key === 'country' ? '<li>정답 나라를 맞히면 그 나라 지도로 넘어가요. 거기서 정답 지역을 찾으면 끝이에요.</li>' : '<li>거리가 지도에서 얼마쯤인지 직접 가늠해서 좁혀 보세요.</li>'}
-        </ol>
-        <div class="legend">${tiers.map(t => `<span><i class="dot" style="background:var(--${t.key})"></i>${t.name} ${t.max < Infinity ? '~' + t.max.toLocaleString('ko-KR') + 'km' : ''}</span>`).join('')}</div>
-        <p style="margin:12px 0 0">문제는 매일 자정(한국 시간)에 바뀌어요. 동네와 세계는 정답이 따로예요.</p>
-      </div>`;
       listEl.innerHTML = html;
       return;
     }
@@ -905,17 +973,25 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 
   // ---------- 결과 ----------
   const resultBox = document.getElementById('resultBox');
+  // 화면용 기록 칸 (정답은 진한 칸)
+  const marksOf = gs => gs.map(g => g.km === 0 ? '<i class="hit"></i>' : `<i style="background:var(--${tierOf(g.km, g.stage).key})"></i>`).join('');
+  function marksLine() {
+    if (modeKey !== 'world') return `<div class="marks">${marksOf(state.guesses)}</div>`;
+    const b = guessesOf('detail');
+    return `<div class="marks-rows"><div class="marks"><span class="to">나라</span>${marksOf(guessesOf('country'))}</div>${b.length ? `<div class="marks"><span class="to">지역</span>${marksOf(b)}</div>` : ''}</div>`;
+  }
+  // 공유 글: 세계 모드는 나라·지역을 줄로 나눈다. 주소는 https 를 붙여야 메신저에서 눌러진다
   function emoLine() {
     if (modeKey !== 'world') return state.guesses.map(emoOf).join('');
     const a = guessesOf('country').map(emoOf).join('');
     const b = guessesOf('detail').map(emoOf).join('');
-    return b ? `${a} ➜ ${b}` : a;
+    return b ? `나라 ${a}\n지역 ${b}` : `나라 ${a}`;
   }
   function shareText() {
     const n = state.guesses.length;
-    let head = state.status === 'won' ? `${n}번 만에 찾음` : `포기 (${n}번 시도)`;
-    if (modeKey === 'world') head += ` (나라 ${guessesOf('country').length} + 지역 ${guessesOf('detail').length})`;
-    return `요기쯤 ${MODE.label} #${puzzle.number} ${head}\n${emoLine()}`;
+    const head = state.status === 'won' ? `${n}번 만에 찾음` : `포기 (${n}번 시도)`;
+    const url = modeKey === 'world' ? 'https://yogijjeum.com/world' : 'https://yogijjeum.com';
+    return `요기쯤 ${MODE.label} #${puzzle.number} ${head}\n${emoLine()}\n${url}`;
   }
   function renderResult() {
     const p = document.getElementById('picker');
@@ -927,12 +1003,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     resultBox.hidden = false;
     resultBox.innerHTML = `<div class="result">
       <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
-      <p><b class="ans"></b></p>
-      <div class="emo"></div>
+      <p class="ans"></p>
+      ${marksLine()}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
     </div>`;
     resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
-    resultBox.querySelector('.emo').textContent = emoLine() || '—';
     const btn = resultBox.querySelector('#share');
     btn.onclick = async () => {
       const txt = shareText();
@@ -958,11 +1033,17 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
 
   // ---------- 포기 ----------
   const giveBtn = document.getElementById('giveup');
-  let giveArmed = false;
+  // 포기하기 → 확인 창. '포기하기'를 골랐을 때만 정답을 연다
+  const giveDialog = document.getElementById('giveupDialog');
   giveBtn.onclick = () => {
     if (state.status !== 'play') return;
-    if (!giveArmed) { giveArmed = true; giveBtn.textContent = '정말 포기할까요? 한 번 더 누르기'; setTimeout(() => { giveArmed = false; renderFoot(); }, 4000); return; }
-    giveArmed = false; giveBtn.disabled = true; showError('');
+    giveDialog.returnValue = '';
+    giveDialog.showModal();
+  };
+  giveDialog.addEventListener('click', e => { if (e.target === giveDialog) giveDialog.close('cancel'); }); // 바깥을 누르면 닫기
+  giveDialog.addEventListener('close', () => {
+    if (giveDialog.returnValue !== 'giveup' || state.status !== 'play') return;
+    giveBtn.disabled = true; showError('');
     api(apiPath('/give-up'), {})
       .then(async res => {
         state.status = 'gave'; state.answerCode = res.code;
@@ -973,8 +1054,8 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
       })
       .catch(e => { showError(e.message); renderFoot(); })
       .finally(() => { giveBtn.disabled = false; });
-  };
-  const renderFoot = () => { giveBtn.hidden = state.status !== 'play'; giveBtn.textContent = '포기하기'; };
+  });
+  const renderFoot = () => { giveBtn.hidden = state.status !== 'play'; };
 
   // 게임이 끝났으면 정답이 보이는 지도로 (세계 모드는 정답 나라의 세부 지도)
   async function showAnswerStage() {
@@ -1045,7 +1126,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0
     if (modeKey === 'dong') {
       await showStage('dong');
     } else {
-      const [countries, src] = await Promise.all([loadJson(STAGES.country.topo), loadJson('data/world/sources.json').catch(() => ({}))]);
+      const [countries, src] = await Promise.all([loadJson(STAGES.country.topo), loadJson('/data/world/sources.json').catch(() => ({}))]);
       sources = src;
       countryNames = new Map(topojson.feature(countries, countries.objects.region).features.map(f => [f.properties.code, f.properties.name]));
       if (state.status !== 'play' && state.answerCode) await showAnswerStage();

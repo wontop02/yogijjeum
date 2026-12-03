@@ -1,0 +1,3 @@
+# Cloudflare Pages: 세계 모드 주소(/world)도 같은 페이지를 보여 준다 (주소는 그대로)
+/world   /index.html   200
+/world/  /index.html   200
