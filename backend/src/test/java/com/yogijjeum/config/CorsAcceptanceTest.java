@@ -71,4 +71,35 @@ class CorsAcceptanceTest {
             preflight("https://evil.yogijjeum.com").statusCode(403);
         }
     }
+
+    // backend/fly.toml 의 CORS_ALLOWED_ORIGINS 와 같은 값 (docs/decisions/011)
+    @Nested
+    @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+            properties = "yogijjeum.cors.allowed-origins=https://yogijjeum.com,https://www.yogijjeum.com,"
+                    + "https://yogijjeum.pages.dev,https://*.yogijjeum.pages.dev")
+    class 운영_PR_미리보기 {
+
+        @Value("${local.server.port}")
+        int port;
+
+        @BeforeEach
+        void setUp() {
+            RestAssured.port = port;
+        }
+
+        @Test
+        void PR_미리보기_주소를_허락한다() {
+            preflight("https://feat-mobile-sheet.yogijjeum.pages.dev").statusCode(200)
+                    .header("Access-Control-Allow-Origin", equalTo("https://feat-mobile-sheet.yogijjeum.pages.dev"));
+            preflight("https://45de9059.yogijjeum.pages.dev").statusCode(200);
+        }
+
+        @Test
+        void 비슷하게_생긴_다른_주소는_막는다() {
+            preflight("https://evilyogijjeum.pages.dev").statusCode(403);
+            preflight("https://yogijjeum.pages.dev.evil.com").statusCode(403);
+            preflight("https://other.pages.dev").statusCode(403);
+            preflight("http://feat.yogijjeum.pages.dev").statusCode(403);
+        }
+    }
 }
