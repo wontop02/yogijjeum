@@ -322,6 +322,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
       persistence: 'localStorage',        // 쿠키 대신 브라우저 저장소에 익명 ID를 둔다
       autocapture: false,                 // 클릭을 전부 모으지 않고, 아래에서 정한 이벤트만 보낸다
       capture_pageview: true,
+      capture_exceptions: true,           // 처리 못 한 자바스크립트 에러를 PostHog 에러 추적으로 모은다
     });
   }
   const track = (event, props = {}) => { if (analyticsOn) window.posthog.capture(event, props); };

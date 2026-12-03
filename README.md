@@ -77,6 +77,7 @@ PostHog **요기쯤 조직 > Default project** (US Cloud)에 쌓는다. 키는 `
 | `feedback_opened` | 의견 보내기 창이 열렸을 때 | `status`, `guesses` |
 | `credits_opened` | 전체 출처 창을 열었을 때 | |
 | `load_failed` | 게임을 불러오지 못했을 때 | `message` |
+| `$exception` | 처리 못 한 자바스크립트 에러가 났을 때 (PostHog 에러 추적, `capture_exceptions`) | 에러 종류, 메시지, 스택 |
 | `survey sent` | 의견 보내기를 했을 때 (PostHog 설문 '요기쯤 의견함') | 종류, 내용, `mode`, `puzzle`, `stage`, `guesses` |
 
 - 대시보드: PostHog **요기쯤 한눈에 보기** (방문자, 모드별 플레이, 완주 퍼널, 문제별 평균 추측 수, 세계 모드 단계별 추측 수, 공유율, 리텐션, 불러오기 실패, 의견함)
