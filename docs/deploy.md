@@ -35,7 +35,9 @@ fly certs add api.yogijjeum.com        # 안내되는 DNS 레코드를 Cloudflar
 
 ### 자동 배포 (GitHub Actions)
 
-`main`에 `backend/**`가 바뀐 채로 머지되면 `.github/workflows/deploy-backend.yml`이 테스트(`./gradlew test`) 후 `flyctl deploy --remote-only --ha=false`로 배포한다. Actions 탭에서 `Deploy backend` → Run workflow로 손으로 돌릴 수도 있다.
+PR에 `backend/**`나 워크플로가 바뀌면 `.github/workflows/ci.yml`이 백엔드 테스트(`./gradlew test`)를 돌린다.
+
+`main`에 `backend/**`가 바뀐 채로 머지되면 `.github/workflows/deploy-backend.yml`이 같은 테스트(`ci.yml`)를 다시 돌린 뒤 `flyctl deploy --remote-only --ha=false`로 배포한다. Actions 탭에서 `Deploy backend` → Run workflow로 손으로 돌릴 수도 있다.
 
 처음 한 번 배포 토큰을 저장소 비밀값으로 등록한다 (토큰이 화면에 안 보이게 바로 넘긴다, 1년짜리):
 
