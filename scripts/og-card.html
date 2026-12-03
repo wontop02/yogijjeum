@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  공유 카드(frontend/og.png, 1200×630) 만드는 페이지. scripts/og-card.sh 로 PNG 를 만든다.
+  지금 쓰는 모양은 #blocks+type+nolegend: 시·군을 이웃끼리 묶어 단순하게 깎은 지도에
+  예시 정답(괴산군)에서 멀수록 차가운 범례 색을 칠하고, 왼쪽 흰 판에 로고와 문구를 둔다.
+  다른 모양(지난 시안): #map, #zoom, #solo, #blocks-all, 덧붙이는 것 +km, +suit, -dark
+-->
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+:root {
+  --sea: #e8ecee; --land: #ffffff; --border: #d5dade; --coast: #9aa3a9; --land-line: #ffffff; --ink: #141414; --muted: #5d6368; --chip: #ffffff;
+  --hot: #d7301f; --warm: #ee8a26; --mild: #e3bd37; --cool: #5f8fc4; --cold: #aab7c0;
+}
+.dark {
+  --sea: #101213; --land: #23272a; --border: #33383b; --coast: #50585e; --land-line: #101213; --ink: #eceeef; --muted: #9aa1a6; --chip: #1d2023;
+  --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
+}
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body { background: var(--sea); color: var(--ink); font-family: "Pretendard Variable", Pretendard, sans-serif; position: relative; letter-spacing: -0.02em; }
+svg.map { position: absolute; inset: 0; }
+.text { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.panel { background: var(--chip); border-radius: 28px; padding: 52px 56px; box-shadow: 0 10px 40px rgba(0,0,0,.12); top: 72px; bottom: 72px; left: 64px; }
+.title { display: flex; align-items: center; gap: 24px; }
+.title svg { width: 104px; height: 104px; flex: none; }
+.title b { font-weight: 800; font-size: 112px; letter-spacing: -0.05em; line-height: 1; }
+.sub { font-weight: 700; font-size: 42px; margin-top: 40px; }
+.desc { font-weight: 500; font-size: 27px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+.legend { display: flex; gap: 8px; margin-top: 40px; flex-wrap: nowrap; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 600; background: var(--chip); padding: 6px 12px 6px 10px; border-radius: 99px; white-space: nowrap; }
+.panel .legend span { background: transparent; padding-left: 0; padding-right: 10px; }
+.legend i { width: 16px; height: 16px; border-radius: 5px; }
+body.solo .text { left: 0; right: 0; align-items: center; text-align: center; }
+body.solo .title svg { width: 150px; height: 150px; }
+body.solo .title b { font-size: 150px; }
+body:not(.type) .br { display: none; }
+.url { margin-top: 28px; font-size: 24px; font-weight: 600; color: var(--muted); }
+/* 글자 다듬은 판 (+type): 이름은 작게, 질문을 크게. +suit 를 더하면 SUIT 글꼴 */
+body.type .panel { top: 50%; bottom: auto; transform: translateY(-50%); padding: 52px 60px 50px; border-radius: 26px;
+  box-shadow: 0 1px 0 rgba(20,30,40,.04), 0 24px 60px rgba(20,30,40,.12); }
+body.type .title { gap: 16px; }
+body.type .title svg { width: 60px; height: 60px; }
+body.type .title b { font-size: 58px; font-weight: 800; letter-spacing: -0.045em; }
+body.type .sub { font-size: 44px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.16; margin-top: 38px; }
+body.type .desc { font-size: 23px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.6; margin-top: 20px; }
+body.type .legend { gap: 18px; margin-top: 34px; }
+body.type .legend span { font-size: 17px; font-weight: 600; gap: 7px; padding: 0; color: var(--muted); }
+body.type .legend i { width: 12px; height: 12px; border-radius: 3px; }
+body.type .url { font-size: 19px; font-weight: 700; letter-spacing: 0; margin-top: 12px; color: var(--ink); opacity: .5; }
+/* +km: 범례에 거리(km)를 붙여 "요기쯤!"이 정답이 아니라 5km 안이라는 걸 보이게. +nolegend: 범례 없앰 */
+body.type.km .legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 22px; }
+body.type .legend em { font-style: normal; font-weight: 500; opacity: .75; }
+body:not(.km) .legend em { display: none; }
+body.nolegend .legend { display: none; }
+body.nolegend .url { margin-top: 30px; }
+body.suit { font-family: "SUIT Variable", SUIT, "Pretendard Variable", sans-serif; }
+body.suit .sub, body.suit .title b { font-weight: 800; }
+</style></head>
+<body>
+<svg class="map" width="1200" height="630"></svg>
+<div class="text">
+  <div class="title">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="t"><rect width="64" height="64" rx="15"/></clipPath>
+      <g clip-path="url(#t)" stroke="var(--land-line)" stroke-width="2.6" stroke-linejoin="round">
+        <polygon fill="var(--mild)" points="0,0 22,0 20,18 12,36 0,30"/><polygon fill="var(--cool)" points="22,0 44,0 40,14 20,18"/>
+        <polygon fill="var(--cold)" points="44,0 64,0 64,28 54,26 40,14"/><polygon fill="var(--mild)" points="20,18 40,14 54,26 46,40 30,32 12,36"/>
+        <polygon fill="var(--hot)" points="0,30 12,36 24,50 16,64 0,64"/><polygon fill="var(--warm)" points="12,36 30,32 46,40 40,56 24,50"/>
+        <polygon fill="var(--cool)" points="54,26 64,28 64,64 52,64 40,56 46,40"/><polygon fill="var(--warm)" points="24,50 40,56 52,64 16,64"/></g></svg>
+    <b>요기쯤</b>
+  </div>
+  <div class="sub">거리만 보고 찾는 <br class="br">오늘의 동네</div>
+  <div class="desc">고를 때마다 정답까지 몇 km인지만 알려 줘요.</div>
+  <div class="legend">
+    <span><i style="background:var(--hot)"></i>요기쯤! <em>~5km</em></span><span><i style="background:var(--warm)"></i>요근처 <em>~20km</em></span><span><i style="background:var(--mild)"></i>조기쯤 <em>~60km</em></span><span><i style="background:var(--cool)"></i>저기쯤 <em>~150km</em></span><span><i style="background:var(--cold)"></i>저멀리 <em>150km~</em></span>
+  </div>
+  <div class="url">yogijjeum.com</div>
+</div>
+<script>
+const [look, ...extra] = (location.hash.slice(1) || 'map').split('+');
+extra.forEach(c => document.body.classList.add(c));
+if (look.endsWith('-dark')) document.body.classList.add('dark');
+const mode = look.replace('-dark', '');
+const css = n => getComputedStyle(document.body).getPropertyValue('--' + n).trim();
+(async () => {
+  if (mode === 'solo') { document.body.classList.add('solo'); document.body.dataset.ready = '1'; return; }
+  const topo = await (await fetch('../frontend/data/dong.topo.json')).json();
+  const fc = topojson.feature(topo, topo.objects.dong);
+  const byName = n => fc.features.find(f => f.properties.adm_nm === n);
+  const answer = byName('충청북도 괴산군 괴산읍');
+  const c = d3.geoCentroid(answer);
+  // 예시 기록: 멀리서 시작해 정답으로 좁혀 가는 한 판
+  const guesses = ['전라남도 해남군 해남읍', '강원특별자치도 강릉시 주문진읍', '경상북도 문경시 가은읍', '충청북도 음성군 음성읍', '충청북도 괴산군 감물면', '충청북도 괴산군 괴산읍']
+    .map(byName).filter(Boolean);
+  const tiers = [[5, 'hot'], [20, 'warm'], [60, 'mild'], [150, 'cool'], [Infinity, 'cold']];
+  const colorOf = f => { const km = d3.geoDistance(c, d3.geoCentroid(f)) * 6371; return css(tiers.find(([m]) => km < m)[1]); };
+
+  if (mode.startsWith('blocks')) {
+    // 실제 동 경계 대신, 시·군·구로 합치고 모서리를 단순하게 깎은 "로고 같은" 지도
+    const simple = topojson.simplify(topojson.presimplify(topo), +(new URLSearchParams(location.search).get('s') || 0.004));
+    const groups = [...d3.group(simple.objects.dong.geometries, g => g.properties.sidonm + ' ' + g.properties.sggnm)];
+    // 시·군·구를 이웃끼리 더 묶는다: 작은 것부터, 넓이가 목표에 찰 때까지 이웃을 붙인다. 정답 군은 혼자 둔다
+    const sggGeo = groups.map(([, gs]) => topojson.mergeArcs(simple, gs));
+    const nb = topojson.neighbors(sggGeo);
+    const area = groups.map(([, gs]) => d3.geoArea(topojson.merge(simple, gs)));
+    const target = d3.median(area) * +(new URLSearchParams(location.search).get('m') || 2.6);
+    const ansIdx = groups.findIndex(([k]) => k.includes('괴산군'));
+    const owner = new Array(groups.length).fill(-1);
+    owner[ansIdx] = ansIdx;
+    for (const i of d3.range(groups.length).sort((a, b) => area[a] - area[b])) {
+      if (owner[i] !== -1) continue;
+      owner[i] = i; let sum = area[i]; const members = [i];
+      while (sum < target) {
+        const cand = members.flatMap(m => nb[m]).filter(j => owner[j] === -1).sort((a, b) => area[a] - area[b])[0];
+        if (cand === undefined) break;
+        owner[cand] = i; members.push(cand); sum += area[cand];
+      }
+    }
+    const regions = [...d3.group(d3.range(groups.length), i => owner[i])].map(([o, ms]) => ({
+      type: 'Feature', properties: { name: groups[o][0] }, geometry: topojson.merge(simple, ms.flatMap(m => groups[m][1])) }));
+    const ans = regions.find(r => r.properties.name === groups[ansIdx][0]);
+    const ac = d3.geoCentroid(ans);
+    const rt = [[1, 'hot'], [45, 'warm'], [85, 'mild'], [140, 'cool'], [Infinity, 'cold']];
+    const km = r => r === ans ? 0 : d3.geoDistance(ac, d3.geoCentroid(r)) * 6371;
+    const hash = s => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const colored = r => mode === 'blocks-all' || r === ans || hash(r.properties.name) % 5 < 2;
+    // 서울·인천 쪽 잔 조각이 덜 보이게 정답보다 조금 동남쪽을 가운데로
+    const cx = ac[0] + 0.3, cy = ac[1] - 0.15;
+    const projection = d3.geoMercator().fitExtent([[520, -30], [1230, 660]],
+      { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[cx - 1.3, cy - 0.7], [cx + 1.3, cy + 0.7]] } });
+    const path = d3.geoPath(projection);
+    d3.select('svg.map').append('g').selectAll('path').data(regions).join('path')
+      .attr('d', path)
+      .attr('fill', r => colored(r) ? css(rt.find(([m]) => km(r) < m)[1]) : css('land'))
+      .attr('stroke', css('sea')).attr('stroke-width', 4).attr('stroke-linejoin', 'round');
+    document.querySelector('.text').classList.add('panel');
+    document.body.dataset.ready = '1';
+    return;
+  }
+
+  const projection = d3.geoMercator();
+  if (mode === 'zoom') {
+    const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[c[0] - 0.75, c[1] - 0.4], [c[0] + 0.75, c[1] + 0.4]] } };
+    projection.fitExtent([[560, 0], [1200, 630]], box);
+    document.querySelector('.text').classList.add('panel');
+  } else {
+    projection.fitExtent([[650, 30], [1160, 600]], fc);
+  }
+  const path = d3.geoPath(projection);
+  const svg = d3.select('svg.map');
+  const zoom = mode === 'zoom';
+  svg.append('g').selectAll('path').data(fc.features).join('path')
+    .attr('d', path).attr('fill', css('land')).attr('stroke', css('border')).attr('stroke-width', zoom ? 1 : 0.3);
+  svg.append('path').attr('d', path(topojson.mesh(topo, topo.objects.dong, (a, b) => a === b)))
+    .attr('fill', 'none').attr('stroke', css('coast')).attr('stroke-width', zoom ? 1.4 : 0.7);
+  svg.append('g').selectAll('path').data(guesses).join('path')
+    .attr('d', path).attr('fill', colorOf).attr('stroke', css('land')).attr('stroke-width', zoom ? 1.5 : 0.5);
+  if (!zoom) {
+    // 전국 지도에선 동이 작아 색이 잘 안 보이니 기록 자리에 같은 색 점을 덧그린다
+    svg.append('g').selectAll('circle').data(guesses).join('circle')
+      .attr('cx', f => projection(d3.geoCentroid(f))[0]).attr('cy', f => projection(d3.geoCentroid(f))[1])
+      .attr('r', 7).attr('fill', colorOf).attr('stroke', css('land')).attr('stroke-width', 2);
+  }
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
