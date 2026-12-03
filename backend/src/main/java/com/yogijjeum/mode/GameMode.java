@@ -13,8 +13,8 @@ import java.util.Arrays;
  */
 public enum GameMode {
 
-    DONG("dong", LocalDate.of(2026, 12, 2)),
-    WORLD("world", LocalDate.of(2026, 12, 2));
+    DONG("dong", LocalDate.of(2026, 12, 3)),
+    WORLD("world", LocalDate.of(2026, 12, 3));
 
     private final String path;
     private final LocalDate firstDay;

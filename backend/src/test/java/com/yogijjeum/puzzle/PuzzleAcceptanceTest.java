@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Primary;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PuzzleAcceptanceTest {
 
-    // 2026-12-02 한국 시간 낮 = 두 모드 모두 1번 문제
+    // 2026-12-03 한국 시간 낮 = 두 모드 모두 1번 문제
     private static final String DONG_ANSWER = "4159755000";                    // 경기도 화성시동탄구 동탄5동
     private static final String WORLD_ANSWER = "TWN:52511910B50474008293669";  // 대만 Taoyuan Bade District
     private static final String WORLD_OTHER_IN_TWN = "TWN:52511910B10215199478646"; // 대만 Fuxing District
@@ -31,7 +31,7 @@ class PuzzleAcceptanceTest {
         @Bean
         @Primary
         Clock fixedClock() {
-            return Clock.fixed(Instant.parse("2026-12-02T03:00:00Z"), ZoneOffset.UTC);
+            return Clock.fixed(Instant.parse("2026-12-03T03:00:00Z"), ZoneOffset.UTC);
         }
     }
 
@@ -58,7 +58,7 @@ class PuzzleAcceptanceTest {
                 .then().statusCode(200)
                 .body("mode", equalTo("dong"))
                 .body("number", equalTo(1))
-                .body("date", equalTo("2026-12-02"))
+                .body("date", equalTo("2026-12-03"))
                 .body("regionCount", equalTo(3559))
                 .body("answer", nullValue());
     }

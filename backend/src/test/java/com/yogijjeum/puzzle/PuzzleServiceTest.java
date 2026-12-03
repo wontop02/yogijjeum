@@ -23,7 +23,7 @@ class PuzzleServiceTest {
 
     @Test
     void 오늘_문제는_하루에_한_번만_DB에서_읽는다() {
-        AtomicReference<Instant> now = new AtomicReference<>(Instant.parse("2026-12-02T03:00:00Z"));
+        AtomicReference<Instant> now = new AtomicReference<>(Instant.parse("2026-12-03T03:00:00Z"));
         Clock clock = new Clock() {
             public ZoneOffset getZone() { return ZoneOffset.UTC; }
             public Clock withZone(java.time.ZoneId zone) { return Clock.fixed(now.get(), zone); }
@@ -37,10 +37,10 @@ class PuzzleServiceTest {
         service.today(GameMode.DONG);
         service.guess(GameMode.DONG, "1111051500");
         service.giveUp(GameMode.DONG);
-        verify(repository, times(1)).findByModeAndPuzzleDate(GameMode.DONG, LocalDate.of(2026, 12, 2));
-
-        now.set(Instant.parse("2026-12-02T15:00:00Z")); // 한국 시간 다음날 0시
-        service.today(GameMode.DONG);
         verify(repository, times(1)).findByModeAndPuzzleDate(GameMode.DONG, LocalDate.of(2026, 12, 3));
+
+        now.set(Instant.parse("2026-12-03T15:00:00Z")); // 한국 시간 다음날 0시
+        service.today(GameMode.DONG);
+        verify(repository, times(1)).findByModeAndPuzzleDate(GameMode.DONG, LocalDate.of(2026, 12, 4));
     }
 }
