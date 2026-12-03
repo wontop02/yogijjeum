@@ -21,17 +21,17 @@ import org.springframework.context.annotation.Primary;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PuzzleAcceptanceTest {
 
-    // 2026-12-02 한국 시간 낮 = 두 모드 모두 1번 문제
-    private static final String DONG_ANSWER = "4159755000";                    // 경기도 화성시동탄구 동탄5동
-    private static final String WORLD_ANSWER = "TWN:52511910B50474008293669";  // 대만 Taoyuan Bade District
-    private static final String WORLD_OTHER_IN_TWN = "TWN:52511910B10215199478646"; // 대만 Fuxing District
+    // 2026-12-03 한국 시간 낮 = 두 모드 모두 1번 문제
+    private static final String DONG_ANSWER = "1219032000";                    // 전남광주통합특별시 광양시 옥룡면
+    private static final String WORLD_ANSWER = "MEX:50627088B28469606214618";  // 멕시코 Hidalgo Huichapan
+    private static final String WORLD_OTHER_IN_MEX = "MEX:50627088B28473489349448"; // 멕시코 Hidalgo Atlapexco
 
     @TestConfiguration
     static class FixedClock {
         @Bean
         @Primary
         Clock fixedClock() {
-            return Clock.fixed(Instant.parse("2026-12-02T03:00:00Z"), ZoneOffset.UTC);
+            return Clock.fixed(Instant.parse("2026-12-03T03:00:00Z"), ZoneOffset.UTC);
         }
     }
 
@@ -58,7 +58,7 @@ class PuzzleAcceptanceTest {
                 .then().statusCode(200)
                 .body("mode", equalTo("dong"))
                 .body("number", equalTo(1))
-                .body("date", equalTo("2026-12-02"))
+                .body("date", equalTo("2026-12-03"))
                 .body("regionCount", equalTo(3559))
                 .body("answer", nullValue());
     }
@@ -67,7 +67,7 @@ class PuzzleAcceptanceTest {
     void 틀린_동을_고르면_거리만_알려준다() {
         guess("dong", "1111051500").statusCode(200) // 서울 종로구 청운효자동
                 .body("correct", equalTo(false))
-                .body("distanceKm", equalTo(43.865f))
+                .body("distanceKm", equalTo(287.146f))
                 .body("countryCorrect", nullValue())
                 .body("answer", nullValue());
     }
@@ -116,12 +116,12 @@ class PuzzleAcceptanceTest {
         guess("world", "JPN").statusCode(200)
                 .body("correct", equalTo(false))
                 .body("countryCorrect", equalTo(false))
-                .body("distanceKm", equalTo(2201.023f));
+                .body("distanceKm", equalTo(10761.876f));
     }
 
     @Test
     void 정답_나라를_고르면_2단계로_넘어간다() {
-        guess("world", "TWN").statusCode(200)
+        guess("world", "MEX").statusCode(200)
                 .body("correct", equalTo(false))
                 .body("countryCorrect", equalTo(true))
                 .body("distanceKm", equalTo(0.0f));
@@ -129,17 +129,17 @@ class PuzzleAcceptanceTest {
 
     @Test
     void 정답_나라_안의_틀린_지역을_고르면_거리를_알려준다() {
-        guess("world", WORLD_OTHER_IN_TWN).statusCode(200)
+        guess("world", WORLD_OTHER_IN_MEX).statusCode(200)
                 .body("correct", equalTo(false))
                 .body("countryCorrect", nullValue())
-                .body("distanceKm", equalTo(25.972f));
+                .body("distanceKm", equalTo(154.595f));
     }
 
     @Test
     void 정답_지역을_고르면_정답을_알려준다() {
         guess("world", WORLD_ANSWER).statusCode(200)
                 .body("correct", equalTo(true))
-                .body("answer.fullName", equalTo("Bade District, Taoyuan, 대만"));
+                .body("answer.fullName", equalTo("Huichapan, Hidalgo, 멕시코"));
     }
 
     @Test

@@ -11,13 +11,13 @@ import org.junit.jupiter.api.Test;
 class AnswerPickerTest {
 
     @Test
-    void 동네_모드_첫날_정답은_프로토타입과_같은_동이다() {
+    void 동네_모드_첫날_정답은_광양시_옥룡면이다() {
         Regions dong = Regions.load("regions/dong.csv");
 
         int index = AnswerPicker.pick(0, dong.size(), AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET);
 
-        assertThat(index).isEqualTo(2011);
-        assertThat(dong.get(index).code()).isEqualTo("4159755000");
+        assertThat(index).isEqualTo(523);
+        assertThat(dong.get(index).code()).isEqualTo("1219032000");
     }
 
     @Test
@@ -57,10 +57,10 @@ class AnswerPickerTest {
     }
 
     @Test
-    void 세계_모드_첫날은_네번째_나라에서_고른다() {
+    void 세계_모드_첫날은_열두번째_나라에서_고른다() {
         int[] pick = AnswerPicker.pickWorld(0, 20, i -> 368);
 
-        assertThat(pick).containsExactly(3, 2011 % 368);
+        assertThat(pick).containsExactly(11, 523 % 368);
     }
 
     @Test
