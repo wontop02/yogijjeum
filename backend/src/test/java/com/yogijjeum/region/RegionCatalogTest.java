@@ -42,6 +42,19 @@ class RegionCatalogTest {
     }
 
     @Test
+    void 세부_지역_이름에_깨진_글자가_없다() {
+        for (String iso : catalog.worldAnswerCountries()) {
+            Regions detail = catalog.worldDetail(iso).orElseThrow();
+            for (int i = 0; i < detail.size(); i++) {
+                Region region = detail.get(i);
+                assertThat(region.name() + " " + region.areaName()).as(region.code())
+                        .doesNotContain("?", "\uFFFD")
+                        .doesNotContainPattern("[\u00C2-\u00F4][\u0080-\u00BF]"); // "TorsÃ¥ker" 같은 인코딩 꼬임
+            }
+        }
+    }
+
+    @Test
     void 정답_나라가_아니면_세부_지역이_없다() {
         assertThat(catalog.worldDetail("VAT")).isEmpty(); // 바티칸
     }
