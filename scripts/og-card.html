@@ -73,6 +73,29 @@ const css = n => getComputedStyle(document.body).getPropertyValue('--' + n).trim
   const tiers = [[5, 'hot'], [20, 'warm'], [60, 'mild'], [150, 'cool'], [Infinity, 'cold']];
   const colorOf = f => { const km = d3.geoDistance(c, d3.geoCentroid(f)) * 6371; return css(tiers.find(([m]) => km < m)[1]); };
 
+  if (mode.startsWith('blocks')) {
+    // 실제 동 경계 대신, 시·군·구로 합치고 모서리를 단순하게 깎은 "로고 같은" 지도
+    const simple = topojson.simplify(topojson.presimplify(topo), +(new URLSearchParams(location.search).get('s') || 0.004));
+    const groups = d3.group(simple.objects.dong.geometries, g => g.properties.sidonm + ' ' + g.properties.sggnm);
+    const regions = [...groups].map(([name, gs]) => ({ type: 'Feature', properties: { name }, geometry: topojson.merge(simple, gs) }));
+    const ans = regions.find(r => r.properties.name.includes('괴산군'));
+    const ac = d3.geoCentroid(ans);
+    const rt = [[1, 'hot'], [35, 'warm'], [70, 'mild'], [120, 'cool'], [Infinity, 'cold']];
+    const km = r => r === ans ? 0 : d3.geoDistance(ac, d3.geoCentroid(r)) * 6371;
+    const hash = s => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const colored = r => mode === 'blocks-all' || r === ans || hash(r.properties.name) % 5 < 3;
+    const projection = d3.geoMercator().fitExtent([[520, -30], [1230, 660]],
+      { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[ac[0] - 1.3, ac[1] - 0.7], [ac[0] + 1.3, ac[1] + 0.7]] } });
+    const path = d3.geoPath(projection);
+    d3.select('svg.map').append('g').selectAll('path').data(regions).join('path')
+      .attr('d', path)
+      .attr('fill', r => colored(r) ? css(rt.find(([m]) => km(r) < m)[1]) : css('land'))
+      .attr('stroke', css('sea')).attr('stroke-width', 4).attr('stroke-linejoin', 'round');
+    document.querySelector('.text').classList.add('panel');
+    document.body.dataset.ready = '1';
+    return;
+  }
+
   const projection = d3.geoMercator();
   if (mode === 'zoom') {
     const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[c[0] - 0.75, c[1] - 0.4], [c[0] + 0.75, c[1] + 0.4]] } };
