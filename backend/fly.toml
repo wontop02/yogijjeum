@@ -30,3 +30,4 @@ primary_region = "nrt"   # 도쿄 (서울 지역이 없어서 가장 가까운 �
   memory = "512mb"
 
 # DB 접속 정보는 비밀값으로 넣는다 (fly secrets set DB_URL=... DB_USERNAME=... DB_PASSWORD=...)
+# 에러 추적 Sentry 도 비밀값: fly secrets set SENTRY_DSN=... (docs/deploy.md)

@@ -51,6 +51,31 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 - 상태 확인: `https://api.yogijjeum.com/actuator/health`
 - CORS 허용 주소는 `fly.toml`의 `CORS_ALLOWED_ORIGINS`
 
+### 에러 추적 (Sentry)
+
+백엔드에서 처리하지 못한 에러(500)를 Sentry에 모아 두고 메일로 알림을 받는다. Fly 로그는 최근 것만 남아서 지나간 에러를 다시 볼 수 없기 때문이다.
+
+- `prod` 프로필에서 `SENTRY_DSN`이 있을 때만 켜진다. 없으면 Sentry만 꺼지고 서버는 그대로 뜬다 (로컬·테스트는 늘 꺼짐).
+- 일부러 내는 400(`BadRequestException` 등)은 보내지 않는다.
+- 개인정보는 보내지 않는다: 요청 헤더·쿠키·본문·IP를 지우고 주소와 요청 방식만 보낸다 (`SentryConfig`).
+- 성능 추적은 쓰지 않는다 (무료 사용량 절약).
+
+처음 한 번 설정:
+
+1. https://sentry.io 가입 (무료 Developer 플랜이면 충분)
+2. Projects → Create Project → 플랫폼 **Spring Boot** → 이름 `yogijjeum-api`
+3. 프로젝트 Settings → Client Keys (DSN) → DSN 복사
+4. **자기 터미널에서** 비밀값으로 등록한다 (DSN을 채팅·저장소에 붙여 넣지 않는다):
+
+   ```bash
+   cd backend
+   fly secrets set SENTRY_DSN='복사한 DSN'
+   ```
+
+   비밀값을 넣으면 Fly가 서버를 다시 띄운다. 등록됐는지는 `fly secrets list`로 이름만 확인한다.
+5. (권장) 프로젝트 Settings → Security & Privacy에서 **Prevent Storing of IP Addresses** 켜기
+6. 알림: 프로젝트 Alerts에서 새 에러(issue)가 생기면 메일로 오게 한다 (기본 알림 규칙이 있으면 그대로 쓴다). 개인 Settings → Notifications에서 메일 수신이 켜져 있는지 확인.
+
 ## 4. 프론트 (Cloudflare Pages)
 
 1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → GitHub `wontop02/yogijjeum` 연결
