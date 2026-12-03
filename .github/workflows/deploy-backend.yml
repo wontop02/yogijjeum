@@ -1,0 +1,36 @@
+# main 에 백엔드가 바뀌어 들어오면 테스트 후 Fly.io(yogijjeum-api)에 배포한다.
+# 필요한 저장소 비밀값: FLY_API_TOKEN (fly tokens create deploy -a yogijjeum-api)
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+# 배포가 겹치지 않게 한 번에 하나씩. 진행 중인 배포는 끊지 않고 끝날 때까지 기다린다.
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: superfly/flyctl-actions/setup-flyctl@1.5
+      - run: flyctl deploy --remote-only --ha=false
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

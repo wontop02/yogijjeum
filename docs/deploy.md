@@ -33,6 +33,20 @@ fly deploy --ha=false              # 서버 1대만 (기본은 2대라 비용이
 fly certs add api.yogijjeum.com        # 안내되는 DNS 레코드를 Cloudflare DNS에 추가
 ```
 
+### 자동 배포 (GitHub Actions)
+
+PR에 `backend/**`나 워크플로가 바뀌면 `.github/workflows/ci.yml`이 백엔드 테스트(`./gradlew test`)를 돌린다.
+
+`main`에 `backend/**`가 바뀐 채로 머지되면 `.github/workflows/deploy-backend.yml`이 같은 테스트(`ci.yml`)를 다시 돌린 뒤 `flyctl deploy --remote-only --ha=false`로 배포한다. Actions 탭에서 `Deploy backend` → Run workflow로 손으로 돌릴 수도 있다.
+
+처음 한 번 배포 토큰을 저장소 비밀값으로 등록한다 (토큰이 화면에 안 보이게 바로 넘긴다, 1년짜리):
+
+```bash
+fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN -R wontop02/yogijjeum
+```
+
+토큰이 만료되면 같은 명령으로 다시 등록한다. 위의 `fly deploy --ha=false`는 첫 배포나 급할 때만 손으로 쓴다.
+
 - 서버는 항상 1대 켜 둔다(`min_machines_running = 1`). 매일 첫 접속이 느려지지 않게 하려고.
 - 상태 확인: `https://api.yogijjeum.com/actuator/health`
 - CORS 허용 주소는 `fly.toml`의 `CORS_ALLOWED_ORIGINS`

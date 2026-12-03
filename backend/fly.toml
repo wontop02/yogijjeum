@@ -1,4 +1,5 @@
-# Fly.io 설정. backend 폴더에서 `fly deploy`
+# Fly.io 설정. main 머지 때 GitHub Actions(.github/workflows/deploy-backend.yml)가 자동 배포한다.
+# 손으로 배포할 때는 backend 폴더에서 `fly deploy --ha=false`
 app = "yogijjeum-api"
 primary_region = "nrt"   # 도쿄 (서울 지역이 없어서 가장 가까운 곳)
 
