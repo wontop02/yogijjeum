@@ -31,7 +31,7 @@ class PuzzleServiceTest {
         };
         DailyPuzzleRepository repository = mock(DailyPuzzleRepository.class);
         when(repository.findByModeAndPuzzleDate(eq(GameMode.DONG), any()))
-                .thenAnswer(inv -> Optional.of(new DailyPuzzle(GameMode.DONG, inv.getArgument(1), 1, "4159755000")));
+                .thenAnswer(inv -> Optional.of(new DailyPuzzle(GameMode.DONG, inv.getArgument(1), 1, "1219032000")));
         PuzzleService service = new PuzzleService(new PuzzleCalendar(clock), catalog, repository);
 
         service.today(GameMode.DONG);

@@ -9,17 +9,17 @@ import java.util.function.IntUnaryOperator;
  */
 public final class AnswerPicker {
 
-    /** 동네 모드. 프로토타입과 같은 값이라 지금까지 나간 정답과 이어진다. */
+    /** 동네 모드. 2026-12-03 정식 시작 때 offset 을 바꿔 시험 기간(12-02~12-03) 정답과 겹치지 않게 했다. */
     public static final long DONG_STEP = 1297;
-    public static final long DONG_OFFSET = 2011;
+    public static final long DONG_OFFSET = 523;
 
     /** 세계 모드 1단계: 정답 나라를 고를 때. 나라 수와 서로소가 아니면 서로소가 될 때까지 늘려 쓴다. */
     public static final long COUNTRY_STEP = 7;
-    public static final long COUNTRY_OFFSET = 3;
+    public static final long COUNTRY_OFFSET = 11;
 
     /** 세계 모드 2단계: 그 나라 안에서 세부 지역을 고를 때. 마찬가지로 서로소가 되게 맞춘다. */
     public static final long DETAIL_STEP = 1297;
-    public static final long DETAIL_OFFSET = 2011;
+    public static final long DETAIL_OFFSET = 523;
 
     private AnswerPicker() {
     }
