@@ -672,7 +672,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     selected = -1; hover = -1;
     document.getElementById('loading').hidden = true;
     fitToView();
-    sel.call(zoom.scaleExtent([1, cfg.maxZoom]).transform, d3.zoomIdentity);
+    setZoomLimits();
+    sel.call(zoom.transform, homeTransform());
     applyStageText();
     renderAll();
   }
@@ -726,7 +727,32 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     fitToView();
+    if (layer) {
+      // 화면 크기가 바뀌면 가장 작게 줄일 수 있는 배율도 바뀐다
+      setZoomLimits();
+      if (tz.k < minScale()) sel.call(zoom.transform, homeTransform());
+    }
     draw();
+  }
+
+  // 이어지는 지도는 지구 한 바퀴가 화면 폭보다 좁아지지 않게 한다. 그래야 같은 나라가 양쪽에 겹쳐 보이지 않는다
+  const minScale = () => layer && layer.wrap ? Math.max(1, W / (fit.s * layer.wrap)) : 1;
+  // 확대 배율과 끌 수 있는 범위. 지도 밖으로 한없이 끌려가지 않게 지도 끝(+여백)까지만 끈다.
+  // 이어지는 지도는 옆으로는 끝없이 간다
+  function setZoomLimits() {
+    const [[x0, y0], [x1, y1]] = layer.bounds;
+    const m = 24;
+    const top = fit.s * y0 + fit.oy - m, bottom = fit.s * y1 + fit.oy + m;
+    const left = layer.wrap ? -Infinity : fit.s * x0 + fit.ox - m, right = layer.wrap ? Infinity : fit.s * x1 + fit.ox + m;
+    zoom.scaleExtent([minScale(), layer.cfg.maxZoom]).translateExtent([[left, top], [right, bottom]]);
+  }
+  // 처음 화면(가장 작게 줄인 상태). 이어지는 지도는 원래 지도 가운데에 맞춘다
+  function homeTransform() {
+    const k = minScale();
+    if (k === 1) return d3.zoomIdentity;
+    const [[, y0], [, y1]] = layer.bounds;
+    const cx = fit.s * (layer.wx0 + layer.wrap / 2) + fit.ox, cy = fit.s * (y0 + y1) / 2 + fit.oy;
+    return d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k);
   }
 
   const toScreen = ([x, y]) => [tz.k * (fit.s * x + fit.ox) + tz.x, tz.k * (fit.s * y + fit.oy) + tz.y];
@@ -780,7 +806,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
       ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
       ctx.fillText(txt, x, y - 7);
     }
-    document.getElementById('scaleNote').textContent = `×${tz.k < 10 ? tz.k.toFixed(1) : Math.round(tz.k)}`;
+    const zk = tz.k / minScale();   // 처음 화면을 ×1 로 보여 준다
+    document.getElementById('scaleNote').textContent = `×${zk < 10 ? zk.toFixed(1) : Math.round(zk)}`;
   }
 
   // 화면 가로 범위 [vx0, vx1](지도 좌표)에 걸치는 지도 복사본들의 x 이동량. 이어지지 않는 지도는 [0] 하나
@@ -865,7 +892,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   const tr = () => reduce ? sel : sel.transition().duration(650);
   document.getElementById('zin').onclick = () => tr().call(zoom.scaleBy, 2);
   document.getElementById('zout').onclick = () => tr().call(zoom.scaleBy, 0.5);
-  document.getElementById('zreset').onclick = () => tr().call(zoom.transform, d3.zoomIdentity);
+  document.getElementById('zreset').onclick = () => tr().call(zoom.transform, homeTransform());
 
   function zoomTo(i, minK) {
     if (i < 0) return;
@@ -875,7 +902,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     const qx0 = fit.s * (b[0][0] + off) + fit.ox, qy0 = fit.s * b[0][1] + fit.oy;
     const qx1 = fit.s * (b[1][0] + off) + fit.ox, qy1 = fit.s * b[1][1] + fit.oy;
     let k = Math.min(0.35 * W / Math.max(qx1 - qx0, 1e-3), 0.35 * H / Math.max(qy1 - qy0, 1e-3));
-    k = Math.max(minK || 1, Math.min(k, layer.cfg.maxZoom * 0.4));
+    k = Math.max(minK || 1, minScale(), Math.min(k, layer.cfg.maxZoom * 0.4));
     const cx = (qx0 + qx1) / 2, cy = (qy0 + qy1) / 2;
     tr().call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k));
   }
