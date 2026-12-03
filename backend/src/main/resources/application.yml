@@ -45,6 +45,9 @@ spring:
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 5
+      # 쉬는 연결을 붙잡지 않아야 Neon DB가 5분 뒤 잠든다 (무료 사용량 절약)
+      minimum-idle: 0
+      idle-timeout: 30000
 
 yogijjeum:
   cors:

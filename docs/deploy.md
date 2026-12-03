@@ -27,9 +27,9 @@
 brew install flyctl
 fly auth login
 cd backend
-fly launch --no-deploy --copy-config   # fly.toml 그대로 사용, 앱 이름 yogijjeum-api
-fly secrets set DB_URL='jdbc:postgresql://<host>/<db>?sslmode=require' DB_USERNAME='<user>' DB_PASSWORD='<password>'
-fly deploy
+fly apps create yogijjeum-api --org personal
+cd .. && scripts/fly-set-db.sh && cd backend   # Neon 접속 문자열을 붙여 넣으면 DB_URL·DB_USERNAME·DB_PASSWORD 로 등록 (화면에 안 보임)
+fly deploy --ha=false              # 서버 1대만 (기본은 2대라 비용이 두 배)
 fly certs add api.yogijjeum.com        # 안내되는 DNS 레코드를 Cloudflare DNS에 추가
 ```
 
@@ -48,3 +48,10 @@ fly certs add api.yogijjeum.com        # 안내되는 DNS 레코드를 Cloudflar
 - https://yogijjeum.com 에서 동네·세계 모드가 열리는지
 - PostHog '요기쯤 한눈에 보기'에 방문이 찍히는지
 - 의견 보내기가 PostHog 'Surveys > 요기쯤 의견함'에 들어오는지
+
+## 현재 상태 (2026-12-03 첫 배포)
+
+- 백엔드: Fly.io 앱 `yogijjeum-api`, 도쿄 1대, https://api.yogijjeum.com (인증서 발급 완료)
+- DB: Neon 싱가포르, 풀러 주소 사용
+- 프론트: Cloudflare Pages 프로젝트 `yogijjeum`, main 브랜치에 푸시하면 자동 배포
+- 도메인: yogijjeum.com, www.yogijjeum.com
