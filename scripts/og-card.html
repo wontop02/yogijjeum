@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
   공유 카드(frontend/og.png, 1200×630) 만드는 페이지.
-  전국 행정동을 예시 정답(괴산읍)에서의 거리로 게임 범례 색을 칠해 그린다.
-  만드는 법은 scripts/og-card.sh 참고. 주소 뒤 #light / #dark / #zoom 으로 모양을 고른다.
+  게임 화면처럼 흰 지도 위에 예시 기록 몇 개(정답 괴산읍)를 범례 색으로 칠한다.
+  만드는 법은 scripts/og-card.sh 참고. 주소 뒤 #map / #zoom / #solo 로 모양을 고른다 (#dark 를 붙이면 어두운 판: #map-dark).
 -->
 <html lang="ko"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -10,11 +10,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <style>
 :root {
-  --sea: #e8ecee; --land-line: #ffffff; --ink: #141414; --muted: #5d6368; --chip: #ffffff;
+  --sea: #e8ecee; --land: #ffffff; --border: #d5dade; --coast: #9aa3a9; --land-line: #ffffff; --ink: #141414; --muted: #5d6368; --chip: #ffffff;
   --hot: #d7301f; --warm: #ee8a26; --mild: #e3bd37; --cool: #5f8fc4; --cold: #aab7c0;
 }
 .dark {
-  --sea: #101213; --land-line: #101213; --ink: #eceeef; --muted: #9aa1a6; --chip: #1d2023;
+  --sea: #101213; --land: #23272a; --border: #33383b; --coast: #50585e; --land-line: #101213; --ink: #eceeef; --muted: #9aa1a6; --chip: #1d2023;
   --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
 }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
@@ -31,6 +31,9 @@ svg.map { position: absolute; inset: 0; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 600; background: var(--chip); padding: 6px 12px 6px 10px; border-radius: 99px; white-space: nowrap; }
 .panel .legend span { background: transparent; padding-left: 0; padding-right: 10px; }
 .legend i { width: 16px; height: 16px; border-radius: 5px; }
+body.solo .text { left: 0; right: 0; align-items: center; text-align: center; }
+body.solo .title svg { width: 150px; height: 150px; }
+body.solo .title b { font-size: 150px; }
 .url { margin-top: 28px; font-size: 24px; font-weight: 600; color: var(--muted); }
 </style></head>
 <body>
@@ -53,31 +56,46 @@ svg.map { position: absolute; inset: 0; }
   <div class="url">yogijjeum.com</div>
 </div>
 <script>
-const look = (location.hash.slice(1) || 'light');
-if (look === 'dark') document.body.classList.add('dark');
+const look = location.hash.slice(1) || 'map';
+if (look.endsWith('-dark')) document.body.classList.add('dark');
+const mode = look.replace('-dark', '');
 const css = n => getComputedStyle(document.body).getPropertyValue('--' + n).trim();
 (async () => {
+  if (mode === 'solo') { document.body.classList.add('solo'); document.body.dataset.ready = '1'; return; }
   const topo = await (await fetch('../frontend/data/dong.topo.json')).json();
   const fc = topojson.feature(topo, topo.objects.dong);
-  const answer = fc.features.find(f => f.properties.adm_nm === '충청북도 괴산군 괴산읍');
+  const byName = n => fc.features.find(f => f.properties.adm_nm === n);
+  const answer = byName('충청북도 괴산군 괴산읍');
   const c = d3.geoCentroid(answer);
+  // 예시 기록: 멀리서 시작해 정답으로 좁혀 가는 한 판
+  const guesses = ['전라남도 해남군 해남읍', '강원특별자치도 강릉시 주문진읍', '경상북도 문경시 가은읍', '충청북도 음성군 음성읍', '충청북도 괴산군 감물면', '충청북도 괴산군 괴산읍']
+    .map(byName).filter(Boolean);
   const tiers = [[5, 'hot'], [20, 'warm'], [60, 'mild'], [150, 'cool'], [Infinity, 'cold']];
   const colorOf = f => { const km = d3.geoDistance(c, d3.geoCentroid(f)) * 6371; return css(tiers.find(([m]) => km < m)[1]); };
 
   const projection = d3.geoMercator();
-  if (look === 'zoom') {
-    // 정답 주변 약 120km 를 오른쪽 가득. 조각이 커서 로고처럼 보인다
-    const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[c[0] - 1.25, c[1] - 0.62], [c[0] + 1.25, c[1] + 0.62]] } };
-    projection.fitExtent([[380, -40], [1240, 670]], box);
+  if (mode === 'zoom') {
+    const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[c[0] - 0.75, c[1] - 0.4], [c[0] + 0.75, c[1] + 0.4]] } };
+    projection.fitExtent([[560, 0], [1200, 630]], box);
     document.querySelector('.text').classList.add('panel');
   } else {
-    projection.fitExtent([[640, 28], [1160, 602]], fc);
+    projection.fitExtent([[650, 30], [1160, 600]], fc);
   }
   const path = d3.geoPath(projection);
   const svg = d3.select('svg.map');
-  svg.selectAll('path').data(fc.features).join('path')
-    .attr('d', path).attr('fill', colorOf)
-    .attr('stroke', css('land-line')).attr('stroke-width', look === 'zoom' ? 1.4 : 0.35).attr('stroke-linejoin', 'round');
+  const zoom = mode === 'zoom';
+  svg.append('g').selectAll('path').data(fc.features).join('path')
+    .attr('d', path).attr('fill', css('land')).attr('stroke', css('border')).attr('stroke-width', zoom ? 1 : 0.3);
+  svg.append('path').attr('d', path(topojson.mesh(topo, topo.objects.dong, (a, b) => a === b)))
+    .attr('fill', 'none').attr('stroke', css('coast')).attr('stroke-width', zoom ? 1.4 : 0.7);
+  svg.append('g').selectAll('path').data(guesses).join('path')
+    .attr('d', path).attr('fill', colorOf).attr('stroke', css('land')).attr('stroke-width', zoom ? 1.5 : 0.5);
+  if (!zoom) {
+    // 전국 지도에선 동이 작아 색이 잘 안 보이니 기록 자리에 같은 색 점을 덧그린다
+    svg.append('g').selectAll('circle').data(guesses).join('circle')
+      .attr('cx', f => projection(d3.geoCentroid(f))[0]).attr('cy', f => projection(d3.geoCentroid(f))[1])
+      .attr('r', 7).attr('fill', colorOf).attr('stroke', css('land')).attr('stroke-width', 2);
+  }
   document.body.dataset.ready = '1';
 })();
 </script>

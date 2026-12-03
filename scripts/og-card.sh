@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 공유 카드 frontend/og.png 를 다시 만든다. 맥의 구글 크롬이 필요하다.
-#   scripts/og-card.sh            # 기본 모양(light)으로 frontend/og.png 덮어쓰기
-#   scripts/og-card.sh dark out.png
+#   scripts/og-card.sh            # 기본 모양(map)으로 frontend/og.png 덮어쓰기
+#   scripts/og-card.sh zoom-dark out.png
 set -euo pipefail
 cd "$(dirname "$0")/.."
-look="${1:-light}"
+look="${1:-map}"
 out="${2:-frontend/og.png}"
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
