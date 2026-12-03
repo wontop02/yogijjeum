@@ -190,10 +190,26 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
 .credits-body cite { font-style: normal; }
 .notice { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); font-size: 13px; line-height: 1.5; }
 
+.sheet-bar { display: none; }
+/* 폰: 지도가 화면을 다 쓰고, 패널은 아래에 접히는 시트로 붙는다 (지도 앱처럼).
+   접혀 있을 때는 방금 결과·검색·고른 곳·요기쯤! 만 보이고, 올리면 설명·기록이 다 나온다 */
 @media (max-width: 760px) {
-  .app { flex-direction: column; height: auto; min-height: 100%; }
-  .map-wrap { flex: none; height: 58vh; min-height: 320px; }
-  .panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+  html, body { overflow: hidden; }
+  .app { position: fixed; inset: 0; display: block; height: auto; }
+  .map-wrap { position: absolute; inset: 0 0 var(--peek, 180px) 0; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-height: 82%; display: block; overflow-y: auto; overscroll-behavior: contain;
+    border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 20px rgb(0 0 0 / 0.08); }
+  .panel:not(.open) { overflow: visible; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .panel:not(.open) > :is(.head, .list-wrap, .foot) { display: none; }
+  .panel:not(.open) .picker { border-bottom: 0; padding-top: 4px; }
+  .panel:not(.open) .sugg { top: auto; bottom: calc(100% + 4px); z-index: 7; } /* 접혀 있으면 추천 목록을 입력칸 위(지도 쪽)로 연다 */
+  .sheet-bar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 6; width: 100%; min-height: 48px;
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
+    border: 0; border-radius: 14px 14px 0 0; background: var(--panel); text-align: left; touch-action: none; }
+  .sheet-bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line-strong); opacity: 0.6; }
+  .sheet-sum { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .sheet-sum > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sheet-more { flex: none; font-size: 13px; color: var(--muted); }
   .list-wrap { overflow: visible; }
   .head, .picker, .foot { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .list-wrap { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
@@ -217,7 +233,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     <div class="scale-note" id="scaleNote"></div>
   </div>
 
-  <aside class="panel">
+  <aside class="panel" id="panel">
+    <button class="sheet-bar" id="sheetBar" type="button" aria-expanded="false" aria-controls="panel">
+      <span class="sheet-sum" id="sheetSum"></span>
+      <span class="sheet-more" id="sheetMore">기록·설명 ▲</span>
+    </button>
     <header class="head">
       <div class="brand"><h1>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
       <nav class="modes" aria-label="게임 모드">
@@ -901,6 +921,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   let pending = false;
   async function guess() {
     if (pending || selected < 0 || state.status !== 'play' || alreadyGuessed(selected)) return;
+    setSheet(false); // 펼친 시트에서 눌렀어도 결과는 지도에서 보이게
     const f = layer.feats[selected];
     const stageKey = layer.key;
     pending = true; goBtn.disabled = true; goBtn.textContent = '확인 중…'; showError('');
@@ -973,7 +994,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
         <span class="km"><i class="dot" style="background:${win || found ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : found ? '정답 나라' : fmtKm(g.km)}</span>`;
       row.querySelector('b').textContent = f.short;
       row.querySelector('.nm span').textContent = f.areaShort;
-      row.onclick = () => { select(i); zoomTo(i, tz.k); };
+      row.onclick = () => { setSheet(false); select(i); zoomTo(i, tz.k); };
       listEl.appendChild(row);
     }
   }
@@ -1061,6 +1082,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
         state.status = 'gave'; state.answerCode = res.code;
         track('game_given_up', { ...gameProps(), guesses: state.guesses.length, stage: layer.key });
         save();
+        setSheet(false);
         await showAnswerStage();
         zoomTo(answerIndex(), 4);
       })
@@ -1081,7 +1103,47 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   function renderAll() {
     if (!layer) return;
     document.getElementById('puzzleNo').textContent = `#${puzzle.number} · ${puzzle.date.replaceAll('-', '.')}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
-    renderList(); renderResult(); renderFoot(); draw();
+    renderList(); renderResult(); renderFoot(); renderSheet(); draw();
+  }
+
+  // ---------- 폰 아래 시트 ----------
+  // 폰에서는 패널이 지도 아래에 접혀 있다. 지도는 접힌 시트 높이만큼만 비켜서 나머지 화면을 다 쓴다
+  const app = document.querySelector('.app');
+  const panel = document.getElementById('panel');
+  const sheetBar = document.getElementById('sheetBar');
+  const sheetOpen = () => panel.classList.contains('open');
+  function setSheet(open) {
+    if (sheetOpen() === open) return;
+    panel.classList.toggle('open', open);
+    sheetBar.setAttribute('aria-expanded', open);
+    document.getElementById('sheetMore').textContent = open ? '지도 보기 ▼' : '기록·설명 ▲';
+    if (open) panel.scrollTop = 0;
+  }
+  new ResizeObserver(() => { if (!sheetOpen()) app.style.setProperty('--peek', panel.offsetHeight + 'px'); }).observe(panel);
+  // 손잡이는 눌러도 되고 위·아래로 밀어도 된다
+  let barY = null, swiped = false;
+  sheetBar.addEventListener('pointerdown', e => { barY = e.clientY; swiped = false; });
+  sheetBar.addEventListener('pointerup', e => {
+    if (barY !== null && Math.abs(e.clientY - barY) > 24) { swiped = true; setSheet(e.clientY < barY); }
+    barY = null;
+  });
+  sheetBar.addEventListener('click', () => { if (swiped) swiped = false; else setSheet(!sheetOpen()); });
+  canvas.addEventListener('pointerdown', () => setSheet(false)); // 지도를 만지면 접는다
+  // 접힌 시트 맨 위 한 줄: 방금 고른 곳의 거리, 아직 없으면 오늘 문제
+  function renderSheet() {
+    const sum = document.getElementById('sheetSum');
+    const gs = guessesOf(layer.key), last = gs[gs.length - 1];
+    if (state.status === 'play' && last) {
+      const f = layer.feats[layer.byCode.get(last.code)];
+      sum.innerHTML = `<i class="dot" style="background:var(--${tierOf(last.km, last.stage).key})"></i><span></span>`;
+      sum.querySelector('span').textContent = `${state.guesses.length}번째 · ${f ? f.short : ''} ${fmtKm(last.km)}`;
+    } else if (state.status === 'play' && layer.key === 'detail') {
+      sum.innerHTML = `<span>정답 나라 <b>${escapeHtml(countryNames.get(layer.iso) || '')}</b> · 이제 지역을 찾아요</span>`;
+    } else if (state.status === 'play') {
+      sum.innerHTML = `<span><b>요기쯤</b> #${puzzle.number} · 오늘의 ${layer.cfg.unit}${josa(layer.cfg.unit, '은', '는')} 어디쯤?</span>`;
+    } else {
+      sum.innerHTML = `<span><b>요기쯤</b> #${puzzle.number} · ${MODE.label}</span>`;
+    }
   }
 
   // ---------- 검색 ----------
@@ -1113,7 +1175,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     });
     sugg.hidden = false;
   }
-  function pick(i) { q.value = ''; sugg.hidden = true; select(i); zoomTo(i, 3); }
+  function pick(i) { q.value = ''; sugg.hidden = true; setSheet(false); select(i); zoomTo(i, 3); }
   q.addEventListener('keydown', e => {
     if (sugg.hidden || !matches.length) { if (e.key === 'Enter') guess(); return; }
     if (e.key === 'ArrowDown') { active = (active + 1) % matches.length; paintSugg(); e.preventDefault(); }
