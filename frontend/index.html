@@ -825,7 +825,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   const zoom = d3.zoom().scaleExtent([1, 300])
     .filter(e => e.type === 'wheel' ? e.ctrlKey : !e.ctrlKey && !e.button)
     .on('zoom', e => { tz = e.transform; draw(); });
-  const sel = d3.select(canvas).call(zoom).on('dblclick.zoom', null);
+  const sel = d3.select(canvas).call(zoom);
   canvas.addEventListener('wheel', e => {
     if (e.ctrlKey) return;
     e.preventDefault();
@@ -865,14 +865,20 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
     } else tip.hidden = true;
   });
   canvas.addEventListener('pointerleave', () => { hover = -1; tip.hidden = true; draw(); });
+  let lastDbl = 0;
   sel.on('click', e => {
+    if (performance.now() - lastDbl < 500) return; // 두 번 탭 뒤 따라오는 click 은 무시 (단계가 바뀐 지도에서 엉뚱한 곳이 선택되지 않게)
     const r = canvas.getBoundingClientRect();
     const i = hitAt(e.clientX - r.left, e.clientY - r.top);
     if (i >= 0) select(i);
   });
-  canvas.addEventListener('dblclick', e => {
+  // 더블클릭하면 바로 추측. 모바일 두 번 탭은 d3 줌이 touchend 이벤트로 이 핸들러를 불러준다
+  sel.on('dblclick.zoom', e => {
+    if (performance.now() - lastDbl < 500) return; // 두 번 탭 뒤 브라우저가 dblclick 을 또 보내면 한 번만
+    lastDbl = performance.now();
+    const p = e.changedTouches ? e.changedTouches[0] : e;
     const r = canvas.getBoundingClientRect();
-    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    const i = hitAt(p.clientX - r.left, p.clientY - r.top);
     if (i >= 0 && state.status === 'play') { select(i); guess(); }
   });
 
