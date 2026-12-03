@@ -29,7 +29,7 @@ cd backend && ./gradlew bootRun
 프론트엔드 (http://localhost:5173):
 
 ```bash
-cd frontend && python3 -m http.server 5173
+python3 scripts/dev-server.py   # /world 주소도 열리게 하는 정적 서버
 ```
 
 테스트:

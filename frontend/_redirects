@@ -1,0 +1,5 @@
+# Cloudflare Pages
+# 끝에 / 가 붙은 주소는 / 없는 주소로 옮긴다 (주소를 하나로)
+/world/  /world        301
+# 세계 모드 주소(/world)도 같은 페이지를 보여 준다 (주소는 그대로)
+/world   /index.html   200
