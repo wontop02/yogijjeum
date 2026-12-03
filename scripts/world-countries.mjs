@@ -2,6 +2,7 @@
 // 키는 Natural Earth 나라 코드(ADM0_A3)다. 동네처럼 수백~수천 개가 되는 단계를 골랐다.
 // DONG 은 한국 행정동 데이터를 쓴다는 뜻.
 // 순서가 정답 순서에 쓰이므로, 나라를 더할 때는 맨 뒤에만 덧붙인다.
+// 체코·포르투갈·베냉·헝가리는 원본 이름 일부 글자가 사라지거나 바뀌어 있어서 repair-lost-names.mjs 로 위키데이터 이름을 찾아 되살린다.
 export const COUNTRIES = {
   // 처음 넣은 20개 나라 (직접 고름)
   KOR: 'DONG', JPN: 'ADM2', CHN: 'ADM2', TWN: 'ADM2', VNM: 'ADM2', THA: 'ADM2', IDN: 'ADM2',

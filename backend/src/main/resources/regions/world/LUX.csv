@@ -7,7 +7,7 @@ LUX:74442317B13831386450774,Kopstal,Canton Capellen,"Kopstal, Canton Capellen, �
 LUX:74442317B1404011499311,Steinfort,Canton Capellen,"Steinfort, Canton Capellen, 룩셈부르크",49.650130,5.921483
 LUX:74442317B16450550801163,Nommern,Canton Mersch,"Nommern, Canton Mersch, 룩셈부르크",49.802158,6.152617
 LUX:74442317B16471266997874,Sanem,Canton Esch-sur-Alzette,"Sanem, Canton Esch-sur-Alzette, 룩셈부르크",49.530139,5.936094
-LUX:74442317B17052895185730,Erpeldange-sur-SÃ»re,Canton Diekirch,"Erpeldange-sur-SÃ»re, Canton Diekirch, 룩셈부르크",49.870570,6.111758
+LUX:74442317B17052895185730,Erpeldange-sur-Sûre,Canton Diekirch,"Erpeldange-sur-Sûre, Canton Diekirch, 룩셈부르크",49.870570,6.111758
 LUX:74442317B17111154298928,Troisvierges,Canton Clervaux,"Troisvierges, Canton Clervaux, 룩셈부르크",50.143654,5.996306
 LUX:74442317B18905448418009,Roeser,Canton Esch-sur-Alzette,"Roeser, Canton Esch-sur-Alzette, 룩셈부르크",49.536204,6.130324
 LUX:74442317B22207935392418,Vichten,Canton Redange,"Vichten, Canton Redange, 룩셈부르크",49.807813,6.005122
@@ -19,7 +19,7 @@ LUX:74442317B25563438492939,Differdange,Canton Esch-sur-Alzette,"Differdange, Ca
 LUX:74442317B28490688533466,Habscht,Canton Capellen,"Habscht, Canton Capellen, 룩셈부르크",49.694453,5.933105
 LUX:74442317B28835335200571,Betzdorf,Canton Grevenmacher,"Betzdorf, Canton Grevenmacher, 룩셈부르크",49.674679,6.319558
 LUX:74442317B2935830000638,Mondercange,Canton Esch-sur-Alzette,"Mondercange, Canton Esch-sur-Alzette, 룩셈부르크",49.529539,6.010520
-LUX:74442317B29819870188251,VallÃ©e de l'Ernz,Canton Diekirch,"VallÃ©e de l'Ernz, Canton Diekirch, 룩셈부르크",49.824316,6.216932
+LUX:74442317B29819870188251,Vallée de l'Ernz,Canton Diekirch,"Vallée de l'Ernz, Canton Diekirch, 룩셈부르크",49.824316,6.216932
 LUX:74442317B30312154503678,Reckange-sur-Mess,Canton Esch-sur-Alzette,"Reckange-sur-Mess, Canton Esch-sur-Alzette, 룩셈부르크",49.558649,6.009172
 LUX:74442317B31554756521655,Larochette,Canton Mersch,"Larochette, Canton Mersch, 룩셈부르크",49.776934,6.194996
 LUX:74442317B31594504425460,Schuttrange,Canton Luxembourg,"Schuttrange, Canton Luxembourg, 룩셈부르크",49.624090,6.268918
@@ -27,14 +27,14 @@ LUX:74442317B31614496166008,Wahl,Canton Redange,"Wahl, Canton Redange, 룩셈부
 LUX:74442317B3182962791483,Consdorf,Canton Echternach,"Consdorf, Canton Echternach, 룩셈부르크",49.774713,6.328618
 LUX:74442317B32260689365006,Schieren,Canton Diekirch,"Schieren, Canton Diekirch, 룩셈부르크",49.826931,6.110616
 LUX:74442317B32614452514862,Stadtbredimus,Canton Remich,"Stadtbredimus, Canton Remich, 룩셈부르크",49.579558,6.351662
-LUX:74442317B33030829183489,Esch-sur-SÃ»re,Canton Wiltz,"Esch-sur-SÃ»re, Canton Wiltz, 룩셈부르크",49.888938,5.943057
+LUX:74442317B33030829183489,Esch-sur-Sûre,Canton Wiltz,"Esch-sur-Sûre, Canton Wiltz, 룩셈부르크",49.888938,5.943057
 LUX:74442317B33728659797963,Fischbach,Canton Mersch,"Fischbach, Canton Mersch, 룩셈부르크",49.745834,6.185848
 LUX:74442317B34900655986445,Rumelange,Canton Esch-sur-Alzette,"Rumelange, Canton Esch-sur-Alzette, 룩셈부르크",49.459952,6.012690
 LUX:74442317B34972747276157,Frisange,Canton Esch-sur-Alzette,"Frisange, Canton Esch-sur-Alzette, 룩셈부르크",49.514973,6.188219
 LUX:74442317B36248177784352,Remich,Canton Remich,"Remich, Canton Remich, 룩셈부르크",49.546767,6.359367
 LUX:74442317B36904640969916,Steinsel,Canton Luxembourg,"Steinsel, Canton Luxembourg, 룩셈부르크",49.672561,6.142405
 LUX:74442317B36941890036509,Niederanven,Canton Luxembourg,"Niederanven, Canton Luxembourg, 룩셈부르크",49.654811,6.227925
-LUX:74442317B3754200420619,PÃ©tange,Canton Esch-sur-Alzette,"PÃ©tange, Canton Esch-sur-Alzette, 룩셈부르크",49.550607,5.859499
+LUX:74442317B3754200420619,Pétange,Canton Esch-sur-Alzette,"Pétange, Canton Esch-sur-Alzette, 룩셈부르크",49.550607,5.859499
 LUX:74442317B39780661738467,Berdorf,Canton Echternach,"Berdorf, Canton Echternach, 룩셈부르크",49.819697,6.351334
 LUX:74442317B40588284563469,Parc Hosingen,Canton Clervaux,"Parc Hosingen, Canton Clervaux, 룩셈부르크",49.996386,6.087643
 LUX:74442317B4065674267199,Clervaux,Canton Clervaux,"Clervaux, Canton Clervaux, 룩셈부르크",50.064486,6.052235
@@ -55,14 +55,14 @@ LUX:74442317B564863171943,Leudelange,Canton Esch-sur-Alzette,"Leudelange, Canton
 LUX:74442317B57167318898573,Bettembourg,Canton Esch-sur-Alzette,"Bettembourg, Canton Esch-sur-Alzette, 룩셈부르크",49.520217,6.081449
 LUX:74442317B58399320581066,Bous,Canton Remich,"Bous, Canton Remich, 룩셈부르크",49.556825,6.325127
 LUX:74442317B58593978488494,Bettendorf,Canton Diekirch,"Bettendorf, Canton Diekirch, 룩셈부르크",49.866436,6.206080
-LUX:74442317B61804555800752,Lac de la Haute SÃ»re,Canton Wiltz,"Lac de la Haute SÃ»re, Canton Wiltz, 룩셈부르크",49.928329,5.846786
+LUX:74442317B61804555800752,Lac de la Haute Sûre,Canton Wiltz,"Lac de la Haute Sûre, Canton Wiltz, 룩셈부르크",49.928329,5.846786
 LUX:74442317B61868757122399,Kiischpelt,Canton Wiltz,"Kiischpelt, Canton Wiltz, 룩셈부르크",49.978447,6.003065
 LUX:74442317B61986580877248,Hesperange,Canton Luxembourg,"Hesperange, Canton Luxembourg, 룩셈부르크",49.576595,6.163339
 LUX:74442317B62949436107529,Beaufort,Canton Echternach,"Beaufort, Canton Echternach, 룩셈부르크",49.834728,6.294675
 LUX:74442317B63144598907458,Kehlen,Canton Capellen,"Kehlen, Canton Capellen, 룩셈부르크",49.674216,6.032494
 LUX:74442317B63435730026534,Mertzig,Canton Diekirch,"Mertzig, Canton Diekirch, 룩셈부르크",49.834685,6.000407
 LUX:74442317B64642997710344,Goesdorf,Canton Wiltz,"Goesdorf, Canton Wiltz, 룩셈부르크",49.931604,5.979724
-LUX:74442317B64888276398049,KÃ¤erjeng,Canton Capellen,"KÃ¤erjeng, Canton Capellen, 룩셈부르크",49.582282,5.897913
+LUX:74442317B64888276398049,Käerjeng,Canton Capellen,"Käerjeng, Canton Capellen, 룩셈부르크",49.582282,5.897913
 LUX:74442317B65355765078785,Grevenmacher,Canton Grevenmacher,"Grevenmacher, Canton Grevenmacher, 룩셈부르크",49.675050,6.410863
 LUX:74442317B65696543559214,Luxembourg,Canton Luxembourg,"Luxembourg, Canton Luxembourg, 룩셈부르크",49.613188,6.126953
 LUX:74442317B66249258047084,Strassen,Canton Luxembourg,"Strassen, Canton Luxembourg, 룩셈부르크",49.628141,6.068177
@@ -88,7 +88,7 @@ LUX:74442317B81472391547371,Colmar-Berg,Canton Mersch,"Colmar-Berg, Canton Mersc
 LUX:74442317B81642216213359,Mamer,Canton Capellen,"Mamer, Canton Capellen, 룩셈부르크",49.628868,6.004450
 LUX:74442317B82333227025324,Flaxweiler,Canton Grevenmacher,"Flaxweiler, Canton Grevenmacher, 룩셈부르크",49.644567,6.355678
 LUX:74442317B83544046526414,Bissen,Canton Mersch,"Bissen, Canton Mersch, 룩셈부르크",49.790262,6.055012
-LUX:74442317B84577795194524,PrÃ©izerdaul,Canton Redange,"PrÃ©izerdaul, Canton Redange, 룩셈부르크",49.800858,5.932679
+LUX:74442317B84577795194524,Préizerdaul,Canton Redange,"Préizerdaul, Canton Redange, 룩셈부르크",49.800858,5.932679
 LUX:74442317B84766621005388,Wormeldange,Canton Grevenmacher,"Wormeldange, Canton Grevenmacher, 룩셈부르크",49.626649,6.392379
 LUX:74442317B85929110941329,Diekirch,Canton Diekirch,"Diekirch, Canton Diekirch, 룩셈부르크",49.870785,6.149304
 LUX:74442317B871270400439,Waldbredimus,Canton Remich,"Waldbredimus, Canton Remich, 룩셈부르크",49.565996,6.284761

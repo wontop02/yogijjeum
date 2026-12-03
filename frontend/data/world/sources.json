@@ -6,14 +6,6 @@
     "license": "CC BY 4.0",
     "url": "https://github.com/vuski/admdongkor"
   },
-  "JPN": {
-    "level": "ADM2",
-    "count": 1745,
-    "source": "OpenStreetMap, Wambacher",
-    "license": "Creative Commons Attribution-ShareAlike 2.0",
-    "url": "https://wambachers-osm.website/boundaries/",
-    "year": "2017"
-  },
   "CHN": {
     "level": "ADM2",
     "count": 2391,
@@ -230,14 +222,6 @@
     "url": "https://data.gov.be/en/dataset/0202b8dd-1c7e-4331-8ba7-35e1fef4037a",
     "year": "2014"
   },
-  "BEN": {
-    "level": "ADM3",
-    "count": 546,
-    "source": "uMap, Open Street Map",
-    "license": "Open Data Commons Open Database License 1.0",
-    "url": "https://umap.openstreetmap.fr/ja/map/trouee-bassila_546586#8/9.112/3.379",
-    "year": "2021"
-  },
   "BFA": {
     "level": "ADM3",
     "count": 351,
@@ -430,14 +414,6 @@
     "url": "https://commons.wikimedia.org/wiki/File:Population_map_of_Cyprus.jpg",
     "year": "2009"
   },
-  "CZE": {
-    "level": "ADM3",
-    "count": 6257,
-    "source": "OpenStreetMap, Wambacher",
-    "license": "Open Data Commons Open Database License 1.0",
-    "url": "https://wambachers-osm.website/boundaries/",
-    "year": "2017"
-  },
   "DNK": {
     "level": "ADM2",
     "count": 98,
@@ -453,14 +429,6 @@
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "url": "https://haiti.caribbeangeoportal.com/datasets/caribgeoportal::dom-adm2-pop/about",
     "year": "2020"
-  },
-  "DZA": {
-    "level": "ADM3",
-    "count": 1540,
-    "source": "Open Street Map",
-    "license": "Creative Commons Attribution-ShareAlike 2.0",
-    "url": "https://osm-boundaries.com/",
-    "year": "2021"
   },
   "ECU": {
     "level": "ADM2",
@@ -629,14 +597,6 @@
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "url": "https://fews.net/fews-data/334?tid=5&field_data_portal_date_start%5Bvalue%5D%5Byear%5D=&field_data_portal_date_start%5Bvalue%5D%5Bmonth%5D=&field_data_portal_date_end%5Bvalue%5D%5Byear%5D=&field_data_portal_date_end%5Bvalue%5D%5Bmonth%5D=",
     "year": "2018"
-  },
-  "HUN": {
-    "level": "ADM3",
-    "count": 3357,
-    "source": "OpenStreetMap, Wambacher",
-    "license": "Open Data Commons Open Database License 1.0",
-    "url": "https://wambachers-osm.website/boundaries/",
-    "year": "2017"
   },
   "IRL": {
     "level": "ADM3",
@@ -1086,14 +1046,6 @@
     "url": "https://data.humdata.org/dataset/dpr-korea-administrative-boundaries",
     "year": "2019"
   },
-  "PRT": {
-    "level": "ADM3",
-    "count": 2905,
-    "source": "geoBoundaries, DG Territory",
-    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
-    "url": "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909",
-    "year": "2021"
-  },
   "PRY": {
     "level": "ADM2",
     "count": 247,
@@ -1460,6 +1412,54 @@
     "source": "United States Census Bureau, MAF/TIGER",
     "license": "Public Domain",
     "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    "year": "2021"
+  },
+  "JPN": {
+    "level": "ADM2",
+    "count": 1745,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "DZA": {
+    "level": "ADM3",
+    "count": 1540,
+    "source": "Open Street Map",
+    "license": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://osm-boundaries.com/",
+    "year": "2021"
+  },
+  "BEN": {
+    "level": "ADM3",
+    "count": 546,
+    "source": "uMap, Open Street Map",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://umap.openstreetmap.fr/ja/map/trouee-bassila_546586#8/9.112/3.379",
+    "year": "2021"
+  },
+  "CZE": {
+    "level": "ADM3",
+    "count": 6257,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "HUN": {
+    "level": "ADM3",
+    "count": 3357,
+    "source": "OpenStreetMap, Wambacher",
+    "license": "Open Data Commons Open Database License 1.0",
+    "url": "https://wambachers-osm.website/boundaries/",
+    "year": "2017"
+  },
+  "PRT": {
+    "level": "ADM3",
+    "count": 2905,
+    "source": "geoBoundaries, DG Territory",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "url": "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909",
     "year": "2021"
   }
 }
