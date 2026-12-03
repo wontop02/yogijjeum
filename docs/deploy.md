@@ -59,6 +59,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 - 일부러 내는 400(`BadRequestException` 등)은 보내지 않는다.
 - 개인정보는 보내지 않는다: 요청 헤더·쿠키·본문·IP를 지우고 주소와 요청 방식만 보낸다 (`SentryConfig`).
 - 성능 추적은 쓰지 않는다 (무료 사용량 절약).
+- 프론트 자바스크립트 에러는 Sentry 가 아니라 PostHog 에러 추적으로 모은다 (`index.html` 의 `capture_exceptions`, PostHog > Error tracking 에서 본다).
 
 처음 한 번 설정:
 
