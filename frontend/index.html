@@ -590,10 +590,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
   const TIER_LOOK = [
     { key: 'hot', emo: '🟥', name: '요기쯤!' },
-    { key: 'warm', emo: '🟧', name: '요 근처' },
+    { key: 'warm', emo: '🟧', name: '요근처' },
     { key: 'mild', emo: '🟨', name: '조기쯤' },
     { key: 'cool', emo: '🟦', name: '저기쯤' },
-    { key: 'cold', emo: '⬜', name: '저 멀리' },
+    { key: 'cold', emo: '⬜', name: '저멀리' },
   ];
   const tiersFrom = maxes => TIER_LOOK.map((t, i) => ({ ...t, max: i < maxes.length ? maxes[i] : Infinity }));
   const tiersByStage = { dong: tiersFrom(STAGES.dong.tiers()), country: tiersFrom(STAGES.country.tiers()), detail: null };
