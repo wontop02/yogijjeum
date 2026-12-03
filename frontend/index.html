@@ -216,6 +216,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; }
   .result { margin-left: max(16px, env(safe-area-inset-left, 0px)); margin-right: max(16px, env(safe-area-inset-right, 0px)); }
   h1 { font-size: 24px; }
 }
+/* 아이폰은 글자가 16px 보다 작은 입력칸을 누르면 화면을 확대해 버린다. 손가락 화면에서는 입력칸 글자를 16px 로.
+   (결과 복사 실패 때 나오는 글 칸은 style 속성에 font:inherit 가 있어서 !important) */
+@media (pointer: coarse) {
+  .search input, textarea { font-size: 16px !important; }
+}
 </style>
 </head>
 <body>
