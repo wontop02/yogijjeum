@@ -1111,13 +1111,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
   // ---------- 방향 가이드 ----------
   // 켜고 고른 추측에만 정답 쪽 8방향 화살표가 붙는다(나중에 켜도 이전 추측엔 안 붙는다).
-  // 화살표가 붙은 추측 수가 결과와 공유 글에 "방향 가이드 N번"으로 남는다. 켜 둔 상태는 기억한다
-  const GUIDE_KEY = 'yogi:guide';
+  // 화살표가 붙은 추측 수가 결과와 공유 글에 "방향 가이드 N번"으로 남는다. 페이지를 열 때는 늘 꺼져 있다
   const dirHtml = g => DIRS[g.dir] ? `<span class="dir" role="img" aria-label="${DIRS[g.dir][1]}쪽" title="${DIRS[g.dir][1]}쪽">${DIRS[g.dir][0]}</span>` : '';
   const guideUses = () => state.guesses.filter(g => DIRS[g.dir]).length;
   const guideBtn = document.getElementById('guideBtn');
   let guideOn = false;
-  try { guideOn = localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) {}
   const guideTip = document.getElementById('guideTip');
   let tipTimer;
   function renderGuide() {
@@ -1141,7 +1139,6 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   guideBtn.addEventListener('focus', aimTip);
   guideBtn.onclick = () => {
     guideOn = !guideOn; renderGuide();
-    try { localStorage.setItem(GUIDE_KEY, guideOn ? '1' : '0'); } catch (e) {}
     // 마우스 없는 화면은 올려 볼 수 없으니, 켤 때 설명을 잠깐 띄운다. 마우스는 올려 둔 동안만 보인다
     if (guideOn && !matchMedia('(hover: hover)').matches) flashTip(4500); else hideTip();
     track('guide_toggled', { ...gameProps(), on: guideOn, guesses: state.guesses.length });
