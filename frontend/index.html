@@ -444,7 +444,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
 
-막히면 <b>방향 가이드</b>를 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 대신 쓴 횟수가 결과와 공유 글에 남아요.
+막히면 <b>방향 가이드</b>를 켜 보세요. 켜 두면 고를 때마다 정답 쪽 방향을 화살표로 알려 줘요. 쓴 횟수는 결과와 공유 글에 남아요.
 
 매일 자정에 새 문제가 나와요.`,
       credit: () => '경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS · 단순화해서 씀',
@@ -459,7 +459,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
 
-막히면 <b>방향 가이드</b>를 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 대신 쓴 횟수가 결과와 공유 글에 남아요.
+막히면 <b>방향 가이드</b>를 켜 보세요. 켜 두면 고를 때마다 정답 쪽 방향을 화살표로 알려 줘요. 쓴 횟수는 결과와 공유 글에 남아요.
 
 매일 자정에 새 문제가 나와요.`,
       credit: src => src
@@ -1123,7 +1123,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function renderGuide() {
     guideBtn.setAttribute('aria-checked', guideOn);
     const n = guideUses();
-    guideTip.textContent = '켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 쓴 횟수는 결과와 공유 글에 남아요.'
+    guideTip.textContent = '켜 두면 고를 때마다 정답 쪽 방향을 화살표로 알려 줘요. 쓴 횟수는 결과와 공유 글에 남아요.'
       + (n ? ` 지금까지 ${n}번 썼어요.` : '');
   }
   // 말풍선 꼬리가 버튼 가운데를 가리키게
