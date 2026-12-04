@@ -985,7 +985,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     }
   }
 
-  function hitAt(sx, sy) {
+  // snap: 바다처럼 아무 지역도 없는 곳을 누르면 이만큼(화면 px) 안에서 가장 가까운 지역을 잡는다. 작은 섬을 누르기 쉽게
+  function hitAt(sx, sy, snap = 0) {
     if (!layer) return -1;
     let [bx, by] = toBase([sx, sy]);
     const { feats, wrap, wx0 } = layer;
@@ -996,8 +997,26 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       if (bx < b[0][0] || bx > b[1][0] || by < b[0][1] || by > b[1][1]) continue;
       if (hitCtx.isPointInPath(feats[i].p, bx, by)) return i;
     }
+    if (!snap) return -1;
+    const px = 1 / (fit.s * tz.k);   // 화면 1px 의 지도 좌표 길이
+    const pad = snap * px, near = [];
+    for (let i = 0; i < feats.length; i++) {
+      const b = feats[i].b;
+      if (bx >= b[0][0] - pad && bx <= b[1][0] + pad && by >= b[0][1] - pad && by <= b[1][1] + pad) near.push(i);
+    }
+    if (!near.length) return -1;
+    // 테두리를 점점 굵게 그어 보며 처음 닿는 지역이 가장 가깝다
+    hitCtx.lineJoin = hitCtx.lineCap = 'round';
+    for (let d = 2; d <= snap; d += 2) {
+      hitCtx.lineWidth = 2 * d * px;
+      const i = near.find(i => hitCtx.isPointInStroke(feats[i].p, bx, by));
+      if (i !== undefined) return i;
+    }
     return -1;
   }
+  // 손가락은 넓게(20px), 마우스는 좁게(10px) 잡는다
+  const coarse = matchMedia('(pointer: coarse)');
+  const snapOf = e => (e.pointerType ? e.pointerType !== 'mouse' : !!e.changedTouches || coarse.matches) ? 20 : 10;
 
   // ---------- 줌 ----------
   // 휠 이벤트는 핀치(ctrl+휠)일 때만 확대. 두 손가락 스크롤은 아래에서 이동으로 처리
@@ -1047,7 +1066,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || e.buttons) { tip.hidden = true; return; }
     const r = canvas.getBoundingClientRect();
-    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    const i = hitAt(e.clientX - r.left, e.clientY - r.top, snapOf(e));
     if (i !== hover) { hover = i; draw(); }
     if (i >= 0) {
       const f = layer.feats[i];
@@ -1062,7 +1081,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   sel.on('click', e => {
     if (performance.now() - lastDbl < 500) return; // 두 번 탭 뒤 따라오는 click 은 무시 (단계가 바뀐 지도에서 엉뚱한 곳이 선택되지 않게)
     const r = canvas.getBoundingClientRect();
-    const i = hitAt(e.clientX - r.left, e.clientY - r.top);
+    const i = hitAt(e.clientX - r.left, e.clientY - r.top, snapOf(e));
     if (i >= 0) select(i);
   });
   // 더블클릭하면 바로 추측. 모바일 두 번 탭은 d3 줌이 touchend 이벤트로 이 핸들러를 불러준다
@@ -1071,7 +1090,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     lastDbl = performance.now();
     const p = e.changedTouches ? e.changedTouches[0] : e;
     const r = canvas.getBoundingClientRect();
-    const i = hitAt(p.clientX - r.left, p.clientY - r.top);
+    const i = hitAt(p.clientX - r.left, p.clientY - r.top, snapOf(e));
     if (i >= 0 && state.status === 'play') { select(i); guess(); }
   });
 
