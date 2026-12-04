@@ -1242,7 +1242,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
       <p class="ans"></p>
       ${marksLine()}
-      ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 씀</p>` : ''}
+      ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 사용</p>` : ''}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
     </div>`;
     resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
