@@ -456,7 +456,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   const modeKey = location.pathname.replace(/\/+$/, '') === '/world' ? 'world' : 'dong';
   const MODE = MODES[modeKey];
   // 검색에는 메인 주소 하나로 모은다 (/world 도 대표 주소는 / 그대로). 탭 이름만 모드를 보여 준다
-  if (modeKey === 'world') document.title = '요기쯤 세계';
+  if (modeKey === 'world') document.title = '요기쯤 세계 - 매일 나라 맞히기 게임';
   document.querySelectorAll('.modes a').forEach(a => {
     if (a.dataset.mode === modeKey) a.setAttribute('aria-current', 'page');
   });
