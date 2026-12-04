@@ -35,7 +35,7 @@ class PuzzleServiceTest {
         PuzzleService service = new PuzzleService(new PuzzleCalendar(clock), catalog, repository);
 
         service.today(GameMode.DONG);
-        service.guess(GameMode.DONG, "1111051500");
+        service.guess(GameMode.DONG, "1111051500", false);
         service.giveUp(GameMode.DONG);
         verify(repository, times(1)).findByModeAndPuzzleDate(GameMode.DONG, LocalDate.of(2026, 12, 3));
 

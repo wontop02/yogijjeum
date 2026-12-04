@@ -110,11 +110,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 11px 18px; font-weight: 700; white-space: nowrap; }
 .go:not(:disabled):hover { filter: brightness(0.94); }
 .go:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
+.guide { flex: none; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.guide[aria-pressed="true"] { border-color: var(--ink); background: var(--panel-2); color: var(--ink); }
+.dir { font-weight: 700; }
 .err { margin: 0; color: var(--hot); font-size: 13px; line-height: 1.5; }
 
 .list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
-.list-head { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; padding: 10px 8px 6px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--ink); }
-.row { display: grid; grid-template-columns: 28px 1fr 96px; gap: 8px; align-items: center; padding: 9px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.list-head { display: grid; grid-template-columns: 28px 1fr 112px; gap: 8px; padding: 10px 8px 6px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: 28px 1fr 112px; gap: 8px; align-items: center; padding: 9px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .row:hover { background: var(--panel-2); }
 .row.latest { background: var(--panel-2); }
 .row.latest .n { color: var(--ink); font-weight: 700; }
@@ -150,6 +153,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .ans { margin: -6px 0 0; color: var(--muted); font-size: 14px; }
 .result .actions { display: flex; gap: 12px; align-items: center; }
 .result .next { font-size: 13px; color: var(--muted); }
+.result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .result .go { padding: 10px 16px; }
 /* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
 .marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
@@ -269,6 +273,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       </div>
       <div class="sel">
         <div class="sel-name" id="selName"></div>
+        <button class="guide" id="guideBtn" type="button" aria-pressed="false" aria-label="방향 가이드" title="켜고 고르면 정답 쪽 방향이 화살표로 나와요. 쓴 횟수는 결과에 남아요"></button>
         <button class="go" id="go" disabled>요기쯤!</button>
       </div>
       <p class="err" id="err" role="alert" hidden></p>
@@ -429,6 +434,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
 
+막히면 <b>🧭 방향</b>을 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 주고, 쓴 횟수는 결과에 남아요.
+
 매일 자정에 새 문제가 나와요.`,
       credit: () => '경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS · 단순화해서 씀',
     },
@@ -441,6 +448,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 나라를 맞히면 그 나라 안에서 같은 방법으로 지역을 찾아요.
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
+
+막히면 <b>🧭 방향</b>을 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 주고, 쓴 횟수는 결과에 남아요.
 
 매일 자정에 새 문제가 나와요.`,
       credit: src => src
@@ -650,6 +659,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   const guessesOf = stageKey => state.guesses.filter(g => g.stage === stageKey);
   const gameProps = () => ({ mode: modeKey, puzzle: puzzle?.number, date: puzzle?.date });
   const kmOf = code => state.guesses.find(g => g.code === code)?.km;
+  // 방향 가이드: 서버가 주는 8방향 → [화살표, 읽어 줄 이름]
+  const DIRS = { N: ['↑', '북'], NE: ['↗', '북동'], E: ['→', '동'], SE: ['↘', '남동'], S: ['↓', '남'], SW: ['↙', '남서'], W: ['←', '서'], NW: ['↖', '북서'] };
+  const arrowOf = code => DIRS[state.guesses.find(g => g.code === code)?.dir]?.[0];
 
   const errEl = document.getElementById('err');
   function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
@@ -891,7 +903,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       ctx.fillStyle = isAns ? C.accent : C.ink;
       ctx.beginPath(); ctx.arc(x, y, isAns ? 5 : 3, 0, Math.PI * 2); ctx.fill();
       const km = kmOf(feats[i].code);
-      const txt = feats[i].short + (km !== undefined && !isAns && km > 0 ? ` ${fmtKm(km)}` : '');
+      const arrow = arrowOf(feats[i].code);
+      const txt = feats[i].short + (km !== undefined && !isAns && km > 0 ? ` ${fmtKm(km)}${arrow ? ' ' + arrow : ''}` : '');
       ctx.lineWidth = 3.5; ctx.strokeStyle = C.panel; ctx.strokeText(txt, x, y - 7);
       ctx.fillText(txt, x, y - 7);
     }
@@ -1060,12 +1073,12 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     const stageKey = layer.key;
     pending = true; goBtn.disabled = true; goBtn.textContent = '확인 중…'; showError('');
     try {
-      const res = await api(apiPath('/guesses'), { regionCode: f.code });
-      state.guesses.push({ code: f.code, km: res.correct ? 0 : res.distanceKm, stage: stageKey });
-      track('guess_made', { ...gameProps(), stage: stageKey, guess_no: state.guesses.length, km: Math.round(res.distanceKm), correct: res.correct, country_correct: !!res.countryCorrect });
+      const res = await api(apiPath('/guesses'), { regionCode: f.code, ...(guideOn && { guide: true }) });
+      state.guesses.push({ code: f.code, km: res.correct ? 0 : res.distanceKm, stage: stageKey, ...(DIRS[res.direction] && { dir: res.direction }) });
+      track('guess_made', { ...gameProps(), stage: stageKey, guess_no: state.guesses.length, km: Math.round(res.distanceKm), correct: res.correct, country_correct: !!res.countryCorrect, guide: !!DIRS[res.direction] });
       if (res.correct) {
         state.status = 'won'; state.answerCode = res.answer.code;
-        track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length });
+        track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length, guide_uses: guideUses() });
         save(); renderAll(); zoomTo(answerIndex(), 4);
       } else if (res.countryCorrect) {
         state.country = f.code;
@@ -1085,6 +1098,26 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
   let notice = '';
   function showNotice(html) { notice = html; renderList(); }
+
+  // ---------- 방향 가이드 ----------
+  // 켜고 고른 추측에만 정답 쪽 8방향 화살표가 붙는다(나중에 켜도 이전 추측엔 안 붙는다).
+  // 화살표가 붙은 추측 수가 결과와 공유 글에 "방향 가이드 N번"으로 남는다. 켜 둔 상태는 기억한다
+  const GUIDE_KEY = 'yogi:guide';
+  const dirHtml = g => DIRS[g.dir] ? `<span class="dir" role="img" aria-label="${DIRS[g.dir][1]}쪽" title="${DIRS[g.dir][1]}쪽">${DIRS[g.dir][0]}</span>` : '';
+  const guideUses = () => state.guesses.filter(g => DIRS[g.dir]).length;
+  const guideBtn = document.getElementById('guideBtn');
+  let guideOn = false;
+  try { guideOn = localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) {}
+  function renderGuide() {
+    guideBtn.setAttribute('aria-pressed', guideOn);
+    guideBtn.textContent = `🧭 방향 ${guideOn ? '켬' : '끔'}`;
+  }
+  guideBtn.onclick = () => {
+    guideOn = !guideOn; renderGuide();
+    try { localStorage.setItem(GUIDE_KEY, guideOn ? '1' : '0'); } catch (e) {}
+    track('guide_toggled', { ...gameProps(), on: guideOn, guesses: state.guesses.length });
+  };
+  renderGuide();
 
   // ---------- 목록 ----------
   const fmtKm = km => km < 1 ? `${Math.round(km * 1000)}m`
@@ -1125,7 +1158,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       row.className = 'row' + (g === latest ? ' latest' : '');
       row.innerHTML = `<span class="n">${n + 1}</span>
         <span class="nm"><b></b><span></span></span>
-        <span class="km"><i class="dot" style="background:${win || found ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : found ? '정답 나라' : fmtKm(g.km)}</span>`;
+        <span class="km"><i class="dot" style="background:${win || found ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : found ? '정답 나라' : fmtKm(g.km)}${dirHtml(g)}</span>`;
       row.querySelector('b').textContent = f.short;
       row.querySelector('.nm span').textContent = f.areaShort;
       row.onclick = () => { setSheet(false); select(i); zoomTo(i, tz.k); };
@@ -1151,7 +1184,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
   function shareText() {
     const n = state.guesses.length;
-    const head = state.status === 'won' ? `${n}번 만에 찾음` : `포기 (${n}번 시도)`;
+    const head = (state.status === 'won' ? `${n}번 만에 찾음` : `포기 (${n}번 시도)`) + (guideUses() ? ` · 방향 가이드 ${guideUses()}번` : '');
     const url = modeKey === 'world' ? 'https://yogijjeum.com/world' : 'https://yogijjeum.com';
     return `요기쯤 ${MODE.label} #${puzzle.number} ${head}\n${emoLine()}\n${url}`;
   }
@@ -1167,13 +1200,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
       <p class="ans"></p>
       ${marksLine()}
+      ${guideUses() ? `<p class="used">🧭 방향 가이드 ${guideUses()}번</p>` : ''}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
     </div>`;
     resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
     const btn = resultBox.querySelector('#share');
     btn.onclick = async () => {
       const txt = shareText();
-      track('result_copied', { ...gameProps(), status: state.status, guesses: state.guesses.length });
+      track('result_copied', { ...gameProps(), status: state.status, guesses: state.guesses.length, guide_uses: guideUses() });
       try { await navigator.clipboard.writeText(txt); btn.textContent = '복사했어요'; }
       catch (e) {
         const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'width:100%;height:80px;margin-top:6px;font:inherit;color:var(--ink)';
@@ -1214,7 +1248,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     api(apiPath('/give-up'), {})
       .then(async res => {
         state.status = 'gave'; state.answerCode = res.code;
-        track('game_given_up', { ...gameProps(), guesses: state.guesses.length, stage: layer.key });
+        track('game_given_up', { ...gameProps(), guesses: state.guesses.length, stage: layer.key, guide_uses: guideUses() });
         save();
         setSheet(false);
         await showAnswerStage();
@@ -1284,7 +1318,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     if (state.status === 'play' && last) {
       const f = layer.feats[layer.byCode.get(last.code)];
       sum.innerHTML = `<i class="dot" style="background:var(--${tierOf(last.km, last.stage).key})"></i><span></span>`;
-      sum.querySelector('span').textContent = `${state.guesses.length}번째 · ${f ? f.short : ''} ${fmtKm(last.km)}`;
+      sum.querySelector('span').textContent = `${state.guesses.length}번째 · ${f ? f.short : ''} ${fmtKm(last.km)}${DIRS[last.dir] ? ' ' + DIRS[last.dir][0] : ''}`;
     } else if (state.status === 'play' && layer.key === 'detail') {
       sum.innerHTML = `<span>정답 나라 <b>${escapeHtml(countryNames.get(layer.iso) || '')}</b> · 이제 지역을 찾아요</span>`;
     } else if (state.status === 'play') {

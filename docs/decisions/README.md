@@ -30,3 +30,4 @@
 | [009](009-auto-deploy.md) | main에 머지하면 자동으로 배포한다 | 2026-12-03 |
 | [010](010-error-tracking.md) | 에러 추적은 백엔드 Sentry, 프론트 PostHog | 2026-12-03 |
 | [011](011-preview-uses-prod-api.md) | PR 미리보기(*.yogijjeum.pages.dev)도 운영 API 를 부른다 | 2026-12-03 |
+| [012](012-direction-guide.md) | 방향 가이드는 켜고 끌 수 있고, 쓴 횟수가 결과에 남는다 | 2026-12-04 |
