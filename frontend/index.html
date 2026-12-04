@@ -175,6 +175,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .rec-sum > div + div { border-left: 1px solid var(--line); }
 .rec-sum dd { margin: 0; height: 40px; display: grid; place-items: center; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
 .rec-sum dt { font-size: 12px; line-height: 1.35; color: var(--muted); }
+.rec-sum dd small { margin-left: 1px; font-size: 14px; font-weight: 700; }
+.rec-sum > div:nth-child(n+5) { grid-column: span 2; border-top: 1px solid var(--line); }
+.rec-sum > div:nth-child(5) { border-left: 0; }
 /* 연속 기록: 불 모양 안에 숫자. 0일이면 불이 꺼진 색 */
 .flame { position: relative; width: 33px; height: 40px; }
 .flame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); }
@@ -1337,7 +1340,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       let s = null;
       try { s = JSON.parse(localStorage.getItem(key)); } catch (e) {}
       if (!s || !Array.isArray(s.guesses) || (!s.guesses.length && s.status !== 'gave')) continue; // 하나도 안 고르고 포기한 날도 센다
-      const r = { date: m[1], no: +m[2], status: s.status || 'play', guide: s.guesses.filter(hasDir).length };
+      const r = { date: m[1], no: +m[2], status: s.status || 'play', n: s.guesses.length, guide: s.guesses.filter(hasDir).length };
       const o = days.get(r.date);
       if (!o || rank(r) > rank(o)) days.set(r.date, r);
     }
@@ -1349,6 +1352,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     // 연속: 오늘부터 거꾸로 하루도 빠짐없이 찾은 날 수. 가이드를 썼어도 이어지고, 포기하거나 안 한 날에 끊긴다
     let streak = 0;
     for (let t = Date.parse(puzzle.date); days.get(new Date(t).toISOString().slice(0, 10))?.status === 'won'; t -= 864e5) streak++;
+    // 평균·최단은 찾은 날만. 정답을 고른 것까지 센 추측 수(결과의 'N번 만에'와 같다)
+    const tries = won.map(r => r.n);
+    const times = v => tries.length ? `<span>${v}<small>번</small></span>` : '-';
     el.innerHTML = `
       <div class="rec-top"><h3>지금까지 기록</h3><span>이 브라우저 기준</span></div>
       <dl class="rec-sum">
@@ -1356,9 +1362,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
           <dt>연속 기록</dt>
           <dd><span class="flame"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C21 8 32 14 32 28C32 37 26 43 18 43C10 43 4 37 4 28C4 22 7 17 11 13C11 18 13 21 15 22C14 14 16 7 18 1Z"/></svg><b>${streak}</b></span></dd>
         </div>
+        <div><dt>도전한 날</dt><dd>${all.length}</dd></div>
         <div><dt>가이드 없이<br>찾은 날</dt><dd>${won.filter(r => !r.guide).length}</dd></div>
         <div><dt>가이드 쓰고<br>찾은 날</dt><dd>${won.filter(r => r.guide).length}</dd></div>
-        <div><dt>포기한 날</dt><dd>${all.filter(r => r.status === 'gave').length}</dd></div>
+        <div title="찾은 날만 셉니다"><dt>평균 시도</dt><dd>${times(Math.round(tries.reduce((a, b) => a + b, 0) / tries.length * 10) / 10)}</dd></div>
+        <div title="가장 적게 골라서 찾은 날"><dt>최단 기록</dt><dd>${times(Math.min(...tries))}</dd></div>
       </dl>`;
   }
 
