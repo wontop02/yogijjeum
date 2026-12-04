@@ -83,9 +83,9 @@ class PuzzleAcceptanceTest {
 
     @Test
     void 방향_가이드를_켜고_틀린_동을_고르면_정답_쪽_방위도_알려준다() {
-        guessWithGuide("dong", "1111051500").statusCode(200) // 서울 종로구 → 전남 광양 옥룡면, 남남동
+        guessWithGuide("dong", "1111051500").statusCode(200) // 서울 종로구 → 전남 광양 옥룡면, 168도라 남쪽
                 .body("distanceKm", equalTo(287.146f))
-                .body("bearing", equalTo(168));
+                .body("bearing", equalTo(180));
     }
 
     @Test
@@ -146,7 +146,7 @@ class PuzzleAcceptanceTest {
     void 방향_가이드를_켜고_틀린_나라를_고르면_정답_나라_쪽_방향을_알려준다() {
         guessWithGuide("world", "JPN").statusCode(200) // 일본 → 멕시코, 태평양 건너 동쪽
                 .body("countryCorrect", equalTo(false))
-                .body("bearing", equalTo(97));
+                .body("bearing", equalTo(90));
     }
 
     @Test
@@ -158,8 +158,8 @@ class PuzzleAcceptanceTest {
 
     @Test
     void 방향_가이드를_켜고_정답_나라_안의_틀린_지역을_고르면_방향을_알려준다() {
-        guessWithGuide("world", WORLD_OTHER_IN_MEX).statusCode(200) // Atlapexco → Huichapan
-                .body("bearing", equalTo(242));
+        guessWithGuide("world", WORLD_OTHER_IN_MEX).statusCode(200) // Atlapexco → Huichapan, 남서쪽
+                .body("bearing", equalTo(225));
     }
 
     @Test

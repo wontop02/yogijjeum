@@ -8,7 +8,7 @@ package com.yogijjeum.puzzle.dto;
  * @param countryCorrect 세계 모드 1단계에서 정답 나라를 맞혔는지. 동네 모드와 2단계에서는 null
  * @param answer         맞혔을 때만 채워지는 정답 지역
  * @param bearing        방향 가이드를 켜고 골랐을 때만 채워지는, 고른 곳에서 본 정답 쪽 방위
- *                       (북쪽에서 시계 방향, 0~359 도). 맞혔거나 정답 나라를 골랐으면 null
+ *                       (북쪽에서 시계 방향, 0·45·…·315 도의 8방향). 맞혔거나 정답 나라를 골랐으면 null
  */
 public record GuessResponse(String regionCode, double distanceKm, boolean correct, Boolean countryCorrect,
                             RegionResponse answer, Integer bearing) {
@@ -26,8 +26,9 @@ public record GuessResponse(String regionCode, double distanceKm, boolean correc
                 countryCorrect ? null : degrees(bearing));
     }
 
+    // 정확한 각도는 주지 않고 가까운 8방향(45도 단위)으로 반올림한다
     private static Integer degrees(Double bearing) {
-        return bearing == null ? null : (int) Math.floorMod(Math.round(bearing), 360L);
+        return bearing == null ? null : (int) Math.floorMod(Math.round(bearing / 45) * 45, 360L);
     }
 
     private static double round(double km) {
