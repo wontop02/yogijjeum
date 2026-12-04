@@ -25,14 +25,16 @@ public record Coordinate(double lat, double lng) {
     }
 
     /**
-     * 이 좌표에서 본 상대 좌표의 8방향. 프론트 지도가 메르카토르라서, 지도 위 두 점을 이은 직선 방향과 같은
-     * 항정선(rhumb line) 방위를 쓴다. 경도 차이는 날짜변경선을 넘는 짧은 쪽으로 잰다(세계 지도가 옆으로 이어져 있다).
+     * 이 좌표에서 본 상대 좌표의 방위(북쪽에서 시계 방향, 0 이상 360 미만 도). 프론트 지도가 메르카토르라서,
+     * 지도 위 두 점을 이은 직선 방향과 같은 항정선(rhumb line) 방위를 쓴다.
+     * 경도 차이는 날짜변경선을 넘는 짧은 쪽으로 잰다(세계 지도가 옆으로 이어져 있다).
      */
-    public Compass compassTo(Coordinate other) {
+    public double bearingTo(Coordinate other) {
         double dLng = Math.toRadians(other.lng - lng);
         dLng = Math.atan2(Math.sin(dLng), Math.cos(dLng));
         double dPsi = mercatorY(other.lat) - mercatorY(lat);
-        return Compass.of(Math.toDegrees(Math.atan2(dLng, dPsi)));
+        double degrees = Math.toDegrees(Math.atan2(dLng, dPsi));
+        return degrees < 0 ? degrees + 360 : degrees;
     }
 
     private static double mercatorY(double latDegrees) {

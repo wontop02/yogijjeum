@@ -38,7 +38,7 @@ public class PuzzleService {
         return new TodayPuzzleResponse(mode.path(), puzzle.getPuzzleNumber(), puzzle.getPuzzleDate(), count);
     }
 
-    /** @param guide 방향 가이드를 켜고 골랐으면 true. 틀렸을 때 정답 쪽 8방향을 같이 준다 */
+    /** @param guide 방향 가이드를 켜고 골랐으면 true. 틀렸을 때 정답 쪽 방위를 같이 준다 */
     public GuessResponse guess(GameMode mode, String regionCode, boolean guide) {
         DailyPuzzle puzzle = todayPuzzle(mode);
         Region answer = answerOf(puzzle);
@@ -46,7 +46,7 @@ public class PuzzleService {
             Region guessed = find(catalog.dong(), regionCode);
             return puzzle.isAnswer(regionCode)
                     ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
-                    : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.compassTo(answer) : null);
+                    : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.bearingTo(answer) : null);
         }
         return guessWorld(puzzle, answer, regionCode, guide);
     }
@@ -63,7 +63,7 @@ public class PuzzleService {
             Region guessed = find(catalog.worldCountries(), regionCode);
             Region target = find(catalog.worldCountries(), answerCountry);
             return GuessResponse.country(regionCode, guessed.distanceKmTo(target), regionCode.equals(answerCountry),
-                    guide ? guessed.compassTo(target) : null);
+                    guide ? guessed.bearingTo(target) : null);
         }
         if (!RegionCatalog.countryOf(regionCode).equals(answerCountry)) {
             throw new BadRequestException("정답 나라 안의 지역만 고를 수 있습니다: " + regionCode);
@@ -71,7 +71,7 @@ public class PuzzleService {
         Region guessed = find(detailOf(answerCountry), regionCode);
         return puzzle.isAnswer(regionCode)
                 ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
-                : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.compassTo(answer) : null);
+                : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.bearingTo(answer) : null);
     }
 
     private DailyPuzzle todayPuzzle(GameMode mode) {

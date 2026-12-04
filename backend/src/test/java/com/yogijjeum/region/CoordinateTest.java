@@ -24,12 +24,13 @@ class CoordinateTest {
     }
 
     @Test
-    void 부산은_서울에서_남동쪽이고_서울은_부산에서_북서쪽이다() {
+    void 방위는_북쪽에서_시계_방향_각도이고_반대로_보면_180도_차이다() {
         Coordinate seoul = new Coordinate(37.5663, 126.9779);
         Coordinate busan = new Coordinate(35.1798, 129.0750);
 
-        assertThat(seoul.compassTo(busan)).isEqualTo(Compass.SE);
-        assertThat(busan.compassTo(seoul)).isEqualTo(Compass.NW);
+        assertThat(seoul.bearingTo(busan)).isCloseTo(144.7, within(0.1));
+        assertThat(busan.bearingTo(seoul)).isCloseTo(324.7, within(0.1));
+        assertThat(new Coordinate(0, 0).bearingTo(new Coordinate(10, 0))).isCloseTo(0, within(1e-9));
     }
 
     @Test
@@ -37,8 +38,8 @@ class CoordinateTest {
         Coordinate westOfLine = new Coordinate(0, 179);
         Coordinate eastOfLine = new Coordinate(0, -179);
 
-        assertThat(westOfLine.compassTo(eastOfLine)).isEqualTo(Compass.E);
-        assertThat(eastOfLine.compassTo(westOfLine)).isEqualTo(Compass.W);
+        assertThat(westOfLine.bearingTo(eastOfLine)).isCloseTo(90, within(1e-9));
+        assertThat(eastOfLine.bearingTo(westOfLine)).isCloseTo(270, within(1e-9));
     }
 
     @Test

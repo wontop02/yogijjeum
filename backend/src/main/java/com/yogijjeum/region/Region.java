@@ -15,7 +15,7 @@ public record Region(String code, String name, String areaName, String fullName,
         return center.distanceKmTo(other.center);
     }
 
-    public Compass compassTo(Region other) {
-        return center.compassTo(other.center);
+    public double bearingTo(Region other) {
+        return center.bearingTo(other.center);
     }
 }
