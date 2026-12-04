@@ -103,15 +103,25 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .sugg li { padding: 8px 10px; border-radius: 2px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 .sugg li small { color: var(--muted); text-align: right; }
 .sugg li[aria-selected="true"], .sugg li:hover { background: var(--panel-2); }
-.sel { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sel { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .sel-name { flex: 1; min-width: 0; line-height: 1.35; }
 .sel-name b { display: block; font-size: 15px; }
 .sel-name span { color: var(--muted); font-size: 13px; }
 .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 11px 18px; font-weight: 700; white-space: nowrap; }
 .go:not(:disabled):hover { filter: brightness(0.94); }
 .go:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
-.guide { flex: none; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
-.guide[aria-pressed="true"] { border-color: var(--ink); background: var(--panel-2); color: var(--ink); }
+.guide { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.guide[aria-checked="true"] { border-color: var(--ink); color: var(--ink); }
+.guide .sw { position: relative; flex: none; width: 24px; height: 14px; border-radius: 7px; background: var(--line-strong); transition: background .15s; }
+.guide .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); transition: transform .15s; }
+.guide[aria-checked="true"] .sw { background: var(--accent); }
+.guide[aria-checked="true"] .sw::after { transform: translateX(10px); }
+/* 방향 가이드 설명 말풍선: .sel 위에 가로로 꽉 차게, 꼬리(--ax)는 버튼 가운데를 가리킨다 */
+.guide-tip { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 8; margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; pointer-events: none; }
+.guide-tip::after { content: ""; position: absolute; top: 100%; right: calc(var(--ax, 120px) - 6px); border: 6px solid transparent; border-top-color: var(--ink); }
+.guide-tip b { color: inherit; }
+.guide-tip.show, .guide:focus-visible ~ .guide-tip { opacity: 1; visibility: visible; }
+@media (hover: hover) { .guide:hover ~ .guide-tip { opacity: 1; visibility: visible; } }
 .dir { font-weight: 700; }
 .err { margin: 0; color: var(--hot); font-size: 13px; line-height: 1.5; }
 
@@ -273,8 +283,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       </div>
       <div class="sel">
         <div class="sel-name" id="selName"></div>
-        <button class="guide" id="guideBtn" type="button" aria-pressed="false" aria-label="방향 가이드" title="켜고 고르면 정답 쪽 방향이 화살표로 나와요. 쓴 횟수는 결과에 남아요"></button>
+        <button class="guide" id="guideBtn" type="button" role="switch" aria-checked="false" aria-describedby="guideTip"><i class="sw" aria-hidden="true"></i>방향 가이드</button>
         <button class="go" id="go" disabled>요기쯤!</button>
+        <p class="guide-tip" id="guideTip" role="tooltip"></p>
       </div>
       <p class="err" id="err" role="alert" hidden></p>
     </div>
@@ -434,7 +445,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
 
-막히면 <b>🧭 방향</b>을 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 주고, 쓴 횟수는 결과에 남아요.
+막히면 <b>방향 가이드</b>를 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 대신 쓴 횟수가 결과와 공유 글에 남아요.
 
 매일 자정에 새 문제가 나와요.`,
       credit: () => '경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> (CC BY 4.0) · 통계청 SGIS · 단순화해서 씀',
@@ -449,7 +460,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
 지도에서 누르거나 이름으로 검색한 뒤 <b>요기쯤!</b>을 누르세요. ${DOUBLE_TAP}해도 돼요.
 
-막히면 <b>🧭 방향</b>을 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 주고, 쓴 횟수는 결과에 남아요.
+막히면 <b>방향 가이드</b>를 켜 보세요. 켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 대신 쓴 횟수가 결과와 공유 글에 남아요.
 
 매일 자정에 새 문제가 나와요.`,
       credit: src => src
@@ -1108,13 +1119,31 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   const guideBtn = document.getElementById('guideBtn');
   let guideOn = false;
   try { guideOn = localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) {}
+  const guideTip = document.getElementById('guideTip');
+  let tipTimer;
   function renderGuide() {
-    guideBtn.setAttribute('aria-pressed', guideOn);
-    guideBtn.textContent = `🧭 방향 ${guideOn ? '켬' : '끔'}`;
+    guideBtn.setAttribute('aria-checked', guideOn);
+    const n = guideUses();
+    guideTip.innerHTML = `<b>🧭 방향 가이드 ${guideOn ? '켜짐' : '꺼짐'}</b><br>`
+      + `켜고 고르면 정답 쪽 방향을 화살표(↗)로 알려 줘요.<br>`
+      + `<b>쓴 횟수는 결과와 공유 글에 "방향 가이드 N번"으로 남아요.</b>${n ? ` 지금 ${n}번.` : ''}`;
   }
+  // 말풍선 꼬리가 버튼 가운데를 가리키게
+  function aimTip() {
+    const s = guideBtn.parentElement.getBoundingClientRect(), b = guideBtn.getBoundingClientRect();
+    guideTip.style.setProperty('--ax', `${s.right - b.left - b.width / 2}px`);
+  }
+  function flashTip(ms) {
+    aimTip(); guideTip.classList.add('show');
+    clearTimeout(tipTimer); tipTimer = setTimeout(() => guideTip.classList.remove('show'), ms);
+  }
+  guideBtn.addEventListener('pointerenter', aimTip);
+  guideBtn.addEventListener('focus', aimTip);
   guideBtn.onclick = () => {
     guideOn = !guideOn; renderGuide();
     try { localStorage.setItem(GUIDE_KEY, guideOn ? '1' : '0'); } catch (e) {}
+    // 손가락 화면은 마우스를 올릴 수 없으니, 켤 때는 설명을 잠깐 띄운다
+    if (guideOn) flashTip(4500); else { clearTimeout(tipTimer); guideTip.classList.remove('show'); }
     track('guide_toggled', { ...gameProps(), on: guideOn, guesses: state.guesses.length });
   };
   renderGuide();
@@ -1271,7 +1300,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function renderAll() {
     if (!layer) return;
     document.getElementById('puzzleNo').textContent = `#${puzzle.number} · ${puzzle.date.replaceAll('-', '.')}` + (state.guesses.length ? ` · ${state.guesses.length}번째` : '');
-    renderList(); renderResult(); renderFoot(); renderSheet(); draw();
+    renderList(); renderResult(); renderFoot(); renderSheet(); renderGuide(); draw();
   }
 
   // ---------- 폰 아래 시트 ----------
