@@ -920,7 +920,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       const [x, y] = toScreen([feats[i].c[0] + off, feats[i].c[1]]);
       const km = kmOf(feats[i].code);
       const w = ctx.measureText(feats[i].short + (km > 0 ? ` ${fmtKm(km)}` : '')).width / 2 + 6;
-      const box = [x - w, y - 22, x + w, y + 6];
+      const arrow = km > 0 && Number.isFinite(dirOf(feats[i].code));
+      const box = [x - w - (arrow ? 8 : 0), y - 22, x + w + (arrow ? 7 : 0), y + 6];
       if (boxes.some(o => box[0] < o[2] && o[0] < box[2] && box[1] < o[3] && o[1] < box[3])) hidden.add(`${i}:${off}`);
       else boxes.push(box);
     }
