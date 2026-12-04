@@ -169,17 +169,18 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .rec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .rec-top h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .rec-top span { font-size: 12px; color: var(--muted); }
-.rec-sum { display: flex; align-items: center; gap: 18px; }
-/* 연속 기록: 불 모양 안에 숫자, 아래에 이름. 0일이면 불이 꺼진 색 */
-.streak { flex: none; display: grid; justify-items: center; gap: 3px; font-size: 12px; color: var(--muted); }
-.flame { position: relative; width: 36px; height: 44px; }
+/* 네 칸 카드: 칸마다 위에 숫자, 아래에 이름. 숫자 자리는 불 높이에 맞춰 같은 높이로 */
+.rec-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+.rec-sum > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; gap: 6px; padding: 12px 4px 11px; text-align: center; }
+.rec-sum > div + div { border-left: 1px solid var(--line); }
+.rec-sum dd { margin: 0; height: 40px; display: grid; place-items: center; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.rec-sum dt { font-size: 12px; line-height: 1.35; color: var(--muted); }
+/* 연속 기록: 불 모양 안에 숫자. 0일이면 불이 꺼진 색 */
+.flame { position: relative; width: 33px; height: 40px; }
 .flame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); }
-.flame b { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 16px; font-weight: 800; color: var(--accent-ink); }
+.flame b { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 16px; font-weight: 800; color: var(--accent-ink); }
 .streak.off .flame svg { fill: var(--panel-2); stroke: var(--line); }
 .streak.off .flame b { color: var(--muted); }
-.rec-list { flex: 1; min-width: 0; display: grid; gap: 5px; margin: 0; }
-.rec-list div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
-.rec-list dd { margin: 0; color: var(--ink); font-weight: 700; }
 /* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
 .marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
 .marks i { width: 12px; height: 12px; border-radius: 2px; }
@@ -1350,17 +1351,15 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     for (let t = Date.parse(puzzle.date); days.get(new Date(t).toISOString().slice(0, 10))?.status === 'won'; t -= 864e5) streak++;
     el.innerHTML = `
       <div class="rec-top"><h3>지금까지 기록</h3><span>이 브라우저 기준</span></div>
-      <div class="rec-sum">
+      <dl class="rec-sum">
         <div class="streak${streak ? '' : ' off'}" title="하루도 빠짐없이 찾은 날 수. 포기하거나 안 한 날이 있으면 끊겨요">
-          <div class="flame"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C21 8 32 14 32 28C32 37 26 43 18 43C10 43 4 37 4 28C4 22 7 17 11 13C11 18 13 21 15 22C14 14 16 7 18 1Z"/></svg><b>${streak}</b></div>
-          연속 기록
+          <dt>연속 기록</dt>
+          <dd><span class="flame"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C21 8 32 14 32 28C32 37 26 43 18 43C10 43 4 37 4 28C4 22 7 17 11 13C11 18 13 21 15 22C14 14 16 7 18 1Z"/></svg><b>${streak}</b></span></dd>
         </div>
-        <dl class="rec-list">
-          <div><dt>가이드 없이 찾은 날</dt><dd>${won.filter(r => !r.guide).length}</dd></div>
-          <div><dt>가이드 쓰고 찾은 날</dt><dd>${won.filter(r => r.guide).length}</dd></div>
-          <div><dt>포기한 날</dt><dd>${all.filter(r => r.status === 'gave').length}</dd></div>
-        </dl>
-      </div>`;
+        <div><dt>가이드 없이<br>찾은 날</dt><dd>${won.filter(r => !r.guide).length}</dd></div>
+        <div><dt>가이드 쓰고<br>찾은 날</dt><dd>${won.filter(r => r.guide).length}</dd></div>
+        <div><dt>포기한 날</dt><dd>${all.filter(r => r.status === 'gave').length}</dd></div>
+      </dl>`;
   }
 
   function tick() {
