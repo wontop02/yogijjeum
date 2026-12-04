@@ -164,6 +164,26 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .next { font-size: 13px; color: var(--muted); }
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .result .go { padding: 10px 16px; }
+/* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
+.rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.rec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rec-top h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.rec-top span { font-size: 12px; color: var(--muted); }
+/* 네 칸 카드: 칸마다 위에 숫자, 아래에 이름. 숫자 자리는 불 높이에 맞춰 같은 높이로 */
+.rec-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+.rec-sum > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; gap: 6px; padding: 12px 4px 11px; text-align: center; }
+.rec-sum > div + div { border-left: 1px solid var(--line); }
+.rec-sum dd { margin: 0; height: 40px; display: grid; place-items: center; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.rec-sum dt { font-size: 12px; line-height: 1.35; color: var(--muted); }
+.rec-sum dd small { margin-left: 1px; font-size: 14px; font-weight: 700; }
+.rec-sum > div:nth-child(n+5) { grid-column: span 2; border-top: 1px solid var(--line); }
+.rec-sum > div:nth-child(5) { border-left: 0; }
+/* 연속 기록: 불 모양 안에 숫자. 0일이면 불이 꺼진 색 */
+.flame { position: relative; width: 33px; height: 40px; }
+.flame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); }
+.flame b { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 16px; font-weight: 800; color: var(--accent-ink); }
+.streak.off .flame svg { fill: var(--panel-2); stroke: var(--line); }
+.streak.off .flame b { color: var(--muted); }
 /* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
 .marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
 .marks i { width: 12px; height: 12px; border-radius: 2px; }
@@ -219,6 +239,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   .panel:not(.open) { overflow: visible; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .panel:not(.open) > :is(.head, .list-wrap, .foot) { display: none; }
   .panel:not(.open) .picker { border-bottom: 0; padding-top: 4px; }
+  .panel:not(.open) .rec { display: none; } /* 지금까지 기록은 시트를 펼쳤을 때만. 접힌 시트가 지도를 덜 가리게 */
   .panel:not(.open) .sugg { top: auto; bottom: calc(100% + 4px); z-index: 7; } /* 접혀 있으면 추천 목록을 입력칸 위(지도 쪽)로 연다 */
   .sheet-bar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 6; width: 100%; min-height: 48px;
     padding: 16px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
@@ -1285,7 +1306,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       ${marksLine()}
       ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 사용</p>` : ''}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
+      <section class="rec" aria-label="지금까지 기록"></section>
     </div>`;
+    renderRecords(resultBox.querySelector('.rec'));
     resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
     const btn = resultBox.querySelector('#share');
     btn.onclick = async () => {
@@ -1300,6 +1323,53 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     p.hidden = true;
     tick();
   }
+
+  // ---------- 지금까지 기록 ----------
+  // 이 브라우저에 남은 이 모드의 날마다 결과. 같은 날 키가 여럿이면(번호를 새로 센 날) 끝낸 기록, 그다음 나중 번호를 쓴다.
+  // 1번 문제 날짜보다 앞선 기록(시험 기간)은 세지 않는다
+  function dayRecords() {
+    const re = new RegExp(`^yogi:${modeKey}:(\\d{4}-\\d{2}-\\d{2}):(\\d+)$`);
+    const start = Date.parse(puzzle.date) - (puzzle.number - 1) * 864e5;
+    const days = new Map();
+    const rank = r => (r.status !== 'play') * 1e9 + r.no;
+    let keys = [];
+    try { keys = Object.keys(localStorage); } catch (e) {}
+    for (const key of keys) {
+      const m = re.exec(key);
+      if (!m || Date.parse(m[1]) < start) continue;
+      let s = null;
+      try { s = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+      if (!s || !Array.isArray(s.guesses) || (!s.guesses.length && s.status !== 'gave')) continue; // 하나도 안 고르고 포기한 날도 센다
+      const r = { date: m[1], no: +m[2], status: s.status || 'play', n: s.guesses.length, guide: s.guesses.filter(hasDir).length };
+      const o = days.get(r.date);
+      if (!o || rank(r) > rank(o)) days.set(r.date, r);
+    }
+    return days;
+  }
+  function renderRecords(el) {
+    const days = dayRecords(), all = [...days.values()];
+    const won = all.filter(r => r.status === 'won');
+    // 연속: 오늘부터 거꾸로 하루도 빠짐없이 찾은 날 수. 가이드를 썼어도 이어지고, 포기하거나 안 한 날에 끊긴다
+    let streak = 0;
+    for (let t = Date.parse(puzzle.date); days.get(new Date(t).toISOString().slice(0, 10))?.status === 'won'; t -= 864e5) streak++;
+    // 평균·최단은 찾은 날만. 정답을 고른 것까지 센 추측 수(결과의 'N번 만에'와 같다)
+    const tries = won.map(r => r.n);
+    const times = v => tries.length ? `<span>${v}<small>번</small></span>` : '-';
+    el.innerHTML = `
+      <div class="rec-top"><h3>지금까지 기록</h3><span>이 브라우저 기준</span></div>
+      <dl class="rec-sum">
+        <div class="streak${streak ? '' : ' off'}" title="하루도 빠짐없이 찾은 날 수. 포기하거나 안 한 날이 있으면 끊겨요">
+          <dt>연속 기록</dt>
+          <dd><span class="flame"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C21 8 32 14 32 28C32 37 26 43 18 43C10 43 4 37 4 28C4 22 7 17 11 13C11 18 13 21 15 22C14 14 16 7 18 1Z"/></svg><b>${streak}</b></span></dd>
+        </div>
+        <div><dt>도전한 날</dt><dd>${all.length}</dd></div>
+        <div><dt>가이드 없이<br>찾은 날</dt><dd>${won.filter(r => !r.guide).length}</dd></div>
+        <div><dt>가이드 쓰고<br>찾은 날</dt><dd>${won.filter(r => r.guide).length}</dd></div>
+        <div title="찾은 날만 셉니다"><dt>평균 시도</dt><dd>${times(Math.round(tries.reduce((a, b) => a + b, 0) / tries.length * 10) / 10)}</dd></div>
+        <div title="가장 적게 골라서 찾은 날"><dt>최단 기록</dt><dd>${times(Math.min(...tries))}</dd></div>
+      </dl>`;
+  }
+
   function tick() {
     const el = document.getElementById('next');
     if (!el) return;
