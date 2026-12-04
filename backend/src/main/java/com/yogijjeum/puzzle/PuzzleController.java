@@ -30,7 +30,7 @@ public class PuzzleController {
 
     @PostMapping("/guesses")
     public GuessResponse guess(@PathVariable String mode, @Valid @RequestBody GuessRequest request) {
-        return puzzleService.guess(GameMode.fromPath(mode), request.regionCode());
+        return puzzleService.guess(GameMode.fromPath(mode), request.regionCode(), request.wantsDirection());
     }
 
     @PostMapping("/give-up")

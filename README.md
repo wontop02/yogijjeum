@@ -1,6 +1,6 @@
 # 요기쯤
 
-매일 하나씩 숨겨진 장소를 지도에서 찾는 게임. 지역을 고를 때마다 정답까지의 거리(중심점 사이, km)만 알려 준다. 방향은 알려 주지 않는다.
+매일 하나씩 숨겨진 장소를 지도에서 찾는 게임. 지역을 고를 때마다 정답까지의 거리(중심점 사이, km)를 알려 준다. 방향은 기본으로 알려 주지 않고, 방향 가이드를 켜고 고른 추측에만 정답 쪽을 가리키는 화살표를 보여 준다. 가이드를 쓴 횟수는 결과와 공유 글에 남는다.
 
 | 모드 | 진행 | 주소 |
 |---|---|---|
@@ -47,11 +47,12 @@ cd backend && ./gradlew test
 | 메서드 | 경로 | 설명 |
 |---|---|---|
 | GET | `/api/puzzles/{mode}/today` | 오늘 문제 번호·날짜·전체 지역 수. 정답은 주지 않는다 |
-| POST | `/api/puzzles/{mode}/today/guesses` | 본문 `{"regionCode": "1111051500"}`. 정답까지 거리(km)와 정답 여부. 맞혔을 때만 정답 지역 정보를 준다. 세계 모드는 나라 코드(`JPN`)를 보내면 1단계, `나라:지역` 코드를 보내면 2단계이고, 1단계 응답의 `countryCorrect`로 정답 나라인지 알려 준다 |
+| POST | `/api/puzzles/{mode}/today/guesses` | 본문 `{"regionCode": "1111051500"}`. 정답까지 거리(km)와 정답 여부. 맞혔을 때만 정답 지역 정보를 준다. 본문에 `"guide": true` 를 넣으면 틀렸을 때 고른 곳에서 본 정답 쪽 방위(`bearing`: 북쪽에서 시계 방향, 0·45·…·315 도의 8방향)도 준다. 세계 모드는 나라 코드(`JPN`)를 보내면 1단계, `나라:지역` 코드를 보내면 2단계이고, 1단계 응답의 `countryCorrect`로 정답 나라인지 알려 준다 |
 | POST | `/api/puzzles/{mode}/today/give-up` | 오늘 정답 지역 정보 |
 
 - "오늘"은 한국 시간 기준이고 두 모드 모두 2026-12-03 이 1번 문제다 (12-02~12-03 시험 기간 기록은 `V2__reset_to_day1.sql` 로 지웠다).
 - 정답은 모드·날짜별로 처음 요청이 왔을 때 정해서 DB에 저장한다. 공식은 `AnswerPicker`에 있다. 동네 모드는 프로토타입과 같은 값이다.
+- 방향은 두 중심점 사이의 항정선 방위(메르카토르 지도에서 두 점을 이은 직선 방향)를 45도 단위(8방향)로 반올림한 것이다. 경도는 날짜변경선을 넘는 짧은 쪽으로 잰다.
 - 거리는 두 지역 중심점 사이의 대원 거리다. 세계 1단계는 고른 나라의 중심에서 정답 나라의 중심까지다. 중심점은 `backend/src/main/resources/regions/` 의 CSV에 있고, 경계 데이터를 바꾸면 `scripts/export-regions.mjs` 로 다시 만든다.
 - 운영(`prod` 프로필)은 PostgreSQL(Neon)을 쓰고 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS` 환경 변수가 필요하다. 테이블은 Flyway가 만든다. 로컬과 테스트는 H2를 PostgreSQL 모드로 쓴다.
 - 배포 방법은 [docs/deploy.md](docs/deploy.md) (Cloudflare Pages + Fly.io + Neon).
@@ -67,13 +68,14 @@ PostHog **요기쯤 조직 > Default project** (US Cloud)에 쌓는다. 키는 `
 |---|---|---|
 | `$pageview` | 페이지를 열 때 | |
 | `game_opened` | 오늘 문제를 불러왔을 때 | `mode`, `puzzle`, `state`(new/resumed/finished) |
-| `guess_made` | 추측할 때마다 | `stage`, `guess_no`, `km`, `correct`, `country_correct` |
+| `guess_made` | 추측할 때마다 | `stage`, `guess_no`, `km`, `correct`, `country_correct`, `guide`(화살표를 받았는지) |
+| `guide_toggled` | 방향 가이드를 켜거나 껐을 때 | `on`, `guesses` |
 | `country_found` | 세계 모드에서 정답 나라를 맞혔을 때 | `country`, `guesses` |
-| `game_won` | 정답을 맞혔을 때 | `guesses`, `country_guesses`, `detail_guesses` |
+| `game_won` | 정답을 맞혔을 때 | `guesses`, `country_guesses`, `detail_guesses`, `guide_uses` |
 | `giveup_clicked` | 포기하기 버튼을 눌러 확인 창이 떴을 때 | `guesses`, `stage` |
 | `giveup_canceled` | 확인 창에서 계속 찾기를 골랐을 때 | `guesses`, `stage` |
-| `game_given_up` | 포기했을 때 | `guesses`, `stage` |
-| `result_copied` | 결과 복사를 눌렀을 때 | `status`, `guesses` |
+| `game_given_up` | 포기했을 때 | `guesses`, `stage`, `guide_uses` |
+| `result_copied` | 결과 복사를 눌렀을 때 | `status`, `guesses`, `guide_uses` |
 | `feedback_opened` | 의견 보내기 창이 열렸을 때 | `status`, `guesses` |
 | `credits_opened` | 전체 출처 창을 열었을 때 | |
 | `load_failed` | 게임을 불러오지 못했을 때 | `message` |

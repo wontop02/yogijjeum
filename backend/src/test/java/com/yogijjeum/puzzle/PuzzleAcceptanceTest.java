@@ -44,7 +44,15 @@ class PuzzleAcceptanceTest {
     }
 
     private static io.restassured.response.ValidatableResponse guess(String mode, String code) {
-        return given().contentType(ContentType.JSON).body(Map.of("regionCode", code))
+        return post(mode, Map.of("regionCode", code));
+    }
+
+    private static io.restassured.response.ValidatableResponse guessWithGuide(String mode, String code) {
+        return post(mode, Map.of("regionCode", code, "guide", true));
+    }
+
+    private static io.restassured.response.ValidatableResponse post(String mode, Map<String, Object> body) {
+        return given().contentType(ContentType.JSON).body(body)
                 .when().post("/api/puzzles/" + mode + "/today/guesses")
                 .then();
     }
@@ -69,7 +77,22 @@ class PuzzleAcceptanceTest {
                 .body("correct", equalTo(false))
                 .body("distanceKm", equalTo(287.146f))
                 .body("countryCorrect", nullValue())
-                .body("answer", nullValue());
+                .body("answer", nullValue())
+                .body("bearing", nullValue());
+    }
+
+    @Test
+    void 방향_가이드를_켜고_틀린_동을_고르면_정답_쪽_방위도_알려준다() {
+        guessWithGuide("dong", "1111051500").statusCode(200) // 서울 종로구 → 전남 광양 옥룡면, 168도라 남쪽
+                .body("distanceKm", equalTo(287.146f))
+                .body("bearing", equalTo(180));
+    }
+
+    @Test
+    void 방향_가이드를_켜도_정답을_고르면_방향은_없다() {
+        guessWithGuide("dong", DONG_ANSWER).statusCode(200)
+                .body("correct", equalTo(true))
+                .body("bearing", nullValue());
     }
 
     @Test
@@ -117,6 +140,26 @@ class PuzzleAcceptanceTest {
                 .body("correct", equalTo(false))
                 .body("countryCorrect", equalTo(false))
                 .body("distanceKm", equalTo(10761.876f));
+    }
+
+    @Test
+    void 방향_가이드를_켜고_틀린_나라를_고르면_정답_나라_쪽_방향을_알려준다() {
+        guessWithGuide("world", "JPN").statusCode(200) // 일본 → 멕시코, 태평양 건너 동쪽
+                .body("countryCorrect", equalTo(false))
+                .body("bearing", equalTo(90));
+    }
+
+    @Test
+    void 방향_가이드를_켜고_정답_나라를_고르면_방향은_없다() {
+        guessWithGuide("world", "MEX").statusCode(200)
+                .body("countryCorrect", equalTo(true))
+                .body("bearing", nullValue());
+    }
+
+    @Test
+    void 방향_가이드를_켜고_정답_나라_안의_틀린_지역을_고르면_방향을_알려준다() {
+        guessWithGuide("world", WORLD_OTHER_IN_MEX).statusCode(200) // Atlapexco → Huichapan, 남서쪽
+                .body("bearing", equalTo(225));
     }
 
     @Test

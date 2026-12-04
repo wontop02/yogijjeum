@@ -38,16 +38,17 @@ public class PuzzleService {
         return new TodayPuzzleResponse(mode.path(), puzzle.getPuzzleNumber(), puzzle.getPuzzleDate(), count);
     }
 
-    public GuessResponse guess(GameMode mode, String regionCode) {
+    /** @param guide 방향 가이드를 켜고 골랐으면 true. 틀렸을 때 정답 쪽 방위를 같이 준다 */
+    public GuessResponse guess(GameMode mode, String regionCode, boolean guide) {
         DailyPuzzle puzzle = todayPuzzle(mode);
         Region answer = answerOf(puzzle);
         if (mode == GameMode.DONG) {
             Region guessed = find(catalog.dong(), regionCode);
             return puzzle.isAnswer(regionCode)
                     ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
-                    : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer));
+                    : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.bearingTo(answer) : null);
         }
-        return guessWorld(puzzle, answer, regionCode);
+        return guessWorld(puzzle, answer, regionCode, guide);
     }
 
     public RegionResponse giveUp(GameMode mode) {
@@ -55,13 +56,14 @@ public class PuzzleService {
     }
 
     /** 세계 모드: 나라 코드면 1단계, "나라:지역" 코드면 2단계 추측이다. */
-    private GuessResponse guessWorld(DailyPuzzle puzzle, Region answer, String regionCode) {
+    private GuessResponse guessWorld(DailyPuzzle puzzle, Region answer, String regionCode, boolean guide) {
         String answerCountry = RegionCatalog.countryOf(puzzle.getAnswerCode());
         if (regionCode.indexOf(':') < 0) {
             // 1단계: 고른 나라 중심점 → 정답 나라 중심점
             Region guessed = find(catalog.worldCountries(), regionCode);
             Region target = find(catalog.worldCountries(), answerCountry);
-            return GuessResponse.country(regionCode, guessed.distanceKmTo(target), regionCode.equals(answerCountry));
+            return GuessResponse.country(regionCode, guessed.distanceKmTo(target), regionCode.equals(answerCountry),
+                    guide ? guessed.bearingTo(target) : null);
         }
         if (!RegionCatalog.countryOf(regionCode).equals(answerCountry)) {
             throw new BadRequestException("정답 나라 안의 지역만 고를 수 있습니다: " + regionCode);
@@ -69,7 +71,7 @@ public class PuzzleService {
         Region guessed = find(detailOf(answerCountry), regionCode);
         return puzzle.isAnswer(regionCode)
                 ? GuessResponse.correct(regionCode, RegionResponse.from(answer))
-                : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer));
+                : GuessResponse.wrong(regionCode, guessed.distanceKmTo(answer), guide ? guessed.bearingTo(answer) : null);
     }
 
     private DailyPuzzle todayPuzzle(GameMode mode) {
