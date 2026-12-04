@@ -1135,13 +1135,15 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     aimTip(); guideTip.classList.add('show');
     clearTimeout(tipTimer); tipTimer = setTimeout(() => guideTip.classList.remove('show'), ms);
   }
+  function hideTip() { clearTimeout(tipTimer); guideTip.classList.remove('show'); }
   guideBtn.addEventListener('pointerenter', aimTip);
+  guideBtn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
   guideBtn.addEventListener('focus', aimTip);
   guideBtn.onclick = () => {
     guideOn = !guideOn; renderGuide();
     try { localStorage.setItem(GUIDE_KEY, guideOn ? '1' : '0'); } catch (e) {}
-    // 손가락 화면은 마우스를 올릴 수 없으니, 켤 때는 설명을 잠깐 띄운다
-    if (guideOn) flashTip(4500); else { clearTimeout(tipTimer); guideTip.classList.remove('show'); }
+    // 마우스 없는 화면은 올려 볼 수 없으니, 켤 때 설명을 잠깐 띄운다. 마우스는 올려 둔 동안만 보인다
+    if (guideOn && !matchMedia('(hover: hover)').matches) flashTip(4500); else hideTip();
     track('guide_toggled', { ...gameProps(), on: guideOn, guesses: state.guesses.length });
   };
   renderGuide();
