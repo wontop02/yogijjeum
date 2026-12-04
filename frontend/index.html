@@ -1223,11 +1223,13 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function hideTip() { clearTimeout(tipTimer); guideTip.classList.remove('show'); }
   guideBtn.addEventListener('pointerenter', aimTip);
   guideBtn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  // 폰에서 잠깐 뜬 말풍선은 다른 데(지도·목록 등)를 누르면 바로 닫는다
+  document.addEventListener('pointerdown', e => { if (guideTip.classList.contains('show') && !guideBtn.contains(e.target)) hideTip(); }, true);
   guideBtn.addEventListener('focus', aimTip);
   guideBtn.onclick = () => {
     guideOn = !guideOn; renderGuide();
     // 마우스 없는 화면은 올려 볼 수 없으니, 켤 때 설명을 잠깐 띄운다. 마우스는 올려 둔 동안만 보인다
-    if (guideOn && !matchMedia('(hover: hover)').matches) flashTip(4500); else hideTip();
+    if (guideOn && !matchMedia('(hover: hover)').matches) flashTip(2500); else hideTip();
     track('guide_toggled', { ...gameProps(), on: guideOn, guesses: state.guesses.length });
   };
   renderGuide();
