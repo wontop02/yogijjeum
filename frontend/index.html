@@ -164,32 +164,16 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .next { font-size: 13px; color: var(--muted); }
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .result .go { padding: 10px 16px; }
-/* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 달력으로 */
+/* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
-.rec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rec-top { display: flex; align-items: center; gap: 8px; }
 .rec-top h3 { margin: 0; font-size: 15px; font-weight: 700; }
-.rec-top span { font-size: 12px; color: var(--muted); }
+.rec-top .streak { padding: 2px 8px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 12px; font-weight: 700; }
+.rec-top .note { margin-left: auto; font-size: 12px; color: var(--muted); }
 .rec-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rec-sum div { display: grid; gap: 2px; }
 .rec-sum b { font-size: 20px; font-weight: 800; }
 .rec-sum span { font-size: 12px; color: var(--muted); }
-.cal-head { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; }
-.cal-head button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font-size: 16px; line-height: 1; }
-.cal-head button:disabled { visibility: hidden; }
-.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-.cal .wd { text-align: center; font-size: 11px; color: var(--muted); }
-.cal .d { position: relative; aspect-ratio: 1; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; line-height: 1.1; color: var(--muted); }
-.cal .d b { font-size: 12px; font-weight: 700; }
-.cal .won { background: var(--accent); color: var(--accent-ink); }
-.cal .won.guide { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); color: var(--ink); }
-.cal .gave { background: var(--panel-2); }
-.cal .open { border: 1px dashed var(--line-strong); }
-.cal .today { box-shadow: inset 0 0 0 2px var(--ink); }
-.ga { position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; fill: var(--accent); }
-.cal-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
-.cal-key span { display: inline-flex; align-items: center; gap: 5px; }
-.cal-key i { position: relative; width: 14px; height: 14px; border-radius: 3px; }
-.cal-key .ga { top: 2px; right: 2px; width: 8px; height: 8px; }
 /* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
 .marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
 .marks i { width: 12px; height: 12px; border-radius: 2px; }
@@ -245,7 +229,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   .panel:not(.open) { overflow: visible; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .panel:not(.open) > :is(.head, .list-wrap, .foot) { display: none; }
   .panel:not(.open) .picker { border-bottom: 0; padding-top: 4px; }
-  .panel:not(.open) .rec { display: none; } /* 달력은 시트를 펼쳤을 때만. 접힌 시트가 지도를 가리지 않게 */
+  .panel:not(.open) .rec { display: none; } /* 지금까지 기록은 시트를 펼쳤을 때만. 접힌 시트가 지도를 덜 가리게 */
   .panel:not(.open) .sugg { top: auto; bottom: calc(100% + 4px); z-index: 7; } /* 접혀 있으면 추천 목록을 입력칸 위(지도 쪽)로 연다 */
   .sheet-bar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 6; width: 100%; min-height: 48px;
     padding: 16px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
@@ -1344,52 +1328,29 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       let s = null;
       try { s = JSON.parse(localStorage.getItem(key)); } catch (e) {}
       if (!s || !Array.isArray(s.guesses) || !s.guesses.length) continue;
-      const r = { date: m[1], no: +m[2], status: s.status || 'play', tries: s.guesses.length, guide: s.guesses.filter(hasDir).length };
+      const r = { date: m[1], no: +m[2], status: s.status || 'play', guide: s.guesses.filter(hasDir).length };
       const o = days.get(r.date);
       if (!o || rank(r) > rank(o)) days.set(r.date, r);
     }
     return days;
   }
-  let calMonth = null; // 달력에 보이는 달 'YYYY-MM'
-  const GUIDE_MARK = `<svg class="ga" viewBox="-7 -7 14 14" aria-hidden="true"><path transform="rotate(45)" d="M${ARROW.map(p => p.join(' ')).join('L')}Z"/></svg>`;
   function renderRecords(el) {
     const days = dayRecords(), all = [...days.values()];
     const won = all.filter(r => r.status === 'won');
-    const last = puzzle.date.slice(0, 7);
-    const first = all.reduce((a, r) => r.date < a ? r.date : a, puzzle.date).slice(0, 7);
-    if (!calMonth || calMonth < first || calMonth > last) calMonth = last;
-    const [y, m] = calMonth.split('-').map(Number);
-    const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), len = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    let cells = [...'일월화수목금토'].map(w => `<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(lead);
-    for (let d = 1; d <= len; d++) {
-      const date = `${calMonth}-${String(d).padStart(2, '0')}`, r = days.get(date);
-      const cls = !r ? '' : r.status === 'play' ? 'open' : r.status + (r.guide ? ' guide' : '');
-      const what = !r ? '' : r.status === 'won' ? `${r.tries}번 만에 찾음` : r.status === 'gave' ? `${r.tries}번 고르고 포기` : `${r.tries}번 고르고 안 끝냄`;
-      const label = `${m}월 ${d}일` + (r ? ` · ${what}` + (r.guide ? ` · 방향 가이드 ${r.guide}번 사용` : '') : '');
-      const inner = !r ? '' : r.status === 'won' ? `<b>${r.tries}번</b>` : r.status === 'gave' ? '<b>포기</b>' : '';
-      cells += `<span class="d ${cls}${date === puzzle.date ? ' today' : ''}" role="img" title="${label}" aria-label="${label}"><span>${d}</span>${inner}${r?.guide ? GUIDE_MARK : ''}</span>`;
-    }
+    // 연속: 오늘부터 거꾸로 하루도 빠짐없이 찾은 날 수. 가이드를 썼어도 이어지고, 포기하거나 안 한 날에 끊긴다
+    let streak = 0;
+    for (let t = Date.parse(puzzle.date); days.get(new Date(t).toISOString().slice(0, 10))?.status === 'won'; t -= 864e5) streak++;
     el.innerHTML = `
-      <div class="rec-top"><h3>지금까지 기록</h3><span>이 브라우저 기준</span></div>
+      <div class="rec-top">
+        <h3>지금까지 기록</h3>
+        ${streak ? `<span class="streak" title="포기하거나 안 한 날이 있으면 끊겨요">${streak}일 연속</span>` : ''}
+        <span class="note">이 브라우저 기준</span>
+      </div>
       <div class="rec-sum">
         <div><b>${won.filter(r => !r.guide).length}</b><span>가이드 없이 찾은 날</span></div>
         <div><b>${won.filter(r => r.guide).length}</b><span>가이드 쓰고 찾은 날</span></div>
         <div><b>${all.filter(r => r.status === 'gave').length}</b><span>포기한 날</span></div>
-      </div>
-      <div class="cal-head">
-        <button type="button" data-step="-1" aria-label="이전 달"${calMonth <= first ? ' disabled' : ''}>‹</button>
-        <span>${y}년 ${m}월</span>
-        <button type="button" data-step="1" aria-label="다음 달"${calMonth >= last ? ' disabled' : ''}>›</button>
-      </div>
-      <div class="cal">${cells}</div>
-      <div class="cal-key">
-        <span><i style="background:var(--accent)"></i>가이드 없이 찾음</span>
-        <span><i style="background:color-mix(in srgb, var(--accent) 18%, var(--panel))">${GUIDE_MARK}</i>가이드 쓰고 찾음</span>
-        <span><i style="background:var(--panel-2);border:1px solid var(--line)"></i>포기</span>
       </div>`;
-    el.querySelectorAll('[data-step]').forEach(b => {
-      b.onclick = () => { calMonth = new Date(Date.UTC(y, m - 1 + Number(b.dataset.step), 1)).toISOString().slice(0, 7); renderRecords(el); };
-    });
   }
 
   function tick() {

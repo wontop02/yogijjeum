@@ -31,4 +31,4 @@
 | [010](010-error-tracking.md) | 에러 추적은 백엔드 Sentry, 프론트 PostHog | 2026-12-03 |
 | [011](011-preview-uses-prod-api.md) | PR 미리보기(*.yogijjeum.pages.dev)도 운영 API 를 부른다 | 2026-12-03 |
 | [012](012-direction-guide.md) | 방향 가이드는 켜고 끌 수 있고, 쓴 횟수가 결과에 남는다 | 2026-12-04 |
-| [013](013-records-calendar.md) | 기록은 결과 아래 달력으로 보여 주고, 연속 대신 찾은 날을 센다 | 2026-12-05 |
+| [013](013-records-summary.md) | 지금까지 기록은 결과 아래에 숫자로만 보여 준다 (찾은 날 수, N일 연속) | 2026-12-05 |
