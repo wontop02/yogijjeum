@@ -71,7 +71,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .app { display: flex; height: 100%; }
 .map-wrap { position: relative; flex: 1; min-width: 0; background: var(--sea); overflow: hidden; }
 #map { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.panel { width: 380px; flex: none; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); min-height: 0; }
+/* 패널은 통째로 스크롤된다. 설명·결과가 화면보다 길어도 페이지 전체가 밀려 내려가지 않게 */
+.panel { width: 380px; flex: none; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
 .map-tools { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 6px; }
 .map-tools button { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--land); font-size: 18px; line-height: 1; display: grid; place-items: center; }
@@ -120,11 +121,13 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .guide-tip { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 8; margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; pointer-events: none; }
 .guide-tip::after { content: ""; position: absolute; top: 100%; right: calc(var(--ax, 120px) - 6px); border: 6px solid transparent; border-top-color: var(--ink); }
 .guide-tip.show, .guide:focus-visible ~ .guide-tip { opacity: 1; visibility: visible; }
+.guide-tip.below { bottom: auto; top: calc(100% + 8px); }
+.guide-tip.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--ink); }
 @media (hover: hover) { .guide:hover ~ .guide-tip { opacity: 1; visibility: visible; } }
 .dir { display: inline-block; flex: none; width: 12px; height: 12px; margin-left: 4px; vertical-align: -1px; fill: currentColor; }
 .err { margin: 0; color: var(--hot); font-size: 13px; line-height: 1.5; }
 
-.list-wrap { flex: 1; overflow: auto; min-height: 0; padding: 6px 12px 16px; }
+.list-wrap { flex: 1 0 auto; padding: 6px 12px 16px; }
 .list-head { display: grid; grid-template-columns: 28px 1fr 112px; gap: 8px; padding: 10px 8px 6px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--ink); }
 .row { display: grid; grid-template-columns: 28px 1fr 112px; gap: 8px; align-items: center; padding: 9px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .row:hover { background: var(--panel-2); }
@@ -228,6 +231,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .notice { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); font-size: 14px; line-height: 1.5; }
 
 .sheet-bar { display: none; }
+/* 데스크톱: 목록이 길어져 패널을 내려도 검색칸·요기쯤! 은 위에 붙어 있게 */
+@media (min-width: 761px) {
+  .picker { position: sticky; top: 0; z-index: 6; background: var(--panel); }
+}
 /* 폰: 지도가 화면을 다 쓰고, 패널은 아래에 접히는 시트로 붙는다 (지도 앱처럼).
    접혀 있을 때는 방금 결과·검색·고른 곳·요기쯤! 만 보이고, 올리면 설명·기록이 다 나온다 */
 @media (max-width: 760px) {
@@ -1202,10 +1209,12 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     guideTip.textContent = '정답 쪽 방향을 화살표로 알려 줘요. 사용한 횟수는 결과와 공유 글에 남아요.'
       + (n ? ` 지금까지 ${n}번 사용했어요.` : '');
   }
-  // 말풍선 꼬리가 버튼 가운데를 가리키게
+  // 말풍선 꼬리가 버튼 가운데를 가리키게. 패널을 내려 검색칸이 맨 위에 붙어 있으면 위가 잘리니 버튼 아래로 띄운다
   function aimTip() {
     const s = guideBtn.parentElement.getBoundingClientRect(), b = guideBtn.getBoundingClientRect();
     guideTip.style.setProperty('--ax', `${s.right - b.left - b.width / 2}px`);
+    const P = document.getElementById('panel'), top = getComputedStyle(P).overflowY === 'visible' ? 0 : P.getBoundingClientRect().top;
+    guideTip.classList.toggle('below', s.top - top < guideTip.offsetHeight + 8);
   }
   function flashTip(ms) {
     aimTip(); guideTip.classList.add('show');
