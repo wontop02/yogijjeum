@@ -119,7 +119,6 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 /* 방향 가이드 설명 말풍선: .sel 위에 가로로 꽉 차게, 꼬리(--ax)는 버튼 가운데를 가리킨다 */
 .guide-tip { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 8; margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; pointer-events: none; }
 .guide-tip::after { content: ""; position: absolute; top: 100%; right: calc(var(--ax, 120px) - 6px); border: 6px solid transparent; border-top-color: var(--ink); }
-.guide-tip b { color: inherit; }
 .guide-tip.show, .guide:focus-visible ~ .guide-tip { opacity: 1; visibility: visible; }
 @media (hover: hover) { .guide:hover ~ .guide-tip { opacity: 1; visibility: visible; } }
 .dir { font-weight: 700; }
@@ -1124,9 +1123,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function renderGuide() {
     guideBtn.setAttribute('aria-checked', guideOn);
     const n = guideUses();
-    guideTip.innerHTML = `<b>🧭 방향 가이드 ${guideOn ? '켜짐' : '꺼짐'}</b><br>`
-      + `켜고 고르면 정답 쪽 방향을 화살표(↗)로 알려 줘요.<br>`
-      + `<b>쓴 횟수는 결과와 공유 글에 "방향 가이드 N번"으로 남아요.</b>${n ? ` 지금 ${n}번.` : ''}`;
+    guideTip.textContent = '켜고 고르면 정답 쪽 방향을 화살표로 알려 줘요. 쓴 횟수는 결과와 공유 글에 남아요.'
+      + (n ? ` 지금까지 ${n}번 썼어요.` : '');
   }
   // 말풍선 꼬리가 버튼 가운데를 가리키게
   function aimTip() {
@@ -1229,7 +1227,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
       <p class="ans"></p>
       ${marksLine()}
-      ${guideUses() ? `<p class="used">🧭 방향 가이드 ${guideUses()}번</p>` : ''}
+      ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 씀</p>` : ''}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
     </div>`;
     resultBox.querySelector('.ans').textContent = (modeKey === 'world' && layer.iso === 'KOR' ? '대한민국 ' : '') + answerName;
