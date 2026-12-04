@@ -166,14 +166,20 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .go { padding: 10px 16px; }
 /* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
-.rec-top { display: flex; align-items: center; gap: 8px; }
+.rec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .rec-top h3 { margin: 0; font-size: 15px; font-weight: 700; }
-.rec-top .streak { font-size: 13px; color: var(--muted); }
-.rec-top .note { margin-left: auto; font-size: 12px; color: var(--muted); }
-.rec-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.rec-sum div { display: grid; gap: 2px; }
-.rec-sum b { font-size: 20px; font-weight: 800; }
-.rec-sum span { font-size: 12px; color: var(--muted); }
+.rec-top span { font-size: 12px; color: var(--muted); }
+.rec-sum { display: flex; align-items: center; gap: 18px; }
+/* 연속 기록: 불 모양 안에 숫자, 아래에 이름. 0일이면 불이 꺼진 색 */
+.streak { flex: none; display: grid; justify-items: center; gap: 3px; font-size: 12px; color: var(--muted); }
+.flame { position: relative; width: 36px; height: 44px; }
+.flame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); }
+.flame b { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 16px; font-weight: 800; color: var(--accent-ink); }
+.streak.off .flame svg { fill: var(--panel-2); stroke: var(--line); }
+.streak.off .flame b { color: var(--muted); }
+.rec-list { flex: 1; min-width: 0; display: grid; gap: 5px; margin: 0; }
+.rec-list div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.rec-list dd { margin: 0; color: var(--ink); font-weight: 700; }
 /* 추측 기록 칸: 화면에서는 색 칸으로 그리고, 이모지는 공유 글에만 쓴다 */
 .marks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
 .marks i { width: 12px; height: 12px; border-radius: 2px; }
@@ -1329,7 +1335,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       if (!m || Date.parse(m[1]) < start) continue;
       let s = null;
       try { s = JSON.parse(localStorage.getItem(key)); } catch (e) {}
-      if (!s || !Array.isArray(s.guesses) || !s.guesses.length) continue;
+      if (!s || !Array.isArray(s.guesses) || (!s.guesses.length && s.status !== 'gave')) continue; // 하나도 안 고르고 포기한 날도 센다
       const r = { date: m[1], no: +m[2], status: s.status || 'play', guide: s.guesses.filter(hasDir).length };
       const o = days.get(r.date);
       if (!o || rank(r) > rank(o)) days.set(r.date, r);
@@ -1343,15 +1349,17 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     let streak = 0;
     for (let t = Date.parse(puzzle.date); days.get(new Date(t).toISOString().slice(0, 10))?.status === 'won'; t -= 864e5) streak++;
     el.innerHTML = `
-      <div class="rec-top">
-        <h3>지금까지 기록</h3>
-        ${streak ? `<span class="streak" title="포기하거나 안 한 날이 있으면 끊겨요">${streak}일 연속</span>` : ''}
-        <span class="note">이 브라우저 기준</span>
-      </div>
+      <div class="rec-top"><h3>지금까지 기록</h3><span>이 브라우저 기준</span></div>
       <div class="rec-sum">
-        <div><b>${won.filter(r => !r.guide).length}</b><span>가이드 없이 찾은 날</span></div>
-        <div><b>${won.filter(r => r.guide).length}</b><span>가이드 쓰고 찾은 날</span></div>
-        <div><b>${all.filter(r => r.status === 'gave').length}</b><span>포기한 날</span></div>
+        <div class="streak${streak ? '' : ' off'}" title="하루도 빠짐없이 찾은 날 수. 포기하거나 안 한 날이 있으면 끊겨요">
+          <div class="flame"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C21 8 32 14 32 28C32 37 26 43 18 43C10 43 4 37 4 28C4 22 7 17 11 13C11 18 13 21 15 22C14 14 16 7 18 1Z"/></svg><b>${streak}</b></div>
+          연속 기록
+        </div>
+        <dl class="rec-list">
+          <div><dt>가이드 없이 찾은 날</dt><dd>${won.filter(r => !r.guide).length}</dd></div>
+          <div><dt>가이드 쓰고 찾은 날</dt><dd>${won.filter(r => r.guide).length}</dd></div>
+          <div><dt>포기한 날</dt><dd>${all.filter(r => r.status === 'gave').length}</dd></div>
+        </dl>
       </div>`;
   }
 
