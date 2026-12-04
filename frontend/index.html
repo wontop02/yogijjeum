@@ -168,7 +168,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .rec-top { display: flex; align-items: center; gap: 8px; }
 .rec-top h3 { margin: 0; font-size: 15px; font-weight: 700; }
-.rec-top .streak { padding: 2px 8px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 12px; font-weight: 700; }
+.rec-top .streak { font-size: 13px; color: var(--muted); }
 .rec-top .note { margin-left: auto; font-size: 12px; color: var(--muted); }
 .rec-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rec-sum div { display: grid; gap: 2px; }
@@ -1315,16 +1315,18 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
 
   // ---------- 지금까지 기록 ----------
-  // 이 브라우저에 남은 이 모드의 날마다 결과. 같은 날 키가 여럿이면(번호를 새로 센 날) 끝낸 기록, 그다음 나중 번호를 쓴다
+  // 이 브라우저에 남은 이 모드의 날마다 결과. 같은 날 키가 여럿이면(번호를 새로 센 날) 끝낸 기록, 그다음 나중 번호를 쓴다.
+  // 1번 문제 날짜보다 앞선 기록(시험 기간)은 세지 않는다
   function dayRecords() {
     const re = new RegExp(`^yogi:${modeKey}:(\\d{4}-\\d{2}-\\d{2}):(\\d+)$`);
+    const start = Date.parse(puzzle.date) - (puzzle.number - 1) * 864e5;
     const days = new Map();
     const rank = r => (r.status !== 'play') * 1e9 + r.no;
     let keys = [];
     try { keys = Object.keys(localStorage); } catch (e) {}
     for (const key of keys) {
       const m = re.exec(key);
-      if (!m) continue;
+      if (!m || Date.parse(m[1]) < start) continue;
       let s = null;
       try { s = JSON.parse(localStorage.getItem(key)); } catch (e) {}
       if (!s || !Array.isArray(s.guesses) || !s.guesses.length) continue;
