@@ -1373,8 +1373,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function rankText() {
     const r = state.rank;
     if (!r) return '';
-    if (r.solved >= RANK_PCT_FROM) return `#현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
-    return `#현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
+    if (r.solved >= RANK_PCT_FROM) return `# 현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
+    return `# 현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
   }
 
   // ---------- 지금까지 기록 ----------
