@@ -69,7 +69,7 @@ PostHog **요기쯤 조직 > Default project** (US Cloud)에 쌓는다. 키는 `
 |---|---|---|
 | `$pageview` | 페이지를 열 때 | |
 | `game_opened` | 오늘 문제를 불러왔을 때 | `mode`, `puzzle`, `state`(new/resumed/finished) |
-| `guess_made` | 추측할 때마다 | `stage`, `guess_no`, `km`, `correct`, `country_correct`, `guide`(화살표를 받았는지) |
+| `guess_made` | 추측할 때마다 | `stage`, `guess_no`, `km`, `correct`, `country_correct`, `guide`(화살표를 받았는지), `via`(어떻게 골랐는지: `map` 지도 누름, `double_tap` 두 번 눌러 바로, `search` 검색, `list` 고른 곳 목록) |
 | `guide_toggled` | 방향 가이드를 켜거나 껐을 때 | `on`, `guesses` |
 | `country_found` | 세계 모드에서 정답 나라를 맞혔을 때 | `country`, `guesses` |
 | `game_won` | 정답을 맞혔을 때 | `guesses`, `country_guesses`, `detail_guesses`, `guide_uses` |
