@@ -166,8 +166,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .actions { display: flex; gap: 12px; align-items: center; }
 .result .next { font-size: 13px; color: var(--muted); }
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
-.result h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.result .rank { padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.result h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.result .rank { color: var(--ink); font-size: 16px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
 .result .go { padding: 10px 16px; }
 /* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -1373,8 +1373,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   function rankText() {
     const r = state.rank;
     if (!r) return '';
-    if (r.solved >= RANK_PCT_FROM) return `현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
-    return `현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
+    if (r.solved >= RANK_PCT_FROM) return `#현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
+    return `#현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
   }
 
   // ---------- 지금까지 기록 ----------
