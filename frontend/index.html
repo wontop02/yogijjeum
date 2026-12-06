@@ -104,10 +104,12 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .sugg li { padding: 8px 10px; border-radius: 2px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 .sugg li small { color: var(--muted); text-align: right; }
 .sugg li[aria-selected="true"], .sugg li:hover { background: var(--panel-2); }
-.sel { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sel { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; }
 .sel-name { flex: 1; min-width: 0; line-height: 1.35; }
 .sel-name b { display: block; font-size: 15px; }
 .sel-name span { color: var(--muted); font-size: 13px; }
+/* 고른 곳은 이름·지역을 한 줄씩만. 줄 수가 바뀌면 폰 시트 높이가 바뀌어 지도가 흔들린다 */
+.sel-name b, .sel-name b + span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 11px 18px; font-weight: 700; white-space: nowrap; }
 .go:not(:disabled):hover { filter: brightness(0.94); }
 .go:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
@@ -853,8 +855,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
   function resize() {
     const r = wrap.getBoundingClientRect();
-    // 지도 칸 크기가 바뀌기 전에 보던 곳(가운데 지점)과 실제 배율을 기억해 둔다
-    const keep = layer && W && H ? { c: toBase([W / 2, H / 2]), s: tz.k * fit.s } : null;
+    // 지도 칸 크기가 바뀌기 전에 보던 곳과 실제 배율을 기억해 둔다. 폭이 그대로고 높이만 바뀌면(폰 아래 시트 높이가 바뀔 때)
+    // 위쪽 가운데를 붙잡아 지도가 위아래로 흔들리지 않게 하고, 폭까지 바뀌면 가운데를 붙잡는다
+    const sameW = r.width === W, ay = h => sameW ? 0 : h / 2;
+    const keep = layer && W && H ? { c: toBase([W / 2, ay(H)]), s: tz.k * fit.s } : null;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -863,10 +867,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       // 화면 크기가 바뀌면 가장 작게 줄일 수 있는 배율도 바뀐다
       setZoomLimits();
       if (keep) {
-        // 보던 곳을 그대로 가운데에 둔다. 안 그러면 지도 기준이 바뀌어 엉뚱한 곳으로 밀려난다
+        // 보던 곳을 그대로 같은 자리에 둔다. 안 그러면 지도 기준이 바뀌어 엉뚱한 곳으로 밀려난다
         const k = keep.s / fit.s;
         sel.interrupt().call(zoom.transform, d3.zoomIdentity
-          .translate(W / 2 - k * (fit.s * keep.c[0] + fit.ox), H / 2 - k * (fit.s * keep.c[1] + fit.oy)).scale(k));
+          .translate(W / 2 - k * (fit.s * keep.c[0] + fit.ox), ay(H) - k * (fit.s * keep.c[1] + fit.oy)).scale(k));
       }
       // 정답·고른 곳으로 가는 중에 칸 크기가 바뀌면(폰에서 결과가 시트에 붙어 지도가 줄어들 때)
       // 지금 보이는 곳에서부터 새 크기 기준으로 그곳까지 부드럽게 다시 간다
@@ -1154,7 +1158,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     const done = alreadyGuessed(i);
     selName.innerHTML = `<b></b><span></span>`;
     selName.querySelector('b').textContent = f.short;
-    selName.querySelector('span').textContent = [f.area, done ? `이미 고른 ${layer.cfg.unit}` : ''].filter(Boolean).join(' · ');
+    selName.querySelector('span').textContent = [done ? `이미 고른 ${layer.cfg.unit}` : '', f.area].filter(Boolean).join(' · '); // 한 줄에서 잘려도 '이미 고른'은 보이게 앞에
     goBtn.disabled = done || state.status !== 'play';
     draw();
   }
