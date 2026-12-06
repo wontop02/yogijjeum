@@ -49,6 +49,7 @@ cd backend && ./gradlew test
 | GET | `/api/puzzles/{mode}/today` | 오늘 문제 번호·날짜·전체 지역 수. 정답은 주지 않는다 |
 | POST | `/api/puzzles/{mode}/today/guesses` | 본문 `{"regionCode": "1111051500"}`. 정답까지 거리(km)와 정답 여부. 맞혔을 때만 정답 지역 정보를 준다. 본문에 `"guide": true` 를 넣으면 틀렸을 때 고른 곳에서 본 정답 쪽 방위(`bearing`: 북쪽에서 시계 방향, 0·45·…·315 도의 8방향)도 준다. 세계 모드는 나라 코드(`JPN`)를 보내면 1단계, `나라:지역` 코드를 보내면 2단계이고, 1단계 응답의 `countryCorrect`로 정답 나라인지 알려 준다 |
 | POST | `/api/puzzles/{mode}/today/give-up` | 오늘 정답 지역 정보 |
+| POST | `/api/puzzles/{mode}/today/results` | 정답을 찾으면 보낸다. 본문 `{"playerId": "<브라우저 무작위 번호>", "number": 5, "guesses": 4, "guideUses": 0}`. 오늘 찾은 사람 가운데 지금 순위 `{"rank": 2, "tied": true, "solved": 7}`. 같은 `playerId` 가 다시 보내면 처음 기록으로 센 지금 순위를 답한다 (결정 014) |
 
 - "오늘"은 한국 시간 기준이고 두 모드 모두 2026-12-03 이 1번 문제다 (12-02~12-03 시험 기간 기록은 `V2__reset_to_day1.sql` 로 지웠다).
 - 정답은 모드·날짜별로 처음 요청이 왔을 때 정해서 DB에 저장한다. 공식은 `AnswerPicker`에 있다. 동네 모드는 프로토타입과 같은 값이다.
@@ -72,6 +73,7 @@ PostHog **요기쯤 조직 > Default project** (US Cloud)에 쌓는다. 키는 `
 | `guide_toggled` | 방향 가이드를 켜거나 껐을 때 | `on`, `guesses` |
 | `country_found` | 세계 모드에서 정답 나라를 맞혔을 때 | `country`, `guesses` |
 | `game_won` | 정답을 맞혔을 때 | `guesses`, `country_guesses`, `detail_guesses`, `guide_uses` |
+| `rank_received` | 정답을 찾고, 또는 끝낸 게임을 다시 열어 지금 순위를 받았을 때 | `rank`, `tied`, `solved`, `again`(다시 열어 받은 것), `guesses`, `guide_uses` |
 | `giveup_clicked` | 포기하기 버튼을 눌러 확인 창이 떴을 때 | `guesses`, `stage` |
 | `giveup_canceled` | 확인 창에서 계속 찾기를 골랐을 때 | `guesses`, `stage` |
 | `game_given_up` | 포기했을 때 | `guesses`, `stage`, `guide_uses` |

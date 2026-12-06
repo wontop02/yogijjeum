@@ -38,8 +38,9 @@ sentry:
 
 yogijjeum:
   cors:
-    # 로컬은 어느 포트에 화면을 띄워도 되게 localhost 의 모든 포트를 허락한다. 운영은 아래 prod 에서 정확한 도메인만
-    allowed-origins: http://localhost:[*],http://127.0.0.1:[*]
+    # 로컬은 어느 포트에 화면을 띄워도 되게 localhost 의 모든 포트를 허락한다. 운영은 아래 prod 에서 정확한 도메인만.
+    # 같은 와이파이의 폰으로 볼 때를 위해 사설망 주소(192.168.x.x)도 허락한다
+    allowed-origins: http://localhost:[*],http://127.0.0.1:[*],http://192.168.*:[*]
 
 ---
 # 로컬 개발·테스트: 메모리 H2 를 PostgreSQL 흉내 모드로. 서버를 끄면 데이터가 사라진다.

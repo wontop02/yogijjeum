@@ -168,6 +168,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .actions { display: flex; gap: 12px; align-items: center; }
 .result .next { font-size: 13px; color: var(--muted); }
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
+.result h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.result .rank { color: var(--accent); white-space: nowrap; } /* 크기·굵기는 제목과 같고 색만 주황 */
 .result .go { padding: 10px 16px; }
 /* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -386,7 +388,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   // key 를 넣어야 켜진다. 프로젝트 키는 원래 브라우저에 공개되는 값이라 여기 둬도 된다.
   // 로컬 개발 중에는 보내지 않는다 (주소 뒤에 ?ph=1 을 붙이면 로컬에서도 보낸다).
   const POSTHOG = { key: 'phc_nqNP34W47Kf2AMkejGbAqsUTwDxoQFizbrNo2mGeWAyw', host: 'https://us.i.posthog.com' }; // 요기쯤 조직 > Default project (US)
-  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  // 같은 와이파이의 폰에서 맥 주소(192.168.x.x)로 열어도 로컬로 본다
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname) || /^192\.168\.\d+\.\d+$/.test(location.hostname);
   // PR·브랜치 미리보기(<브랜치>.yogijjeum.pages.dev)도 로컬처럼 기록을 남기지 않는다. 확인하려고 한 플레이·포기가 운영 통계에 섞이지 않게.
   // yogijjeum.pages.dev 자체는 운영 사이트와 같은 곳이라 기록한다
   const isPreview = location.hostname.endsWith('.yogijjeum.pages.dev');
@@ -405,8 +408,11 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
   const track = (event, props = {}) => { if (analyticsOn) window.posthog.capture(event, props); };
 
-  // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 api.yogijjeum.com(Fly.io)으로 보낸다
-  const API_BASE = isLocal ? 'http://localhost:8080' : 'https://api.yogijjeum.com';
+  // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 api.yogijjeum.com(Fly.io)으로 보낸다.
+  // 로컬에서 백엔드를 여러 개 띄웠으면 ?api=8081 처럼 포트를 고른다. 백엔드는 화면을 연 주소와 같은 컴퓨터에 있다고 본다
+  const apiParam = new URLSearchParams(location.search).get('api');
+  const localApiPort = /^\d{2,5}$/.test(apiParam || '') ? apiParam : '8080';
+  const API_BASE = isLocal ? `http://${location.hostname}:${localApiPort}` : 'https://api.yogijjeum.com';
   const R_KM = 6371;
   const norm = s => String(s ?? '').replace(/[\s·.,'’()-]/g, '').toLowerCase();
   const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -680,6 +686,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     country: null,     // 세계 모드에서 맞힌 나라 코드
     status: 'play',    // play | won | gave
     answerCode: null,
+    rank: null,        // 찾았을 때 서버가 알려 준 오늘 순위 { rank, tied, solved }
   };
   let sources = {};    // 나라별 경계 출처
   let countryNames = new Map();
@@ -692,7 +699,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       // 예전 동네 기록에는 stage 가 없다
       if (s && Array.isArray(s.guesses) && modeKey === 'dong') s.guesses.forEach(g => { g.stage = g.stage || 'dong'; });
       if (s && Array.isArray(s.guesses) && s.guesses.every(g => typeof g.code === 'string' && typeof g.km === 'number' && g.stage)) {
-        state = { guesses: s.guesses, country: s.country || null, status: s.status || 'play', answerCode: s.answerCode || null };
+        state = { guesses: s.guesses, country: s.country || null, status: s.status || 'play', answerCode: s.answerCode || null, rank: s.rank || null };
       }
     } catch (e) {}
   }
@@ -1179,6 +1186,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
         state.status = 'won'; state.answerCode = res.answer.code;
         track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length, guide_uses: guideUses() });
         save(); renderAll(); zoomTo(answerIndex(), 4);
+        reportResult();
       } else if (res.countryCorrect) {
         state.country = f.code;
         track('country_found', { ...gameProps(), country: f.code, guesses: state.guesses.length });
@@ -1316,7 +1324,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       : '';
     resultBox.hidden = false;
     resultBox.innerHTML = `<div class="result">
-      <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
+      <h2><span>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</span>${state.rank ? `<span class="rank" title="오늘 찾은 사람 가운데 지금 순위. 열 때마다 새로 받아요">${rankText()}</span>` : ''}</h2>
       <p class="ans"></p>
       ${marksLine()}
       ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 사용</p>` : ''}
@@ -1337,6 +1345,41 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     };
     p.hidden = true;
     tick();
+  }
+
+  // ---------- 오늘 순위 ----------
+  // 찾으면 결과를 서버에 보내고, 오늘 찾은 사람 가운데 지금 몇 등인지 받는다(결정 014). 이름은 안 보여 준다.
+  // 나중에 더 잘한 사람이 오면 순위가 내려가니, 끝낸 게임을 다시 열 때마다 다시 보내 지금 순위를 받는다(서버는 처음 기록으로 센다).
+  // 찾은 사람이 적을 때는 등수, RANK_PCT_FROM 명부터는 상위 % 로 보여 준다(적을 때 %는 숫자가 크게 튄다)
+  const RANK_PCT_FROM = 30;
+  const PLAYER_KEY = 'yogi:player';
+  function playerId() {
+    try {
+      let id = localStorage.getItem(PLAYER_KEY);
+      if (!id) { id = crypto.randomUUID(); localStorage.setItem(PLAYER_KEY, id); }
+      return id;
+    } catch (e) { return null; } // 저장소를 못 쓰면 매번 새 번호가 되니 순위를 안 받는다
+  }
+  let reporting = false;
+  async function reportResult() {
+    const player = playerId();
+    if (reporting || state.status !== 'won' || !player) return;
+    reporting = true;
+    try {
+      const r = await api(apiPath('/results'), { playerId: player, number: puzzle.number, guesses: state.guesses.length, guideUses: guideUses() });
+      const again = !!state.rank; // 다시 열어서 새로 받은 것인지
+      state.rank = { rank: r.rank, tied: r.tied, solved: r.solved };
+      track('rank_received', { ...gameProps(), rank: r.rank, tied: r.tied, solved: r.solved, again, guesses: state.guesses.length, guide_uses: guideUses() });
+      save(); renderResult();
+    } catch (e) {
+      // 순위는 덤이라 실패해도 알리지 않는다. 받아 둔 순위가 있으면 그대로 보여 주고, 다음에 열 때 다시 받는다
+    } finally { reporting = false; }
+  }
+  function rankText() {
+    const r = state.rank;
+    if (!r) return '';
+    if (r.solved >= RANK_PCT_FROM) return `#현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
+    return `#현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
   }
 
   // ---------- 지금까지 기록 ----------
@@ -1558,6 +1601,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       else await showStage('country');
     }
     if (state.status !== 'play') zoomTo(answerIndex(), 4);
+    reportResult(); // 끝낸 게임을 다시 열면 지금 순위를 새로 받는다
     openSheetForNewcomer();
     // 오늘 처음 들어왔는지(기록 없음), 하던 게임을 이어 하는지, 이미 끝낸 게임을 다시 보는지
     track('game_opened', { ...gameProps(), state: state.status !== 'play' ? 'finished' : state.guesses.length ? 'resumed' : 'new' });

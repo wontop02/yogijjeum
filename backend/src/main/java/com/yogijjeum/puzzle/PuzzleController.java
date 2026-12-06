@@ -3,7 +3,9 @@ package com.yogijjeum.puzzle;
 import com.yogijjeum.mode.GameMode;
 import com.yogijjeum.puzzle.dto.GuessRequest;
 import com.yogijjeum.puzzle.dto.GuessResponse;
+import com.yogijjeum.puzzle.dto.RankResponse;
 import com.yogijjeum.puzzle.dto.RegionResponse;
+import com.yogijjeum.puzzle.dto.ResultRequest;
 import com.yogijjeum.puzzle.dto.TodayPuzzleResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,9 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class PuzzleController {
 
     private final PuzzleService puzzleService;
+    private final RankService rankService;
 
-    public PuzzleController(PuzzleService puzzleService) {
+    public PuzzleController(PuzzleService puzzleService, RankService rankService) {
         this.puzzleService = puzzleService;
+        this.rankService = rankService;
     }
 
     @GetMapping
@@ -36,5 +40,11 @@ public class PuzzleController {
     @PostMapping("/give-up")
     public RegionResponse giveUp(@PathVariable String mode) {
         return puzzleService.giveUp(GameMode.fromPath(mode));
+    }
+
+    /** 정답을 찾으면 보낸다. 오늘 순위를 돌려준다 (결정 014) */
+    @PostMapping("/results")
+    public RankResponse result(@PathVariable String mode, @Valid @RequestBody ResultRequest request) {
+        return rankService.submit(GameMode.fromPath(mode), request);
     }
 }
