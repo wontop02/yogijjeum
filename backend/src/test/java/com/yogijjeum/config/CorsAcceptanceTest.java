@@ -44,6 +44,12 @@ class CorsAcceptanceTest {
         }
 
         @Test
+        void 같은_와이파이의_폰이_맥_주소로_열어도_허락한다() {
+            preflight("http://192.168.219.108:5181").statusCode(200)
+                    .header("Access-Control-Allow-Origin", equalTo("http://192.168.219.108:5181"));
+        }
+
+        @Test
         void 다른_사이트는_막는다() {
             preflight("https://example.com").statusCode(403)
                     .header("Access-Control-Allow-Origin", nullValue());

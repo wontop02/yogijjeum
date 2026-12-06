@@ -386,7 +386,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   // key 를 넣어야 켜진다. 프로젝트 키는 원래 브라우저에 공개되는 값이라 여기 둬도 된다.
   // 로컬 개발 중에는 보내지 않는다 (주소 뒤에 ?ph=1 을 붙이면 로컬에서도 보낸다).
   const POSTHOG = { key: 'phc_nqNP34W47Kf2AMkejGbAqsUTwDxoQFizbrNo2mGeWAyw', host: 'https://us.i.posthog.com' }; // 요기쯤 조직 > Default project (US)
-  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  // 같은 와이파이의 폰에서 맥 주소(192.168.x.x)로 열어도 로컬로 본다
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname) || /^192\.168\.\d+\.\d+$/.test(location.hostname);
   // PR·브랜치 미리보기(<브랜치>.yogijjeum.pages.dev)도 로컬처럼 기록을 남기지 않는다. 확인하려고 한 플레이·포기가 운영 통계에 섞이지 않게.
   // yogijjeum.pages.dev 자체는 운영 사이트와 같은 곳이라 기록한다
   const isPreview = location.hostname.endsWith('.yogijjeum.pages.dev');
@@ -406,10 +407,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   const track = (event, props = {}) => { if (analyticsOn) window.posthog.capture(event, props); };
 
   // 로컬 개발(정적 서버 5173)에서는 따로 띄운 백엔드(8080)로, 배포에서는 api.yogijjeum.com(Fly.io)으로 보낸다.
-  // 로컬에서 백엔드를 여러 개 띄웠으면 ?api=8081 처럼 포트를 고른다
+  // 로컬에서 백엔드를 여러 개 띄웠으면 ?api=8081 처럼 포트를 고른다. 백엔드는 화면을 연 주소와 같은 컴퓨터에 있다고 본다
   const apiParam = new URLSearchParams(location.search).get('api');
   const localApiPort = /^\d{2,5}$/.test(apiParam || '') ? apiParam : '8080';
-  const API_BASE = isLocal ? `http://localhost:${localApiPort}` : 'https://api.yogijjeum.com';
+  const API_BASE = isLocal ? `http://${location.hostname}:${localApiPort}` : 'https://api.yogijjeum.com';
   const R_KM = 6371;
   const norm = s => String(s ?? '').replace(/[\s·.,'’()-]/g, '').toLowerCase();
   const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
