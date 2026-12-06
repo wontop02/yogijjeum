@@ -166,7 +166,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .actions { display: flex; gap: 12px; align-items: center; }
 .result .next { font-size: 13px; color: var(--muted); }
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
-.result .rank { margin: -4px 0 0; font-weight: 700; font-size: 15px; }
+.result h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.result .rank { padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 .result .go { padding: 10px 16px; }
 /* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -1318,9 +1319,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       : '';
     resultBox.hidden = false;
     resultBox.innerHTML = `<div class="result">
-      <h2>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</h2>
+      <h2><span>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</span>${state.rank ? `<span class="rank" title="오늘 찾은 사람 가운데 지금 순위. 열 때마다 새로 받아요">${rankText()}</span>` : ''}</h2>
       <p class="ans"></p>
-      ${state.rank ? `<p class="rank">${rankText()}</p>` : ''}
       ${marksLine()}
       ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 사용</p>` : ''}
       <div class="actions"><button class="go" id="share">결과 복사</button><span class="next" id="next"></span></div>
@@ -1343,7 +1343,8 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
 
   // ---------- 오늘 순위 ----------
-  // 찾으면 결과를 서버에 보내고, 먼저 찾은 사람들 가운데 몇 등인지 받는다(결정 014). 이름은 안 보여 준다.
+  // 찾으면 결과를 서버에 보내고, 오늘 찾은 사람 가운데 지금 몇 등인지 받는다(결정 014). 이름은 안 보여 준다.
+  // 나중에 더 잘한 사람이 오면 순위가 내려가니, 끝낸 게임을 다시 열 때마다 다시 보내 지금 순위를 받는다(서버는 처음 기록으로 센다).
   // 찾은 사람이 적을 때는 등수, RANK_PCT_FROM 명부터는 상위 % 로 보여 준다(적을 때 %는 숫자가 크게 튄다)
   const RANK_PCT_FROM = 30;
   const PLAYER_KEY = 'yogi:player';
@@ -1357,22 +1358,23 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   let reporting = false;
   async function reportResult() {
     const player = playerId();
-    if (reporting || state.status !== 'won' || state.rank || !player) return;
+    if (reporting || state.status !== 'won' || !player) return;
     reporting = true;
     try {
       const r = await api(apiPath('/results'), { playerId: player, number: puzzle.number, guesses: state.guesses.length, guideUses: guideUses() });
+      const again = !!state.rank; // 다시 열어서 새로 받은 것인지
       state.rank = { rank: r.rank, tied: r.tied, solved: r.solved };
-      track('rank_received', { ...gameProps(), rank: r.rank, tied: r.tied, solved: r.solved, guesses: state.guesses.length, guide_uses: guideUses() });
+      track('rank_received', { ...gameProps(), rank: r.rank, tied: r.tied, solved: r.solved, again, guesses: state.guesses.length, guide_uses: guideUses() });
       save(); renderResult();
     } catch (e) {
-      // 순위는 덤이라 실패해도 알리지 않는다. 다음에 열 때 다시 보낸다
+      // 순위는 덤이라 실패해도 알리지 않는다. 받아 둔 순위가 있으면 그대로 보여 주고, 다음에 열 때 다시 받는다
     } finally { reporting = false; }
   }
   function rankText() {
     const r = state.rank;
     if (!r) return '';
-    if (r.solved >= RANK_PCT_FROM) return `지금까지 찾은 사람 중 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
-    return `지금까지 찾은 사람 중 ${r.tied ? '공동 ' : ''}${r.rank}등`;
+    if (r.solved >= RANK_PCT_FROM) return `현재 상위 ${Math.max(1, Math.ceil(r.rank * 100 / r.solved))}%`;
+    return `현재 ${r.tied ? '공동 ' : ''}${r.rank}등`;
   }
 
   // ---------- 지금까지 기록 ----------
@@ -1594,7 +1596,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       else await showStage('country');
     }
     if (state.status !== 'play') zoomTo(answerIndex(), 4);
-    reportResult(); // 찾았는데 순위를 못 받았으면(연결 끊김, 순위가 생기기 전에 찾음) 다시 보낸다
+    reportResult(); // 끝낸 게임을 다시 열면 지금 순위를 새로 받는다
     openSheetForNewcomer();
     // 오늘 처음 들어왔는지(기록 없음), 하던 게임을 이어 하는지, 이미 끝낸 게임을 다시 보는지
     track('game_opened', { ...gameProps(), state: state.status !== 'play' ? 'finished' : state.guesses.length ? 'resumed' : 'new' });

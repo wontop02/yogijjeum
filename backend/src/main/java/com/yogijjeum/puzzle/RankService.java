@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service;
 
 /**
  * 정답을 찾은 결과를 남기고 오늘 순위를 알려 준다 (결정 014).
- * 시도가 적을수록, 같으면 방향 가이드를 덜 쓸수록 앞이다. 먼저 찾은 사람들과만 비교한다.
+ * 시도가 적을수록, 같으면 방향 가이드를 덜 쓸수록 앞이다. 지금까지 찾은 모두와 비교해서,
+ * 나중에 더 잘한 사람이 들어오면 순위가 내려간다. 화면은 열 때마다 다시 물어 지금 순위를 보여 준다.
  */
 @Service
 public class RankService {
@@ -34,13 +35,13 @@ public class RankService {
         if (request.guideUses() > request.guesses()) {
             throw new BadRequestException("방향 가이드 횟수가 추측 수보다 많습니다.");
         }
-        // 같은 브라우저가 다시 보내면(새로고침 등) 처음 남긴 기록으로 답한다
+        // 같은 브라우저가 다시 보내면(다시 열 때마다) 처음 남긴 기록으로 지금 순위를 답한다
         PuzzleResult mine = resultRepository.findByModeAndPuzzleDateAndPlayerId(mode, today.date(), request.playerId())
                 .orElseGet(() -> save(new PuzzleResult(mode, today.date(), request.playerId(),
                         request.guesses(), request.guideUses(), clock.instant())));
-        long better = resultRepository.countBetterBefore(mode, today.date(), mine.getId(), mine.getGuesses(), mine.getGuideUses());
-        long same = resultRepository.countSameBefore(mode, today.date(), mine.getId(), mine.getGuesses(), mine.getGuideUses());
-        long solved = resultRepository.countByModeAndPuzzleDateAndIdLessThanEqual(mode, today.date(), mine.getId());
+        long better = resultRepository.countBetter(mode, today.date(), mine.getGuesses(), mine.getGuideUses());
+        long same = resultRepository.countSameExcept(mode, today.date(), mine.getId(), mine.getGuesses(), mine.getGuideUses());
+        long solved = resultRepository.countByModeAndPuzzleDate(mode, today.date());
         return new RankResponse(better + 1, same > 0, solved);
     }
 

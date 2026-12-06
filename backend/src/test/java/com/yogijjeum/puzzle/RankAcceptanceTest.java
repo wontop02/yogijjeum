@@ -64,17 +64,18 @@ class RankAcceptanceTest {
     }
 
     @Test
-    void 시도가_적을수록_앞이고_먼저_찾은_사람들과만_비교한다() {
+    void 시도가_적을수록_앞이고_나중에_더_잘한_사람이_오면_내려간다() {
         rank(submit("player-aaaa", 7, 0), 1, false, 1);
         rank(submit("player-bbbb", 3, 0), 1, false, 2);  // 더 적게 찾음 → 1등
-        rank(submit("player-cccc", 5, 0), 2, false, 3);  // 3번 다음
-        rank(submit("player-dddd", 9, 0), 4, false, 4);
+        rank(submit("player-cccc", 5, 0), 2, false, 3);
+        rank(submit("player-aaaa", 7, 0), 3, false, 3);  // 다시 열면 지금 순위: 1등 → 3등
     }
 
     @Test
     void 시도와_가이드_횟수가_같으면_공동이다() {
         rank(submit("player-aaaa", 4, 0), 1, false, 1);
         rank(submit("player-bbbb", 4, 0), 1, true, 2);
+        rank(submit("player-aaaa", 4, 0), 1, true, 2);   // 나중에 같은 기록이 오면 먼저 온 사람도 공동
         rank(submit("player-cccc", 6, 0), 3, false, 3);
     }
 
@@ -83,13 +84,14 @@ class RankAcceptanceTest {
         rank(submit("player-aaaa", 4, 2), 1, false, 1);
         rank(submit("player-bbbb", 4, 0), 1, false, 2);
         rank(submit("player-cccc", 4, 1), 2, false, 3);
+        rank(submit("player-aaaa", 4, 2), 3, false, 3);
     }
 
     @Test
     void 같은_브라우저가_다시_보내면_처음_기록으로_답한다() {
         rank(submit("player-aaaa", 5, 0), 1, false, 1);
         rank(submit("player-bbbb", 3, 0), 1, false, 2);
-        rank(submit("player-aaaa", 1, 0), 1, false, 1); // 1번이라고 다시 보내도 처음 5번 기록, 그때 순위 그대로
+        rank(submit("player-aaaa", 1, 0), 2, false, 2); // 1번이라고 다시 보내도 처음 5번 기록으로 센다
     }
 
     @Test
