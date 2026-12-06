@@ -1143,7 +1143,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     if (performance.now() - lastDbl < 500) return; // 두 번 탭 뒤 따라오는 click 은 무시 (단계가 바뀐 지도에서 엉뚱한 곳이 선택되지 않게)
     const r = canvas.getBoundingClientRect();
     const i = hitAt(e.clientX - r.left, e.clientY - r.top, snapOf(e));
-    if (i >= 0) select(i);
+    if (i >= 0) select(i, 'map');
   });
   // 더블클릭하면 바로 추측. 모바일 두 번 탭은 d3 줌이 touchend 이벤트로 이 핸들러를 불러준다
   sel.on('dblclick.zoom', e => {
@@ -1152,20 +1152,22 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     const p = e.changedTouches ? e.changedTouches[0] : e;
     const r = canvas.getBoundingClientRect();
     const i = hitAt(p.clientX - r.left, p.clientY - r.top, snapOf(e));
-    if (i >= 0 && state.status === 'play') { select(i); guess(); }
+    if (i >= 0 && state.status === 'play') { select(i, 'double_tap'); guess(); }
   });
 
   // ---------- 선택 & 추측 ----------
   const selName = document.getElementById('selName');
   const goBtn = document.getElementById('go');
   const alreadyGuessed = i => state.guesses.some(g => g.code === layer.feats[i].code && g.stage === layer.key);
-  function select(i) {
-    selected = i;
+  // 어떻게 골랐는지: map(지도 누름) | double_tap(두 번 눌러 바로 추측) | search(검색) | list(고른 곳 목록). guess_made 의 via 로 보낸다
+  let selVia = null;
+  function select(i, via = selVia) {
+    selected = i; selVia = via;
     const f = layer.feats[i];
     const done = alreadyGuessed(i);
     selName.innerHTML = `<b></b><span></span>`;
     selName.querySelector('b').textContent = f.short;
-    selName.querySelector('span').textContent = [done ? `이미 고른 ${layer.cfg.unit}` : '', f.area].filter(Boolean).join(' · '); // 한 줄에서 잘려도 '이미 고른'은 보이게 앞에
+    selName.querySelector('span').textContent = [done ? '이미 고름' : '', f.area].filter(Boolean).join(' · '); // 한 줄에서 잘려도 '이미 고름'은 보이게 앞에
     goBtn.disabled = done || state.status !== 'play';
     draw();
   }
@@ -1181,7 +1183,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     try {
       const res = await api(apiPath('/guesses'), { regionCode: f.code, ...(guideOn && { guide: true }) });
       state.guesses.push({ code: f.code, km: res.correct ? 0 : res.distanceKm, stage: stageKey, ...(Number.isFinite(res.bearing) && { dir: res.bearing }) });
-      track('guess_made', { ...gameProps(), stage: stageKey, guess_no: state.guesses.length, km: Math.round(res.distanceKm), correct: res.correct, country_correct: !!res.countryCorrect, guide: Number.isFinite(res.bearing) });
+      track('guess_made', { ...gameProps(), stage: stageKey, guess_no: state.guesses.length, km: Math.round(res.distanceKm), correct: res.correct, country_correct: !!res.countryCorrect, guide: Number.isFinite(res.bearing), via: selVia });
       if (res.correct) {
         state.status = 'won'; state.answerCode = res.answer.code;
         track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length, guide_uses: guideUses() });
@@ -1288,7 +1290,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
         <span class="km"><i class="dot" style="background:${win || found ? 'var(--accent)' : 'var(--' + t.key + ')'}"></i>${win ? '정답' : found ? '정답 나라' : fmtKm(g.km)}${dirHtml(g)}</span>`;
       row.querySelector('b').textContent = f.short;
       row.querySelector('.nm span').textContent = f.areaShort;
-      row.onclick = () => { setSheet(false); select(i); zoomTo(i, tz.k); };
+      row.onclick = () => { setSheet(false); select(i, 'list'); zoomTo(i, tz.k); };
       listEl.appendChild(row);
     }
   }
@@ -1568,7 +1570,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     });
     sugg.hidden = false;
   }
-  function pick(i) { q.value = ''; sugg.hidden = true; setSheet(false); select(i); zoomTo(i, 3); }
+  function pick(i) { q.value = ''; sugg.hidden = true; setSheet(false); select(i, 'search'); zoomTo(i, 3); }
   q.addEventListener('keydown', e => {
     if (sugg.hidden || !matches.length) { if (e.key === 'Enter') guess(); return; }
     if (e.key === 'ArrowDown') { active = (active + 1) % matches.length; paintSugg(); e.preventDefault(); }
