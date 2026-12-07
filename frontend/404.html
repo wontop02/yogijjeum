@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>없는 페이지 - 요기쯤</title>
+<!-- 이 파일이 있으면 Cloudflare Pages 가 없는 주소에 메인 대신 이 페이지를 404 로 준다.
+     앱 주소는 / 와 /world 뿐이고, /world 는 _redirects 에서 따로 연결한다. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #e8ecee; --panel: #ffffff; --ink: #141414; --muted: #6e7479;
+  --accent: #e8491d; --accent-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101213; --panel: #17191b; --ink: #eceeef; --muted: #9aa1a6;
+    --accent: #ff6a3d; --accent-ink: #1a0a04;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 16px;
+  background: var(--bg); color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+main {
+  width: 100%; max-width: 360px; padding: 32px 24px; text-align: center;
+  background: var(--panel); border-radius: 16px;
+}
+img { width: 56px; height: 56px; }
+h1 { margin: 16px 0 8px; font-size: 20px; }
+p { margin: 0 0 24px; color: var(--muted); line-height: 1.5; }
+a {
+  display: inline-block; padding: 12px 20px; border-radius: 10px;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; text-decoration: none;
+}
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo.svg" alt="요기쯤">
+  <h1>여기는 아무것도 없어요</h1>
+  <p>주소가 잘못됐거나 없어진 페이지예요.</p>
+  <a href="/">오늘 문제 풀러 가기</a>
+</main>
+</body>
+</html>
