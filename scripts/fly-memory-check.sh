@@ -12,6 +12,10 @@
 #      평소 p99 는 0.8초 안팎이다(DB 를 쓰는 요청이 0.2~1초). 요청이 MIN_REQUESTS(기본 50) 보다 적으면 건너뛴다
 #   5. 오류: 같은 시간 동안 5xx 비율이 ERROR_ALERT_PERCENT(기본 2%) 이상이고 MIN_ERRORS(기본 5)건 이상인지
 #      Fly 앞단(edge) 기준으로 센다. 서버가 죽어 있을 때 Fly 가 대신 돌려준 502 도 잡힌다
+#   6. CPU: 같은 시간 동안 CPU 스로틀(제한)이 한 번이라도 걸렸는지
+#      shared-cpu 는 평소 6.25% 만 보장받고 모아 둔 크레딧(balance)으로 더 쓴다. 크레딧이 바닥나면 Fly 가
+#      6.25% 로 묶어서 서버는 살아 있는데 모든 응답이 느려진다. 크레딧 양은 재시작 직후 낮게 시작해
+#      잘못 울리기 쉬워서 알림 기준으로 쓰지 않고 메시지에 같이 적기만 한다
 #
 # 환경 변수
 #   FLY_METRICS_TOKEN    Fly 읽기 전용 토큰 (fly tokens create readonly personal). 필수
@@ -120,6 +124,15 @@ if [ -n "$p99" ] && [ "$p99" != "NaN" ] && [ "$total_int" -ge "$MIN_REQUESTS" ];
   if [ "$p99_ms" -ge "$LATENCY_P99_ALERT_MS" ]; then
     problems+=("응답이 느려요: p99 ${p99_ms}ms (기준 ${LATENCY_P99_ALERT_MS}ms). DB·메모리(스왑)를 확인해 주세요")
   fi
+fi
+
+# 6. CPU 스로틀
+throttle=$(prom "sum(increase(fly_instance_cpu_throttle{app=\"$APP\"}[$w]))")
+cpu_busy=$(prom "sum(rate(fly_instance_cpu{app=\"$APP\",mode!=\"idle\"}[$w]))")
+cpu_balance=$(prom "max(fly_instance_cpu_balance{app=\"$APP\"})")
+echo "CPU 사용률(평균): $(printf '%.1f' "${cpu_busy:-0}")%, 크레딧: $(printf '%.0f' "${cpu_balance:-0}"), 스로틀: $(printf '%.1f' "${throttle:-0}")"
+if awk -v t="${throttle:-0}" 'BEGIN{exit !(t > 0)}'; then
+  problems+=("CPU 스로틀이 걸렸어요 (최근 ${WINDOW_MINUTES}분 평균 사용률 $(printf '%.1f' "${cpu_busy:-0}")%, 남은 크레딧 $(printf '%.0f' "${cpu_balance:-0}")). 공유 CPU 크레딧이 바닥나 응답이 느려질 수 있어요")
 fi
 
 # 3. 지금 살아 있는지

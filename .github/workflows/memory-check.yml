@@ -1,4 +1,4 @@
-# 1시간마다 백엔드 메모리(95%)·스왑(150MB)·재시작·상태·지연(p99 2초)·오류(5xx 2%)를 보고, 문제가 있으면 디스코드로 알린다 (scripts/fly-memory-check.sh).
+# 1시간마다 백엔드 메모리(95%)·스왑(150MB)·재시작·상태·지연(p99 2초)·오류(5xx 2%)·CPU 스로틀을 보고, 문제가 있으면 디스코드로 알린다 (scripts/fly-memory-check.sh).
 # 필요한 저장소 비밀값
 #   FLY_METRICS_TOKEN    fly tokens create readonly personal  (읽기 전용)
 #   DISCORD_WEBHOOK_URL  디스코드 채널 설정 > 연동 > 웹후크
