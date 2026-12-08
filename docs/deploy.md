@@ -61,6 +61,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 - 성능 추적은 쓰지 않는다 (무료 사용량 절약).
 - 프론트 자바스크립트 에러는 Sentry 가 아니라 PostHog 에러 추적으로 모은다 (`index.html` 의 `capture_exceptions`, PostHog > Error tracking 에서 본다).
   - 디스코드 알림: PostHog > Error tracking > Configuration > Alerting > New notification > Discord. 새 에러가 생기거나 다시 생길 때 알린다. 디스코드 채널 설정 > 연동 > 웹후크에서 만든 주소를 **PostHog 화면에 직접** 붙여 넣는다 (웹후크 주소도 비밀값이라 채팅·저장소에 남기지 않는다).
+- 사용자가 게임을 못 불러오면(`load_failed`) PostHog Destination `불러오기 실패 알림 → 디스코드` 가 알린다. 같은 알림은 30분에 한 번만 보낸다(Trigger options). 서버가 200 을 줘도 브라우저에서 실패하는 경우를 잡는다. 페이지를 떠나며 끊긴 요청은 프론트에서 세지 않는다.
 
 처음 한 번 설정:
 
