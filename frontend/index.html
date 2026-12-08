@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 구글 애드센스: 사이트 확인용이자 광고 창에서 쓴다. 게시자 ID 는 광고마다 공개되는 값이다 -->
+<meta name="google-adsense-account" content="ca-pub-7357525120250395">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357525120250395" crossorigin="anonymous"></script>
 <title>요기쯤 - 매일 동네·나라 맞히기 게임</title>
 <link rel="canonical" href="https://yogijjeum.com">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
@@ -30,6 +33,7 @@
   --land: #ffffff;
   --line: #dcdfe1;
   --line-strong: #8c9499;
+  --map-line: #a9b1b6; /* 지도 세부 지역 경계. --line 은 확대 전에 거의 안 보여 따로 둔다 */
   --ink: #141414;
   --muted: #6e7479;
   --panel: #ffffff;
@@ -47,7 +51,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d;
+    --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d; --map-line: #565d62;
     --ink: #eceeef; --muted: #9aa1a6; --panel: #17191b; --panel-2: #212427;
     --accent: #ff6a3d; --accent-ink: #1a0a04;
     --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
@@ -55,7 +59,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d;
+  --sea: #101213; --land: #23272a; --line: #33383b; --line-strong: #80888d; --map-line: #565d62;
   --ink: #eceeef; --muted: #9aa1a6; --panel: #17191b; --panel-2: #212427;
   --accent: #ff6a3d; --accent-ink: #1a0a04;
   --hot: #f0513e; --warm: #f39a3c; --mild: #e6c654; --cool: #6f9fd6; --cold: #50626c;
@@ -90,10 +94,13 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .lede p { margin: 0; }
 .lede p + p { margin-top: 8px; }
 .lede .q { color: var(--ink); font-size: 17px; font-weight: 600; }
-.modes { display: flex; gap: 18px; order: 9; margin-top: 2px; }
-.modes a { padding: 8px 0 9px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.head { padding-bottom: 14px; }
+/* 동네·세계 바꾸기: 지도 왼쪽 위 토글. 폰에서도 시트를 열지 않고 바로 바꾼다 */
+.modes { position: absolute; z-index: 4; top: calc(12px + env(safe-area-inset-top, 0px)); left: max(12px, env(safe-area-inset-left, 0px));
+  display: flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--land); box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
+.modes a { min-width: 52px; padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.2; }
 .modes a:hover { color: var(--ink); }
-.modes a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.modes a[aria-current="page"] { background: var(--ink); color: var(--panel); }
 
 .picker { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
 .search { position: relative; }
@@ -161,6 +168,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .btn-plain { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 4px; background: none; color: var(--ink); font-weight: 600; }
 .go.danger { background: var(--hot); }
 #credit { min-width: 0; line-height: 1.5; }
+/* 정답 맞힌 뒤 한 번 뜨는 광고 창 */
+.credits.ad-pop { width: min(340px, calc(100vw - 32px)); }
+.ad-pop .credits-head { padding: 10px 12px 10px 16px; }
+.ad-pop .credits-head h2 { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.ad-slot { display: grid; place-items: center; min-height: 250px; padding: 12px; }
+.ad-test { width: 300px; max-width: 100%; height: 250px; display: grid; place-items: center; border: 1px dashed var(--line-strong); border-radius: 4px; color: var(--muted); font-size: 13px; }
+.ad-pop .confirm-actions { margin: 0; padding: 12px; border-top: 1px solid var(--line); } /* 광고와 버튼 사이를 띄워 잘못 눌리지 않게 (애드센스 게재위치 정책) */
+.ad-pop .confirm-actions .btn-plain { width: 100%; }
 
 .result { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
 .result h2 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
@@ -278,6 +293,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   <div class="map-wrap">
     <canvas id="map"></canvas>
     <div class="loading" id="loading">불러오는 중…</div>
+    <nav class="modes" aria-label="게임 모드">
+      <a href="/" data-mode="dong">동네</a>
+      <a href="/world" data-mode="world">세계</a>
+    </nav>
     <div class="map-tools">
       <button id="zin" aria-label="확대">+</button>
       <button id="zout" aria-label="축소">−</button>
@@ -294,10 +313,6 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     </button>
     <header class="head">
       <div class="brand"><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="logoClip"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#logoClip)" style="stroke:var(--panel)" stroke-width="3.2" stroke-linejoin="round"><polygon fill="#e3bd37" points="0,0 34,0 28,22 10,34 0,32"/><polygon fill="#aab7c0" points="34,0 64,0 64,32 46,30 28,22"/><polygon fill="#ee8a26" points="10,34 28,22 46,30 40,50 20,50"/><polygon fill="#d7301f" points="0,32 10,34 20,50 14,64 0,64"/><polygon fill="#5f8fc4" points="46,30 64,32 64,64 48,64 40,50"/><polygon fill="#ee8a26" points="20,50 40,50 48,64 14,64"/></g></svg>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
-      <nav class="modes" aria-label="게임 모드">
-        <a href="/" data-mode="dong">동네</a>
-        <a href="/world" data-mode="world">세계</a>
-      </nav>
       <div class="lede" id="lede"></div>
       <ol class="stages" id="stages" hidden>
         <li data-stage="country">나라</li>
@@ -370,6 +385,15 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       </div>
     </div>
   </form>
+</dialog>
+
+<dialog class="credits ad-pop" id="adPop" aria-labelledby="adPopTitle">
+  <div class="credits-head">
+    <h2 id="adPopTitle">광고</h2>
+    <button class="credits-close" id="adPopClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="ad-slot" id="adSlot"></div>
+  <div class="confirm-actions"><button class="btn-plain" id="adPopOk">닫고 결과 보기</button></div>
 </dialog>
 
 <dialog class="credits" id="credits" aria-labelledby="creditsTitle">
@@ -591,6 +615,9 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
       ${analyticsOn ? `<h3>이용 통계</h3>
       <p>방문 수와 게임 진행(추측 횟수, 맞혔는지 포기했는지)을 세기 위해 <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a>를 써요. 이름·이메일 같은 개인정보는 모으지 않고, 브라우저 저장소에 무작위로 만든 익명 ID만 둬요.</p>` : ''}
+
+      ${adOn ? `<h3>광고</h3>
+      <p>정답을 맞히면 ${adProvider === 'adfit' ? '<a href="https://adfit.kakao.com" target="_blank" rel="noopener">카카오 애드핏</a>' : '<a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">구글 애드센스</a>'} 광고가 한 번 떠요. 광고를 보여 주려고 광고 회사가 쿠키를 쓸 수 있어요.</p>` : ''}
 
       <h3>사용한 도구</h3>
       <p><a href="https://d3js.org" target="_blank" rel="noopener">D3</a>, <a href="https://github.com/topojson/topojson" target="_blank" rel="noopener">TopoJSON</a> (ISC), <a href="https://github.com/mbloch/mapshaper" target="_blank" rel="noopener">mapshaper</a> (MPL 2.0) · 글꼴: Black Han Sans, IBM Plex (SIL Open Font License)</p>`;
@@ -849,7 +876,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   let C = {};
   const readColors = () => {
     C = {};
-    ['--sea','--land','--line','--line-strong','--ink','--muted','--accent','--hot','--warm','--mild','--cool','--cold','--panel']
+    ['--sea','--land','--line','--line-strong','--map-line','--ink','--muted','--accent','--hot','--warm','--mild','--cool','--cold','--panel']
       .forEach(n => C[n.slice(2)] = css(n));
   };
 
@@ -1026,13 +1053,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       ctx.globalAlpha = 0.18; ctx.fillStyle = C.ink; ctx.fill(feats[hover].p); ctx.globalAlpha = 1;
     }
 
-    ctx.globalAlpha = Math.min(1, Math.max(0.25, (tz.k - 1) / 4 + 0.3));
-    ctx.strokeStyle = C.line; ctx.lineWidth = 0.5 / k;
+    // 세부 지역 경계: 확대 안 해도 보이게 처음부터 진하게(0.7), 확대하면 더 진하게
+    ctx.globalAlpha = Math.min(1, 0.7 + (tz.k - 1) / 8);
+    ctx.strokeStyle = C['map-line']; ctx.lineWidth = 0.7 / k;
     // 이어지는 지도는 나라 경계·해안선을 아래 mesh 로만 그린다. 나라마다 테두리를 그리면 날짜변경선 자리에 세로선이 생긴다
     if (!layer.wrap) for (const i of visible) ctx.stroke(feats[i].p);
     ctx.globalAlpha = 1;
-    if (layer.meshMid && tz.k > 1.6) {
-      ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.8, (tz.k - 1.6) / 3 + 0.25);
+    if (layer.meshMid) {
+      ctx.strokeStyle = C['line-strong']; ctx.globalAlpha = Math.min(0.85, (tz.k - 1) / 3 + 0.45);
       ctx.lineWidth = 0.8 / k; ctx.stroke(layer.meshMid); ctx.globalAlpha = 1;
     }
     ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.3 / k; ctx.stroke(layer.meshTop);
@@ -1189,6 +1217,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
         track('game_won', { ...gameProps(), guesses: state.guesses.length, country_guesses: guessesOf('country').length, detail_guesses: guessesOf('detail').length, guide_uses: guideUses() });
         save(); renderAll(); zoomTo(answerIndex(), 4);
         reportResult();
+        setTimeout(showAd, 1200); // 정답 지도로 확대되는 걸 먼저 보여 주고 띄운다
       } else if (res.countryCorrect) {
         state.country = f.code;
         track('country_found', { ...gameProps(), country: f.code, guesses: state.guesses.length });
@@ -1293,6 +1322,42 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       row.onclick = () => { setSheet(false); select(i, 'list'); zoomTo(i, tz.k); };
       listEl.appendChild(row);
     }
+  }
+
+  // ---------- 광고 (정답 맞힌 직후 한 번) ----------
+  // 구글 애드센스와 카카오 애드핏 둘 다 신청해 두고, 먼저 승인된 쪽 광고 단위를 넣는다. 둘 다 비어 있으면 창을 띄우지 않는다.
+  //   애드센스: 광고 단위의 data-ad-slot 숫자 → adsenseSlot / 애드핏: DAN-… → adfitUnit (둘 다 있으면 애드센스)
+  // 맞힌 그 순간에만 띄우고, 끝난 게임을 다시 열 때는 안 띄운다. 로컬·미리보기에서는 ?ad=test 로 빈 자리만 본다.
+  const AD = { adsenseClient: 'ca-pub-7357525120250395', adsenseSlot: '', adfitUnit: '', width: 300, height: 250 };
+  const adProvider = AD.adsenseSlot ? 'adsense' : AD.adfitUnit ? 'adfit' : null;
+  const adTest = new URLSearchParams(location.search).get('ad') === 'test';
+  const adOn = adTest || (!!adProvider && !(isLocal || isPreview));
+  const adPop = document.getElementById('adPop');
+  const closeAd = () => adPop.open && adPop.close();
+  document.getElementById('adPopClose').onclick = closeAd;
+  document.getElementById('adPopOk').onclick = closeAd;
+  adPop.addEventListener('click', e => { if (e.target === adPop) closeAd(); }); // 바깥 누르면 닫기
+  // 광고를 못 받으면(채울 광고 없음 등) 빈 창을 두지 않고 닫는다
+  window.yogiAdFail = () => { track('ad_failed', gameProps()); closeAd(); };
+  function showAd() {
+    if (!adOn || adPop.open) return;
+    const slot = document.getElementById('adSlot');
+    if (adTest) slot.innerHTML = `<div class="ad-test">광고 자리 ${AD.width}×${AD.height}</div>`;
+    else if (adProvider === 'adfit') {
+      slot.innerHTML = `<ins class="kakao_ad_area" style="display:none" data-ad-unit="${AD.adfitUnit}" data-ad-width="${AD.width}" data-ad-height="${AD.height}" data-ad-onfail="yogiAdFail"></ins>`;
+      const sc = document.createElement('script');
+      sc.async = true; sc.src = 'https://t1.daumcdn.net/kas/static/ba.min.js';
+      slot.appendChild(sc);
+    } else {
+      slot.innerHTML = `<ins class="adsbygoogle" style="display:inline-block;width:${AD.width}px;height:${AD.height}px" data-ad-client="${AD.adsenseClient}" data-ad-slot="${AD.adsenseSlot}"></ins>`;
+    }
+    adPop.showModal();
+    if (adProvider === 'adsense' && !adTest) {
+      // 창이 열린 뒤에 채워야 광고 자리 크기를 잰다. 채울 광고가 없으면 data-ad-status="unfilled" 가 붙는다
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { window.yogiAdFail(); return; }
+      setTimeout(() => { if (slot.querySelector('ins')?.dataset.adStatus === 'unfilled') window.yogiAdFail(); }, 4000);
+    }
+    track('ad_shown', { ...gameProps(), provider: adTest ? 'test' : adProvider });
   }
 
   // ---------- 결과 ----------
