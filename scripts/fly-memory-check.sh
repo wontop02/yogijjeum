@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 백엔드(Fly.io yogijjeum-api) 메모리·재시작 검사. 문제가 있으면 디스코드로 알린다.
+# 백엔드(Fly.io yogijjeum-api) 메모리·재시작·지연·오류 검사. 문제가 있으면 디스코드로 알린다.
 # GitHub Actions(.github/workflows/memory-check.yml)가 1시간마다 돌린다. 손으로도 돌릴 수 있다.
 #
 # 보는 것
@@ -8,6 +8,10 @@
 #   1-1. 스왑을 SWAP_ALERT_MB(기본 150MB) 이상 쓰는지. 메모리가 정말 모자라 디스크로 버티고 있다는 뜻이다
 #   2. 최근 LOOKBACK_MINUTES(기본 65분) 안에 서버가 스스로 죽은 적이 있는지 (OOM 이면 따로 표시)
 #   3. 지금 /actuator/health 가 UP 인지
+#   4. 지연: 최근 WINDOW_MINUTES(기본 60분) 서버 응답 p99 가 LATENCY_P99_ALERT_MS(기본 2000ms) 이상인지
+#      평소 p99 는 0.8초 안팎이다(DB 를 쓰는 요청이 0.2~1초). 요청이 MIN_REQUESTS(기본 50) 보다 적으면 건너뛴다
+#   5. 오류: 같은 시간 동안 5xx 비율이 ERROR_ALERT_PERCENT(기본 2%) 이상이고 MIN_ERRORS(기본 5)건 이상인지
+#      Fly 앞단(edge) 기준으로 센다. 서버가 죽어 있을 때 Fly 가 대신 돌려준 502 도 잡힌다
 #
 # 환경 변수
 #   FLY_METRICS_TOKEN    Fly 읽기 전용 토큰 (fly tokens create readonly personal). 필수
@@ -20,6 +24,11 @@ ORG="${FLY_ORG:-personal}"
 THRESHOLD="${MEMORY_ALERT_PERCENT:-95}"
 SWAP_THRESHOLD_MB="${SWAP_ALERT_MB:-150}"
 LOOKBACK_MINUTES="${LOOKBACK_MINUTES:-65}"
+WINDOW_MINUTES="${WINDOW_MINUTES:-60}"
+LATENCY_P99_ALERT_MS="${LATENCY_P99_ALERT_MS:-2000}"
+ERROR_ALERT_PERCENT="${ERROR_ALERT_PERCENT:-2}"
+MIN_REQUESTS="${MIN_REQUESTS:-50}"
+MIN_ERRORS="${MIN_ERRORS:-5}"
 HEALTH_URL="${HEALTH_URL:-https://api.yogijjeum.com/actuator/health}"
 
 : "${FLY_METRICS_TOKEN:?FLY_METRICS_TOKEN 이 필요합니다}"
@@ -30,6 +39,13 @@ case "$FLY_METRICS_TOKEN" in
 esac
 
 problems=()
+
+# Fly 지표(Prometheus)에 질의해 첫 값만 돌려준다. 못 읽거나 비어 있으면 빈 문자열
+prom() {
+  curl -sS --fail -G -H "Authorization: $AUTH" \
+    "https://api.fly.io/prometheus/$ORG/api/v1/query" --data-urlencode "query=$1" |
+    jq -r '.data.result[0].value[1] // empty' 2>/dev/null || true
+}
 
 # 1. 메모리 사용률 (머신 안에서 쓸 수 있는 메모리 대비 쓰는 양)
 query="max((fly_instance_memory_mem_total{app=\"$APP\"} - fly_instance_memory_mem_available{app=\"$APP\"}) / fly_instance_memory_mem_total{app=\"$APP\"}) * 100"
@@ -80,6 +96,30 @@ if [ -n "$exits" ]; then
   while IFS= read -r line; do
     problems+=("서버가 스스로 죽고 다시 떴어요: $line")
   done <<<"$exits"
+fi
+
+# 4·5. 최근 한 시간 요청 수, 5xx 수, p99 지연
+w="${WINDOW_MINUTES}m"
+total=$(prom "sum(increase(fly_edge_http_responses_count{app=\"$APP\"}[$w]))")
+errors=$(prom "sum(increase(fly_edge_http_responses_count{app=\"$APP\",status=~\"5..\"}[$w]))")
+p99=$(prom "histogram_quantile(0.99, sum by (le) (rate(fly_app_http_response_time_seconds_bucket{app=\"$APP\"}[$w])))")
+total_int=$(printf '%.0f' "${total:-0}")
+errors_int=$(printf '%.0f' "${errors:-0}")
+echo "최근 ${WINDOW_MINUTES}분 요청: ${total_int}건, 5xx: ${errors_int}건"
+if [ "$total_int" -gt 0 ]; then
+  error_pct=$(awk -v e="$errors_int" -v t="$total_int" 'BEGIN{printf "%.1f", e*100/t}')
+  echo "5xx 비율: ${error_pct}%"
+  if [ "$errors_int" -ge "$MIN_ERRORS" ] &&
+     awk -v p="$error_pct" -v th="$ERROR_ALERT_PERCENT" 'BEGIN{exit !(p >= th)}'; then
+    problems+=("5xx 오류 ${errors_int}건 / 요청 ${total_int}건 (${error_pct}%, 기준 ${ERROR_ALERT_PERCENT}%). 서버가 죽었거나 에러를 내고 있어요")
+  fi
+fi
+if [ -n "$p99" ] && [ "$p99" != "NaN" ] && [ "$total_int" -ge "$MIN_REQUESTS" ]; then
+  p99_ms=$(awk -v s="$p99" 'BEGIN{printf "%.0f", s*1000}')
+  echo "응답 p99: ${p99_ms}ms"
+  if [ "$p99_ms" -ge "$LATENCY_P99_ALERT_MS" ]; then
+    problems+=("응답이 느려요: p99 ${p99_ms}ms (기준 ${LATENCY_P99_ALERT_MS}ms). DB·메모리(스왑)를 확인해 주세요")
+  fi
 fi
 
 # 3. 지금 살아 있는지
