@@ -94,13 +94,16 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .lede p { margin: 0; }
 .lede p + p { margin-top: 8px; }
 .lede .q { color: var(--ink); font-size: 17px; font-weight: 600; }
-.head { padding-bottom: 14px; }
-/* 동네·세계 바꾸기: 지도 왼쪽 위 토글. 폰에서도 시트를 열지 않고 바로 바꾼다 */
-.modes { position: absolute; z-index: 4; top: calc(12px + env(safe-area-inset-top, 0px)); left: max(12px, env(safe-area-inset-left, 0px));
-  display: flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--land); box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
-.modes a { min-width: 52px; padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.2; }
+/* 동네·세계 바꾸기는 두 군데: 패널 위 탭(원래 자리)과 지도 왼쪽 위 토글(폰에서 시트를 열지 않고 바로 바꾸게) */
+.modes { display: flex; gap: 18px; order: 9; margin-top: 2px; }
+.modes a { padding: 8px 0 9px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .modes a:hover { color: var(--ink); }
-.modes a[aria-current="page"] { background: var(--ink); color: var(--panel); }
+.modes a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.map-modes { position: absolute; z-index: 4; top: calc(12px + env(safe-area-inset-top, 0px)); left: max(12px, env(safe-area-inset-left, 0px));
+  display: flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--land); box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
+.map-modes a { min-width: 52px; padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.2; }
+.map-modes a:hover { color: var(--ink); }
+.map-modes a[aria-current="page"] { background: var(--ink); color: var(--panel); }
 
 .picker { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
 .search { position: relative; }
@@ -293,7 +296,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   <div class="map-wrap">
     <canvas id="map"></canvas>
     <div class="loading" id="loading">불러오는 중…</div>
-    <nav class="modes" aria-label="게임 모드">
+    <nav class="map-modes" aria-label="게임 모드 바꾸기">
       <a href="/" data-mode="dong">동네</a>
       <a href="/world" data-mode="world">세계</a>
     </nav>
@@ -313,6 +316,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     </button>
     <header class="head">
       <div class="brand"><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="logoClip"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#logoClip)" style="stroke:var(--panel)" stroke-width="3.2" stroke-linejoin="round"><polygon fill="#e3bd37" points="0,0 34,0 28,22 10,34 0,32"/><polygon fill="#aab7c0" points="34,0 64,0 64,32 46,30 28,22"/><polygon fill="#ee8a26" points="10,34 28,22 46,30 40,50 20,50"/><polygon fill="#d7301f" points="0,32 10,34 20,50 14,64 0,64"/><polygon fill="#5f8fc4" points="46,30 64,32 64,64 48,64 40,50"/><polygon fill="#ee8a26" points="20,50 40,50 48,64 14,64"/></g></svg>요기쯤</h1><span class="no" id="puzzleNo"></span></div>
+      <nav class="modes" aria-label="게임 모드">
+        <a href="/" data-mode="dong">동네</a>
+        <a href="/world" data-mode="world">세계</a>
+      </nav>
       <div class="lede" id="lede"></div>
       <ol class="stages" id="stages" hidden>
         <li data-stage="country">나라</li>
@@ -536,7 +543,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   const MODE = MODES[modeKey];
   // 검색에는 메인 주소 하나로 모은다 (/world 도 대표 주소는 / 그대로). 탭 이름만 모드를 보여 준다
   if (modeKey === 'world') document.title = '요기쯤 세계 - 매일 나라 맞히기 게임';
-  document.querySelectorAll('.modes a').forEach(a => {
+  document.querySelectorAll('.modes a, .map-modes a').forEach(a => {
     if (a.dataset.mode === modeKey) a.setAttribute('aria-current', 'page');
   });
   // 라이선스 이름 → 원문 링크
