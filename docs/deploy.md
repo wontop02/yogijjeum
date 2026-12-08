@@ -80,7 +80,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 
 ### 메모리·재시작 감시
 
-서버가 메모리 부족(OOM)으로 죽으면 Sentry 에 아무것도 안 남는다. 그래서 GitHub Actions(`.github/workflows/memory-check.yml`)가 1시간마다 `scripts/fly-memory-check.sh` 를 돌린다. 메모리 90% 이상, 최근 스스로 죽은 적, 상태 확인 실패 가운데 하나라도 있으면 디스코드로 알린다. 배경은 [2026-12-08 OOM 기록](incidents/2026-12-08-backend-oom.md).
+서버가 메모리 부족(OOM)으로 죽으면 Sentry 에 아무것도 안 남는다. 그래서 GitHub Actions(`.github/workflows/memory-check.yml`)가 1시간마다 `scripts/fly-memory-check.sh` 를 돌린다. 메모리 95% 이상, 스왑 150MB 이상, 최근 스스로 죽은 적, 상태 확인 실패 가운데 하나라도 있으면 디스코드로 알린다. 자바는 힙 상한까지 메모리를 잡아 두고 안 놓아서 88~92% 에서 머무는 게 정상이라 95% 로 둔다. 손으로 돌릴 때(Actions > Memory check > Run workflow) 기준을 낮추면 알림이 가는지 시험할 수 있다. 배경은 [2026-12-08 OOM 기록](incidents/2026-12-08-backend-oom.md).
 
 - 자바 힙은 머신 메모리의 40%만 쓴다(`Dockerfile` 의 `MaxRAMPercentage`). 스프링 부트는 힙 밖에서도 190MB 쯤 써서 75% 로 두면 넘친다.
 - 저장소 비밀값은 **자기 터미널에서** 넣는다:
