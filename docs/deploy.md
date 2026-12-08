@@ -81,7 +81,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 
 ### 메모리·재시작·지연·오류 감시
 
-서버가 메모리 부족(OOM)으로 죽으면 Sentry 에 아무것도 안 남는다. 그래서 GitHub Actions(`.github/workflows/memory-check.yml`)가 1시간마다 `scripts/fly-memory-check.sh` 를 돌린다. 메모리 95% 이상, 스왑 150MB 이상, 최근 스스로 죽은 적, 상태 확인 실패 가운데 하나라도 있으면 디스코드로 알린다. 자바는 힙 상한까지 메모리를 잡아 두고 안 놓아서 88~92% 에서 머무는 게 정상이라 95% 로 둔다. 손으로 돌릴 때(Actions > Memory check > Run workflow) 기준을 낮추면 알림이 가는지 시험할 수 있다. 배경은 [2026-12-08 OOM 기록](incidents/2026-12-08-backend-oom.md).
+서버가 메모리 부족(OOM)으로 죽으면 Sentry 에 아무것도 안 남는다. 그래서 GitHub Actions(`.github/workflows/memory-check.yml`)가 1시간마다 `scripts/fly-memory-check.sh` 를 돌린다. 실행 시간은 GitHub 예약 실행이 아니라 Cloudflare Worker `yogijjeum-check-cron`(`workers/check-cron`)의 크론(매시 7분)이 `workflow_dispatch` 로 잡는다. GitHub 예약 실행이 등록 뒤 하루 가까이 한 번도 안 돌았기 때문이다(2026-12-09). 메모리 95% 이상, 스왑 150MB 이상, 최근 스스로 죽은 적, 상태 확인 실패 가운데 하나라도 있으면 디스코드로 알린다. 자바는 힙 상한까지 메모리를 잡아 두고 안 놓아서 88~92% 에서 머무는 게 정상이라 95% 로 둔다. 손으로 돌릴 때(Actions > Memory check > Run workflow) 기준을 낮추면 알림이 가는지 시험할 수 있다. 배경은 [2026-12-08 OOM 기록](incidents/2026-12-08-backend-oom.md).
 
 - 지연·오류도 같은 검사에서 본다. 최근 60분 서버 응답 p99 가 2초 이상이거나(요청 50건 이상일 때만), 5xx 비율이 2% 이상이고 5건 이상이면 알린다. 값은 Fly 지표(`fly_app_http_response_time_seconds`, `fly_edge_http_responses_count`)에서 읽는다. 5xx 는 Fly 앞단 기준이라 서버가 죽어 Fly 가 대신 준 502 도 센다. 평소 p99 는 0.8초 안팎이다(2026-12-08, DB 를 쓰는 요청이 0.2~1초).
 - CPU 는 스로틀(Fly 가 CPU 를 묶음)이 최근 60분에 한 번이라도 걸리면 알린다(`fly_instance_cpu_throttle`). shared-cpu-1x 는 평소 6.25% 만 보장받고 모아 둔 크레딧으로 더 쓰는데, 크레딧이 바닥나면 묶인다. 평소 사용률은 0.2% 안팎, 스로틀 0번이다(2026-12-08).
@@ -93,6 +93,15 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
   fly tokens create readonly personal | gh secret set FLY_METRICS_TOKEN
   gh secret set DISCORD_WEBHOOK_URL
   ```
+- Worker 배포와 비밀값 (`workers/check-cron` 폴더에서, 비밀값은 **자기 터미널에서**):
+
+  ```bash
+  npx wrangler deploy
+  npx wrangler secret put GH_DISPATCH_TOKEN
+  npx wrangler secret put DISCORD_WEBHOOK_URL
+  ```
+
+  `GH_DISPATCH_TOKEN` 은 GitHub > Settings > Developer settings > Fine-grained tokens 에서 만든다. Repository access 는 `wontop02/yogijjeum` 하나만, Permissions 는 **Actions: Read and write** 하나만 준다. 만료되면 Worker 가 실행을 못 시켰다고 디스코드로 알린다. 그때 새로 만들어 다시 넣는다.
 
 ## 4. 프론트 (Cloudflare Pages)
 
