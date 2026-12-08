@@ -86,7 +86,8 @@ swap_size_mb = 512
 
 GitHub Actions 가 매시 7분에 아래를 보고, 문제가 있으면 디스코드로 알린다.
 
-- 메모리 사용률이 90% 이상인지 (Fly 지표 `fly_instance_memory_mem_total`, `fly_instance_memory_mem_available`)
+- 메모리 사용률이 95% 이상인지 (Fly 지표 `fly_instance_memory_mem_total`, `fly_instance_memory_mem_available`). 처음엔 90% 로 뒀다가 바꿨다. 힙 상한을 낮춘 뒤에는 88~92% 에서 머무는 게 정상이라 90% 면 위험하지 않아도 울린다
+- 스왑을 150MB 이상 쓰는지 (`fly_instance_memory_swap_total - swap_free`). 메모리가 정말 모자라면 이게 먼저 오른다
 - 최근 65분 안에 서버가 스스로 죽은 적이 있는지 (Fly 머신 이벤트, OOM 이면 따로 표시)
 - 지금 `/actuator/health` 가 UP 인지
 
