@@ -68,6 +68,22 @@ spring:
       minimum-idle: 0
       idle-timeout: 30000
 
+# 운영 지표: 관리 포트(9091)에서만 /actuator/prometheus 를 연다. 이 포트는 fly.toml [metrics] 로 Fly 만 읽어 가고
+# 인터넷(api.yogijjeum.com)에는 열리지 않는다. 상태 확인은 지금처럼 8080 의 /actuator/health 로 둔다(Fly 검사·매시 검사가 쓴다)
+management:
+  server:
+    port: 9091
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      group:
+        public:
+          include: "*"
+          additional-path: "server:/actuator/health"
+
 sentry:
   # 값은 fly secrets 로 넣는다 (docs/deploy.md). 없으면 Sentry 만 꺼지고 서버는 그대로 뜬다.
   dsn: ${SENTRY_DSN:}
