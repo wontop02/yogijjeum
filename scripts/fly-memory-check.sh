@@ -20,7 +20,7 @@ LOOKBACK_MINUTES="${LOOKBACK_MINUTES:-65}"
 HEALTH_URL="${HEALTH_URL:-https://api.yogijjeum.com/actuator/health}"
 
 : "${FLY_METRICS_TOKEN:?FLY_METRICS_TOKEN 이 필요합니다}"
-# fly tokens create 결과는 "FlyV1 fm2_..." 꼴이다. 앞부분이 없으면 붙인다
+# fly tokens create 결과는 "FlyV1 " 로 시작한다. 그 앞부분이 없으면 붙인다
 case "$FLY_METRICS_TOKEN" in
   FlyV1\ *) AUTH="$FLY_METRICS_TOKEN" ;;
   *) AUTH="FlyV1 $FLY_METRICS_TOKEN" ;;
