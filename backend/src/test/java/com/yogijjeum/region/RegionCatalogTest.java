@@ -26,6 +26,29 @@ class RegionCatalogTest {
     }
 
     @Test
+    void 세부_지역_수는_목록을_읽지_않고_알려_주고_실제_목록_수와_같다() {
+        for (String iso : catalog.worldAnswerCountries()) {
+            assertThat(catalog.worldDetailSize(iso)).as(iso).isEqualTo(catalog.worldDetail(iso).orElseThrow().size());
+        }
+    }
+
+    @Test
+    void 세부_지역은_최근_몇_나라만_들고_있는다() {
+        RegionCatalog fresh = new RegionCatalog();
+        assertThat(fresh.cachedDetailCount()).isZero(); // 뜰 때는 세부 지역을 들고 있지 않는다
+
+        for (String iso : fresh.worldAnswerCountries()) {
+            fresh.worldDetail(iso);
+        }
+        assertThat(fresh.cachedDetailCount()).isEqualTo(RegionCatalog.DETAIL_CACHE_SIZE);
+    }
+
+    @Test
+    void 같은_나라를_다시_물으면_다시_읽지_않는다() {
+        assertThat(catalog.worldDetail("JPN").orElseThrow()).isSameAs(catalog.worldDetail("JPN").orElseThrow());
+    }
+
+    @Test
     void 한국_세부_지역은_행정동이다() {
         Region dong = catalog.worldDetail("KOR").orElseThrow().findByCode("KOR:1111051500").orElseThrow();
 

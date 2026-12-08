@@ -20,6 +20,13 @@ class RegionsTest {
     }
 
     @Test
+    void 속한_곳_이름이_같으면_문자열_하나를_같이_쓴다() {
+        Region a = dong.findByCode("1111051500").orElseThrow(); // 서울특별시 종로구 청운효자동
+        Region b = dong.findByCode("1111053000").orElseThrow(); // 서울특별시 종로구 사직동
+        assertThat(a.areaName()).isEqualTo("서울특별시 종로구").isSameAs(b.areaName());
+    }
+
+    @Test
     void 코드_순으로_정렬되어_있다() {
         for (Regions regions : new Regions[]{dong, countries}) {
             for (int i = 1; i < regions.size(); i++) {
