@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 구글 애드센스: 사이트 확인용이자 광고 창에서 쓴다. 게시자 ID 는 광고마다 공개되는 값이다 -->
+<meta name="google-adsense-account" content="ca-pub-7357525120250395">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357525120250395" crossorigin="anonymous"></script>
 <title>요기쯤 - 매일 동네·나라 맞히기 게임</title>
 <link rel="canonical" href="https://yogijjeum.com">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
@@ -171,7 +174,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .ad-pop .credits-head h2 { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .ad-slot { display: grid; place-items: center; min-height: 250px; padding: 12px; }
 .ad-test { width: 300px; max-width: 100%; height: 250px; display: grid; place-items: center; border: 1px dashed var(--line-strong); border-radius: 4px; color: var(--muted); font-size: 13px; }
-.ad-pop .confirm-actions { margin: 0; padding: 0 12px 12px; }
+.ad-pop .confirm-actions { margin: 0; padding: 12px; border-top: 1px solid var(--line); } /* 광고와 버튼 사이를 띄워 잘못 눌리지 않게 (애드센스 게재위치 정책) */
 .ad-pop .confirm-actions .btn-plain { width: 100%; }
 
 .result { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
@@ -614,7 +617,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       <p>방문 수와 게임 진행(추측 횟수, 맞혔는지 포기했는지)을 세기 위해 <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a>를 써요. 이름·이메일 같은 개인정보는 모으지 않고, 브라우저 저장소에 무작위로 만든 익명 ID만 둬요.</p>` : ''}
 
       ${adOn ? `<h3>광고</h3>
-      <p>정답을 맞히면 <a href="https://adfit.kakao.com" target="_blank" rel="noopener">카카오 애드핏</a> 광고가 한 번 떠요. 광고를 보여 주려고 애드핏이 쿠키를 쓸 수 있어요.</p>` : ''}
+      <p>정답을 맞히면 ${adProvider === 'adfit' ? '<a href="https://adfit.kakao.com" target="_blank" rel="noopener">카카오 애드핏</a>' : '<a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">구글 애드센스</a>'} 광고가 한 번 떠요. 광고를 보여 주려고 광고 회사가 쿠키를 쓸 수 있어요.</p>` : ''}
 
       <h3>사용한 도구</h3>
       <p><a href="https://d3js.org" target="_blank" rel="noopener">D3</a>, <a href="https://github.com/topojson/topojson" target="_blank" rel="noopener">TopoJSON</a> (ISC), <a href="https://github.com/mbloch/mapshaper" target="_blank" rel="noopener">mapshaper</a> (MPL 2.0) · 글꼴: Black Han Sans, IBM Plex (SIL Open Font License)</p>`;
@@ -1322,11 +1325,13 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   }
 
   // ---------- 광고 (정답 맞힌 직후 한 번) ----------
-  // 카카오 애드핏. 광고 단위(DAN-…)를 받아 unit 에 넣어야 켜진다. 비어 있으면 창을 띄우지 않는다.
+  // 구글 애드센스와 카카오 애드핏 둘 다 신청해 두고, 먼저 승인된 쪽 광고 단위를 넣는다. 둘 다 비어 있으면 창을 띄우지 않는다.
+  //   애드센스: 광고 단위의 data-ad-slot 숫자 → adsenseSlot / 애드핏: DAN-… → adfitUnit (둘 다 있으면 애드센스)
   // 맞힌 그 순간에만 띄우고, 끝난 게임을 다시 열 때는 안 띄운다. 로컬·미리보기에서는 ?ad=test 로 빈 자리만 본다.
-  const AD = { unit: '', width: 300, height: 250 };
+  const AD = { adsenseClient: 'ca-pub-7357525120250395', adsenseSlot: '', adfitUnit: '', width: 300, height: 250 };
+  const adProvider = AD.adsenseSlot ? 'adsense' : AD.adfitUnit ? 'adfit' : null;
   const adTest = new URLSearchParams(location.search).get('ad') === 'test';
-  const adOn = adTest || (!!AD.unit && !(isLocal || isPreview));
+  const adOn = adTest || (!!adProvider && !(isLocal || isPreview));
   const adPop = document.getElementById('adPop');
   const closeAd = () => adPop.open && adPop.close();
   document.getElementById('adPopClose').onclick = closeAd;
@@ -1338,14 +1343,21 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     if (!adOn || adPop.open) return;
     const slot = document.getElementById('adSlot');
     if (adTest) slot.innerHTML = `<div class="ad-test">광고 자리 ${AD.width}×${AD.height}</div>`;
-    else {
-      slot.innerHTML = `<ins class="kakao_ad_area" style="display:none" data-ad-unit="${AD.unit}" data-ad-width="${AD.width}" data-ad-height="${AD.height}" data-ad-onfail="yogiAdFail"></ins>`;
+    else if (adProvider === 'adfit') {
+      slot.innerHTML = `<ins class="kakao_ad_area" style="display:none" data-ad-unit="${AD.adfitUnit}" data-ad-width="${AD.width}" data-ad-height="${AD.height}" data-ad-onfail="yogiAdFail"></ins>`;
       const sc = document.createElement('script');
       sc.async = true; sc.src = 'https://t1.daumcdn.net/kas/static/ba.min.js';
       slot.appendChild(sc);
+    } else {
+      slot.innerHTML = `<ins class="adsbygoogle" style="display:inline-block;width:${AD.width}px;height:${AD.height}px" data-ad-client="${AD.adsenseClient}" data-ad-slot="${AD.adsenseSlot}"></ins>`;
     }
     adPop.showModal();
-    track('ad_shown', gameProps());
+    if (adProvider === 'adsense' && !adTest) {
+      // 창이 열린 뒤에 채워야 광고 자리 크기를 잰다. 채울 광고가 없으면 data-ad-status="unfilled" 가 붙는다
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { window.yogiAdFail(); return; }
+      setTimeout(() => { if (slot.querySelector('ins')?.dataset.adStatus === 'unfilled') window.yogiAdFail(); }, 4000);
+    }
+    track('ad_shown', { ...gameProps(), provider: adTest ? 'test' : adProvider });
   }
 
   // ---------- 결과 ----------
