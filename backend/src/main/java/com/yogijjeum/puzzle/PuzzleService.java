@@ -102,7 +102,8 @@ public class PuzzleService {
             return dong.get(AnswerPicker.pick(dayIndex, dong.size(), AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET)).code();
         }
         List<String> countries = catalog.worldAnswerCountries();
-        int[] pick = AnswerPicker.pickWorld(dayIndex, countries.size(), i -> detailOf(countries.get(i)).size());
+        // 나라마다 세부 지역 수만 보고 고른다 (목록은 고른 나라 것만 읽는다)
+        int[] pick = AnswerPicker.pickWorld(dayIndex, countries.size(), i -> catalog.worldDetailSize(countries.get(i)));
         return detailOf(countries.get(pick[0])).get(pick[1]).code();
     }
 

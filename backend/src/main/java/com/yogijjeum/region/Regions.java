@@ -8,6 +8,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -34,11 +35,13 @@ public class Regions {
         try (InputStream in = new ClassPathResource(resourcePath).getInputStream();
              BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             List<Region> result = new ArrayList<>();
+            // 속한 곳 이름("서울특별시 종로구", "Chiba" 등)은 수십~수천 줄이 같아서 하나만 두고 같이 쓴다
+            Map<String, String> sharedAreaNames = new HashMap<>();
             reader.readLine(); // 헤더
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.isBlank()) {
-                    result.add(toRegion(parseCsvLine(line)));
+                    result.add(toRegion(parseCsvLine(line), sharedAreaNames));
                 }
             }
             return new Regions(result);
@@ -59,11 +62,12 @@ public class Regions {
         return Optional.ofNullable(byCode.get(code));
     }
 
-    private static Region toRegion(List<String> f) {
+    private static Region toRegion(List<String> f, Map<String, String> sharedAreaNames) {
         if (f.size() != 6) {
             throw new IllegalStateException("지역 데이터 열 개수가 맞지 않습니다: " + f);
         }
-        return new Region(f.get(0), f.get(1), f.get(2), f.get(3),
+        String areaName = sharedAreaNames.computeIfAbsent(f.get(2), name -> name);
+        return new Region(f.get(0), f.get(1), areaName, f.get(3),
                 new Coordinate(Double.parseDouble(f.get(4)), Double.parseDouble(f.get(5))));
     }
 
