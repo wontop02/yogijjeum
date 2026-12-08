@@ -84,7 +84,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 
 - 지연·오류도 같은 검사에서 본다. 최근 60분 서버 응답 p99 가 2초 이상이거나(요청 50건 이상일 때만), 5xx 비율이 2% 이상이고 5건 이상이면 알린다. 값은 Fly 지표(`fly_app_http_response_time_seconds`, `fly_edge_http_responses_count`)에서 읽는다. 5xx 는 Fly 앞단 기준이라 서버가 죽어 Fly 가 대신 준 502 도 센다. 평소 p99 는 0.8초 안팎이다(2026-12-08, DB 를 쓰는 요청이 0.2~1초).
 - CPU 는 스로틀(Fly 가 CPU 를 묶음)이 최근 60분에 한 번이라도 걸리면 알린다(`fly_instance_cpu_throttle`). shared-cpu-1x 는 평소 6.25% 만 보장받고 모아 둔 크레딧으로 더 쓰는데, 크레딧이 바닥나면 묶인다. 평소 사용률은 0.2% 안팎, 스로틀 0번이다(2026-12-08).
-- 아직 안 보는 것: 서버 안 지표(DB 커넥션 풀, 요청별 지연). `actuator` 가 `health` 만 열려 있어서다.
+- DB 커넥션 풀은 연결을 기다린 요청(`hikaricp_connections_pending`)이 있거나 기다리다 포기(`hikaricp_connections_timeout_total`)하면 알린다. 이 지표는 서버가 관리 포트 9091 의 `/actuator/prometheus` 로 내보내고, Fly 가 `fly.toml` 의 `[metrics]` 로 읽어 가 같은 Fly 지표 저장소에 쌓인다. 9091 은 `http_service` 가 아니라서 인터넷에는 안 열린다(`api.yogijjeum.com/actuator/prometheus` 는 404). 상태 확인 `/actuator/health` 는 지금처럼 8080 에 남겨 둔다(`additional-path`).
 - 자바 힙은 머신 메모리의 40%만 쓴다(`Dockerfile` 의 `MaxRAMPercentage`). 스프링 부트는 힙 밖에서도 190MB 쯤 써서 75% 로 두면 넘친다.
 - 저장소 비밀값은 **자기 터미널에서** 넣는다:
 

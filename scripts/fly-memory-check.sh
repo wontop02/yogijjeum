@@ -16,6 +16,8 @@
 #      shared-cpu 는 평소 6.25% 만 보장받고 모아 둔 크레딧(balance)으로 더 쓴다. 크레딧이 바닥나면 Fly 가
 #      6.25% 로 묶어서 서버는 살아 있는데 모든 응답이 느려진다. 크레딧 양은 재시작 직후 낮게 시작해
 #      잘못 울리기 쉬워서 알림 기준으로 쓰지 않고 메시지에 같이 적기만 한다
+#   7. DB 커넥션 풀: 같은 시간 동안 연결을 기다린 요청이 있었는지(pending), 기다리다 포기했는지(timeout)
+#      서버가 /actuator/prometheus(관리 포트 9091)로 내보내고 Fly 가 fly.toml [metrics] 로 읽어 간 값이다
 #
 # 환경 변수
 #   FLY_METRICS_TOKEN    Fly 읽기 전용 토큰 (fly tokens create readonly personal). 필수
@@ -133,6 +135,24 @@ cpu_balance=$(prom "max(fly_instance_cpu_balance{app=\"$APP\"})")
 echo "CPU 사용률(평균): $(printf '%.1f' "${cpu_busy:-0}")%, 크레딧: $(printf '%.0f' "${cpu_balance:-0}"), 스로틀: $(printf '%.1f' "${throttle:-0}")"
 if awk -v t="${throttle:-0}" 'BEGIN{exit !(t > 0)}'; then
   problems+=("CPU 스로틀이 걸렸어요 (최근 ${WINDOW_MINUTES}분 평균 사용률 $(printf '%.1f' "${cpu_busy:-0}")%, 남은 크레딧 $(printf '%.0f' "${cpu_balance:-0}")). 공유 CPU 크레딧이 바닥나 응답이 느려질 수 있어요")
+fi
+
+# 7. DB 커넥션 풀 (지표가 아직 없으면 건너뛴다)
+pool_max=$(prom "max(hikaricp_connections_max{app=\"$APP\"})")
+if [ -n "$pool_max" ]; then
+  pending_max=$(prom "max(max_over_time(hikaricp_connections_pending{app=\"$APP\"}[$w]))")
+  active_max=$(prom "max(max_over_time(hikaricp_connections_active{app=\"$APP\"}[$w]))")
+  timeouts=$(prom "sum(increase(hikaricp_connections_timeout_total{app=\"$APP\"}[$w]))")
+  acquire_avg=$(prom "sum(rate(hikaricp_connections_acquire_seconds_sum{app=\"$APP\"}[$w])) / sum(rate(hikaricp_connections_acquire_seconds_count{app=\"$APP\"}[$w]))")
+  pending_int=$(printf '%.0f' "${pending_max:-0}")
+  timeouts_int=$(printf '%.0f' "${timeouts:-0}")
+  acquire_ms=$(awk -v s="${acquire_avg:-0}" 'BEGIN{ if (s != s+0 || s == "NaN") s = 0; printf "%.0f", s*1000 }')
+  echo "커넥션 풀: 최대 동시 사용 $(printf '%.0f' "${active_max:-0}")/$(printf '%.0f' "$pool_max"), 기다린 요청 최대 ${pending_int}, 포기 ${timeouts_int}번, 연결 받는 데 평균 ${acquire_ms}ms"
+  if [ "$timeouts_int" -gt 0 ]; then
+    problems+=("DB 연결을 기다리다 포기한 요청이 ${timeouts_int}번 있어요. 커넥션 풀($(printf '%.0f' "$pool_max")개)이 모자라거나 DB 가 멈췄어요")
+  elif [ "$pending_int" -gt 0 ]; then
+    problems+=("DB 커넥션 풀이 다 차서 기다린 요청이 있어요 (최대 ${pending_int}개 대기). 느린 쿼리나 풀 크기를 확인해 주세요")
+  fi
 fi
 
 # 3. 지금 살아 있는지

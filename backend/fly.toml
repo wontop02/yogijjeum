@@ -28,6 +28,11 @@ swap_size_mb = 512
     timeout = "5s"
     grace_period = "40s"
 
+# 서버 안 지표(JVM, DB 커넥션 풀)를 Fly 가 읽어 간다. 9091 은 관리 포트라 인터넷에는 안 열린다 (docs/deploy.md)
+[metrics]
+  port = 9091
+  path = "/actuator/prometheus"
+
 [[vm]]
   size = "shared-cpu-1x"
   memory = "512mb"

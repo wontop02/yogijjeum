@@ -25,6 +25,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'io.sentry:sentry-spring-boot-4-starter:8.67.0'
+	// /actuator/prometheus 로 JVM·커넥션 풀(HikariCP) 지표를 내보낸다. 운영에서만 바깥에 안 보이는 관리 포트로 연다
+	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 	runtimeOnly 'com.h2database:h2'
 	runtimeOnly 'org.postgresql:postgresql'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
