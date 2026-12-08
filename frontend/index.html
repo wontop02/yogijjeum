@@ -544,8 +544,17 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
   // 검색에는 메인 주소 하나로 모은다 (/world 도 대표 주소는 / 그대로). 탭 이름만 모드를 보여 준다
   if (modeKey === 'world') document.title = '요기쯤 세계 - 매일 나라 맞히기 게임';
   document.querySelectorAll('.modes a, .map-modes a').forEach(a => {
-    if (a.dataset.mode === modeKey) a.setAttribute('aria-current', 'page');
+    if (a.dataset.mode !== modeKey) return;
+    a.setAttribute('aria-current', 'page');
+    // 지금 모드 탭은 눌러도 다시 불러오지 않는다. 다른 모드 탭을 두 번 누르면 두 번째 누름이 새 페이지의
+    // 같은 자리 탭에 맞아 페이지를 또 열면서 진행 중인 요청을 끊었다 (가짜 불러오기 실패, 2026-12-09)
+    a.addEventListener('click', e => e.preventDefault());
   });
+  // 다른 페이지로 떠나는 중에는 브라우저가 진행 중인 요청을 끊는다. 이건 실패가 아니라서 세지 않는다
+  let leaving = false;
+  addEventListener('beforeunload', () => { leaving = true; });
+  addEventListener('pagehide', () => { leaving = true; });
+  addEventListener('pageshow', () => { leaving = false; });
   // 라이선스 이름 → 원문 링크
   const LICENSE_URLS = [
     [/IGO/, 'https://creativecommons.org/licenses/by/3.0/igo/'],
@@ -699,7 +708,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
     } catch (e) {
-      throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', { cause: e });
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || `서버 오류가 났어요. (${res.status})`);
@@ -1680,7 +1689,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     // 오늘 처음 들어왔는지(기록 없음), 하던 게임을 이어 하는지, 이미 끝낸 게임을 다시 보는지
     track('game_opened', { ...gameProps(), state: state.status !== 'play' ? 'finished' : state.guesses.length ? 'resumed' : 'new' });
   })().catch(err => {
-    track('load_failed', { mode: modeKey, message: String(err.message || err).slice(0, 120) });
+    if (leaving) return;
+    // 브라우저가 준 원래 오류(예: TypeError: Load failed)도 남겨 원인을 가릴 수 있게 한다
+    const cause = err && err.cause ? `${err.cause.name || ''}: ${err.cause.message || ''}`.slice(0, 120) : undefined;
+    track('load_failed', { mode: modeKey, message: String(err.message || err).slice(0, 120), cause, online: navigator.onLine });
     const el = document.getElementById('loading');
     el.hidden = false;
     el.textContent = err.message || '게임을 불러오지 못했어요. 새로고침해 주세요.';
