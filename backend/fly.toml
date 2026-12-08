@@ -2,6 +2,8 @@
 # 손으로 배포할 때는 backend 폴더에서 `fly deploy --ha=false`
 app = "yogijjeum-api"
 primary_region = "nrt"   # 도쿄 (서울 지역이 없어서 가장 가까운 곳)
+# 메모리가 잠깐 넘쳐도 바로 OOM 으로 죽지 않게 디스크 스왑을 둔다 (docs/incidents/2026-12-08-backend-oom.md)
+swap_size_mb = 512
 
 [build]
   dockerfile = "Dockerfile"
