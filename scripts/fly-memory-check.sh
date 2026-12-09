@@ -16,7 +16,9 @@
 #      shared-cpu 는 평소 6.25% 만 보장받고 모아 둔 크레딧(balance)으로 더 쓴다. 크레딧이 바닥나면 Fly 가
 #      6.25% 로 묶어서 서버는 살아 있는데 모든 응답이 느려진다. 크레딧 양은 재시작 직후 낮게 시작해
 #      잘못 울리기 쉬워서 알림 기준으로 쓰지 않고 메시지에 같이 적기만 한다
-#   7. DB 커넥션 풀: 같은 시간 동안 연결을 기다린 요청이 있었는지(pending), 기다리다 포기했는지(timeout)
+#   7. DB 커넥션 풀: 같은 시간 동안 풀이 다 찼는지(동시 사용 = 최대), 기다리다 포기했는지(timeout)
+#      기다린 요청(pending)만으로는 울리지 않는다. 쉬는 연결을 30초 뒤 닫아서(minimum-idle 0, Neon 이 잠들게)
+#      다음 요청은 새 연결을 만드는 0.7초쯤 pending 으로 잡힌다. 풀이 모자란 게 아니다 (2026-12-09 오탐)
 #      서버가 /actuator/prometheus(관리 포트 9091)로 내보내고 Fly 가 fly.toml [metrics] 로 읽어 간 값이다
 #
 # 환경 변수
@@ -147,11 +149,13 @@ if [ -n "$pool_max" ]; then
   pending_int=$(printf '%.0f' "${pending_max:-0}")
   timeouts_int=$(printf '%.0f' "${timeouts:-0}")
   acquire_ms=$(awk -v s="${acquire_avg:-0}" 'BEGIN{ if (s != s+0 || s == "NaN") s = 0; printf "%.0f", s*1000 }')
+  create_max=$(prom "max(max_over_time(hikaricp_connections_creation_seconds_max{app=\"$APP\"}[$w]))")
+  echo "새 연결 만드는 데 최대 $(awk -v s="${create_max:-0}" 'BEGIN{printf "%.0f", s*1000}')ms"
   echo "커넥션 풀: 최대 동시 사용 $(printf '%.0f' "${active_max:-0}")/$(printf '%.0f' "$pool_max"), 기다린 요청 최대 ${pending_int}, 포기 ${timeouts_int}번, 연결 받는 데 평균 ${acquire_ms}ms"
   if [ "$timeouts_int" -gt 0 ]; then
     problems+=("DB 연결을 기다리다 포기한 요청이 ${timeouts_int}번 있어요. 커넥션 풀($(printf '%.0f' "$pool_max")개)이 모자라거나 DB 가 멈췄어요")
-  elif [ "$pending_int" -gt 0 ]; then
-    problems+=("DB 커넥션 풀이 다 차서 기다린 요청이 있어요 (최대 ${pending_int}개 대기). 느린 쿼리나 풀 크기를 확인해 주세요")
+  elif [ "$pending_int" -gt 0 ] && [ "$(printf '%.0f' "${active_max:-0}")" -ge "$(printf '%.0f' "$pool_max")" ]; then
+    problems+=("DB 커넥션 풀 $(printf '%.0f' "$pool_max")개가 다 차서 기다린 요청이 있어요 (최대 ${pending_int}개 대기). 느린 쿼리나 풀 크기를 확인해 주세요")
   fi
 fi
 
