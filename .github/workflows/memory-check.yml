@@ -6,9 +6,9 @@
 # 배경: docs/incidents/2026-12-08-backend-oom.md
 name: Memory check
 
+# 매시 7분에 Cloudflare Worker(workers/check-cron)가 workflow_dispatch 로 실행시킨다.
+# GitHub 예약 실행(schedule)은 12/8 등록 뒤 하루 가까이 한 번도 안 돌아서 쓰지 않는다.
 on:
-  schedule:
-    - cron: "7 * * * *"   # 매시 7분 (정각은 GitHub 이 붐벼서 늦게 돈다)
   # 손으로 돌릴 때 기준을 낮춰 알림이 디스코드로 가는지 시험할 수 있다 (예: 메모리 기준 50)
   workflow_dispatch:
     inputs:
@@ -27,6 +27,11 @@ on:
 
 permissions:
   contents: read
+
+# 앞 실행이 안 끝났으면 겹치지 않게 한다
+concurrency:
+  group: memory-check
+  cancel-in-progress: false
 
 jobs:
   check:

@@ -1,0 +1,16 @@
+# 매시 백엔드 검사(.github/workflows/memory-check.yml)를 정해진 시간에 실행시키는 Cloudflare Worker.
+# GitHub 예약 실행(schedule)이 하루 가까이 한 번도 안 돌아서 바꿨다 (docs/deploy.md "메모리·재시작·지연·오류 감시").
+# 배포: 이 폴더에서 `npx wrangler deploy`
+# 비밀값(자기 터미널에서): npx wrangler secret put GH_DISPATCH_TOKEN / npx wrangler secret put DISCORD_WEBHOOK_URL
+name = "yogijjeum-check-cron"
+main = "index.js"
+compatibility_date = "2026-11-01"
+# 주소로 부를 일이 없어서 workers.dev 주소를 열지 않는다
+workers_dev = false
+
+[triggers]
+crons = ["7 * * * *"]   # 매시 7분 (UTC 기준이지만 분만 보니 같다)
+
+[vars]
+REPO = "wontop02/yogijjeum"
+WORKFLOW = "memory-check.yml"
