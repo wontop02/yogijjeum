@@ -702,13 +702,22 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 
   // ---------- 서버 ----------
   async function api(path, body) {
+    const options = body === undefined ? {} : {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    };
     let res;
     try {
-      res = await fetch(API_BASE + path, body === undefined ? {} : {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-      });
+      res = await fetch(API_BASE + path, options);
     } catch (e) {
-      throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', { cause: e });
+      // 페이지를 열자마자 연결이 순간 끊겨 서버에 닿지도 못하는 일이 있다(2026-12-10·11, 세계 모드 1%).
+      // 조회(GET)만 1초 뒤 한 번 더 해 본다. 답 보내기(POST)는 첫 요청이 서버에 닿았을 수 있어 두 번 세지 않게 다시 하지 않는다.
+      if (body !== undefined || leaving) throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', { cause: e });
+      await new Promise(r => setTimeout(r, 1000));
+      try {
+        res = await fetch(API_BASE + path, options);
+      } catch (e2) {
+        throw new Error('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', { cause: e2 });
+      }
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || `서버 오류가 났어요. (${res.status})`);
