@@ -92,3 +92,6 @@ sentry:
 yogijjeum:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS}
+  answers:
+    # 실제 값은 서버 비밀값으로만 등록한다. 없거나 짧으면 운영 서버는 시작하지 않는다.
+    key: ${PUZZLE_ANSWER_KEY:}

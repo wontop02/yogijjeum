@@ -9,7 +9,6 @@ import com.yogijjeum.region.Region;
 import com.yogijjeum.region.RegionCatalog;
 import com.yogijjeum.region.Regions;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -21,15 +20,17 @@ public class PuzzleService {
     private final PuzzleCalendar calendar;
     private final RegionCatalog catalog;
     private final DailyPuzzleRepository puzzleRepository;
+    private final AnswerSchedule answerSchedule;
     // 오늘 정답은 하루 동안 안 바뀌니 모드별로 기억해 두고, 날짜가 바뀌었을 때만 DB에 묻는다.
     // 요청마다 DB를 깨우지 않아야 Neon 무료 요금제의 DB가 쉬는 동안 잠들 수 있다.
     private final Map<GameMode, DailyPuzzle> todayCache = new ConcurrentHashMap<>();
 
-    public PuzzleService(PuzzleCalendar calendar, RegionCatalog catalog, DailyPuzzleRepository puzzleRepository) {
+    public PuzzleService(PuzzleCalendar calendar, RegionCatalog catalog, DailyPuzzleRepository puzzleRepository,
+                         AnswerSchedule answerSchedule) {
         this.calendar = calendar;
         this.catalog = catalog;
         this.puzzleRepository = puzzleRepository;
-        AnswerPicker.requireCoprime(AnswerPicker.DONG_STEP, catalog.dong().size());
+        this.answerSchedule = answerSchedule;
     }
 
     public TodayPuzzleResponse today(GameMode mode) {
@@ -87,24 +88,13 @@ public class PuzzleService {
 
     private DailyPuzzle create(GameMode mode, LocalDate date) {
         DailyPuzzle puzzle = new DailyPuzzle(mode, date, calendar.puzzleNumber(mode, date),
-                answerCodeFor(mode, calendar.dayIndex(mode, date)));
+                answerSchedule.answerFor(mode, date));
         try {
             return puzzleRepository.saveAndFlush(puzzle);
         } catch (DataIntegrityViolationException e) {
             // 동시에 들어온 다른 요청이 먼저 저장했으면 그걸 쓴다
             return puzzleRepository.findByModeAndPuzzleDate(mode, date).orElseThrow(() -> e);
         }
-    }
-
-    private String answerCodeFor(GameMode mode, long dayIndex) {
-        if (mode == GameMode.DONG) {
-            Regions dong = catalog.dong();
-            return dong.get(AnswerPicker.pick(dayIndex, dong.size(), AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET)).code();
-        }
-        List<String> countries = catalog.worldAnswerCountries();
-        // 나라마다 세부 지역 수만 보고 고른다 (목록은 고른 나라 것만 읽는다)
-        int[] pick = AnswerPicker.pickWorld(dayIndex, countries.size(), i -> catalog.worldDetailSize(countries.get(i)));
-        return detailOf(countries.get(pick[0])).get(pick[1]).code();
     }
 
     private Region answerOf(DailyPuzzle puzzle) {

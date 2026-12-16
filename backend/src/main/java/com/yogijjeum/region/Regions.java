@@ -58,6 +58,10 @@ public class Regions {
         return regions.get(index);
     }
 
+    public List<String> codes() {
+        return regions.stream().map(Region::code).toList();
+    }
+
     public Optional<Region> findByCode(String code) {
         return Optional.ofNullable(byCode.get(code));
     }

@@ -29,11 +29,22 @@ fly auth login
 cd backend
 fly apps create yogijjeum-api --org personal
 cd .. && scripts/fly-set-db.sh && cd backend   # Neon 접속 문자열을 붙여 넣으면 DB_URL·DB_USERNAME·DB_PASSWORD 로 등록 (화면에 안 보임)
+# 처음 한 번만 정답 키를 등록한다. 실제 값은 화면·파일·명령 인자에 남기지 않는다.
+(
+  set +x
+  set -euo pipefail
+  answer_key="$(openssl rand -base64 32)"
+  printf 'PUZZLE_ANSWER_KEY=%s\n' "$answer_key" | fly secrets import --app yogijjeum-api --stage >/dev/null
+)
 fly deploy --ha=false              # 서버 1대만 (기본은 2대라 비용이 두 배)
 fly certs add api.yogijjeum.com        # 안내되는 DNS 레코드를 Cloudflare DNS에 추가
 ```
 
 ### 자동 배포 (GitHub Actions)
+
+정답 선택 방식 변경(결정 015)을 처음 배포하기 전에 사용자가 자기 터미널에서 위의 정답 키 등록 명령을 한 번 실행한다. 32바이트 난수 키를 생성해 `PUZZLE_ANSWER_KEY`로 Fly.io에 등록하며 `--stage`를 사용해 이 단계에서는 배포·서버 재시작을 하지 않는다. 실제 값은 출력·파일 저장·명령 인자 전달을 하지 않는다. 운영 서버는 유효한 키가 없으면 시작하지 않는다.
+
+키는 모든 운영 인스턴스와 재시작에서 같아야 한다. 등록 명령은 새 키를 만들기 때문에 재배포 때마다 실행하지 않는다. 이미 출제한 답은 DB에 남지만, 키를 바꾸면 미출제 순서가 달라진다. 기존 DB를 유지하고 등록한 키로 다음 배포를 진행한다. 배포 뒤에는 문제 번호·날짜·기존 당일 정답이 유지되는지 확인한 다음 저장소 공개 여부를 판단한다.
 
 PR에 `backend/**`나 워크플로가 바뀌면 `.github/workflows/ci.yml`이 백엔드 테스트(`./gradlew test`)를 돌린다.
 
