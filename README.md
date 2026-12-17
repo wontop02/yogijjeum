@@ -7,7 +7,7 @@
 | 동네 | 전국 행정동 3,559개 가운데 정답 동을 찾는다 | `#dong` (기본) |
 | 세계 | 1단계: 나라·영토 257개 가운데 정답 나라를 찾는다 → 2단계: 그 나라의 세부 지역(시·군 수준) 가운데 정답 지역을 찾는다 | `#world` |
 
-모드마다 매일 정답이 따로 있다. 세계 모드의 정답은 세부 지역 자료가 있는 183개 나라 안에서 나오고, 183일마다 모든 나라가 한 번씩 나온다. 순서는 처음 넣은 20개 나라(한국·일본·중국·대만 …)가 앞이고 나머지가 뒤에 붙는다(`scripts/world-countries.mjs`).
+모드마다 매일 정답이 따로 있다. 세계 모드의 정답은 세부 지역 자료가 있는 183개 나라 안에서 나오고, 183일마다 모든 나라가 한 번씩 나온다. 정답 후보 목록은 `scripts/world-countries.mjs`로 만든다. 실제 출제 순서는 서버 비밀키로 정하며, 이미 출제한 날짜의 답은 DB에 고정한다(결정 015).
 
 ## 구조
 
@@ -52,10 +52,10 @@ cd backend && ./gradlew test
 | POST | `/api/puzzles/{mode}/today/results` | 정답을 찾으면 보낸다. 본문 `{"playerId": "<브라우저 무작위 번호>", "number": 5, "guesses": 4, "guideUses": 0}`. 오늘 찾은 사람 가운데 지금 순위 `{"rank": 2, "tied": true, "solved": 7}`. 같은 `playerId` 가 다시 보내면 처음 기록으로 센 지금 순위를 답한다 (결정 014) |
 
 - "오늘"은 한국 시간 기준이고 두 모드 모두 2026-12-03 이 1번 문제다 (12-02~12-03 시험 기간 기록은 `V2__reset_to_day1.sql` 로 지웠다).
-- 정답은 모드·날짜별로 처음 요청이 왔을 때 정해서 DB에 저장한다. 공식은 `AnswerPicker`에 있다. 동네 모드는 프로토타입과 같은 값이다.
+- 정답은 모드·날짜별로 처음 요청이 왔을 때 정해서 DB에 저장한다. `AnswerSchedule`이 기존 순회 기록을 고정하고 `AnswerPicker`가 서버 비밀키로 나머지 순서를 정한다. 코드와 지역 목록만으로 미출제 순서를 재현할 수 없으며, 이미 DB에 저장된 답은 다시 뽑지 않는다.
 - 방향은 두 중심점 사이의 항정선 방위(메르카토르 지도에서 두 점을 이은 직선 방향)를 45도 단위(8방향)로 반올림한 것이다. 경도는 날짜변경선을 넘는 짧은 쪽으로 잰다.
 - 거리는 두 지역 중심점 사이의 대원 거리다. 세계 1단계는 고른 나라의 중심에서 정답 나라의 중심까지다. 중심점은 `backend/src/main/resources/regions/` 의 CSV에 있고, 경계 데이터를 바꾸면 `scripts/export-regions.mjs` 로 다시 만든다.
-- 운영(`prod` 프로필)은 PostgreSQL(Neon)을 쓰고 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS` 환경 변수가 필요하다. 테이블은 Flyway가 만든다. 로컬과 테스트는 H2를 PostgreSQL 모드로 쓴다.
+- 운영(`prod` 프로필)은 PostgreSQL(Neon)을 쓰고 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS`, `PUZZLE_ANSWER_KEY` 환경 변수가 필요하다. 정답 키는 32바이트 이상 난수의 Base64 값이며 서버 비밀값으로만 등록한다. 없거나 잘못되면 운영 서버는 시작하지 않는다. 테이블은 Flyway가 만든다. 로컬과 테스트는 H2를 PostgreSQL 모드로 쓰고 임시 난수 키를 사용하므로 운영 키 없이 실행할 수 있다.
 - 배포 방법은 [docs/deploy.md](docs/deploy.md) (Cloudflare Pages + Fly.io + Neon).
 
 ## 이용 통계 (PostHog)

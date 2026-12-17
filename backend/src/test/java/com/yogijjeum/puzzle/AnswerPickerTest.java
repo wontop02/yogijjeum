@@ -3,93 +3,79 @@ package com.yogijjeum.puzzle;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.yogijjeum.region.Regions;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class AnswerPickerTest {
 
-    @Test
-    void 동네_모드_첫날_정답은_광양시_옥룡면이다() {
-        Regions dong = Regions.load("regions/dong.csv");
+    private final AnswerPicker picker = new AnswerPicker(new byte[32]); // 테스트 전용 키
+    private final List<String> codes = IntStream.range(0, 183).mapToObj(i -> "country-" + i).toList();
 
-        int index = AnswerPicker.pick(0, dong.size(), AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET);
-
-        assertThat(index).isEqualTo(523);
-        assertThat(dong.get(index).code()).isEqualTo("1219032000");
+    private List<String> order(AnswerPicker source, String scope, long cycle, Map<Integer, String> fixed) {
+        return IntStream.range(0, codes.size())
+                .mapToObj(i -> source.pick(scope, cycle, i, codes, fixed)).toList();
     }
 
     @Test
-    void 동네_모드는_동_개수만큼의_날_동안_정답이_겹치지_않는다() {
-        int count = 3559;
-        Set<Integer> picked = new HashSet<>();
+    void 한_순회에서_모든_후보가_한_번씩_나온다() {
+        assertThat(order(picker, "world-countries", 0, Map.of()))
+                .containsExactlyInAnyOrderElementsOf(codes);
+    }
 
-        for (int day = 0; day < count; day++) {
-            picked.add(AnswerPicker.pick(day, count, AnswerPicker.DONG_STEP, AnswerPicker.DONG_OFFSET));
+    @Test
+    void 같은_키의_다른_서버도_같은_날_같은_정답을_고른다() {
+        assertThat(order(picker, "dong", 0, Map.of()))
+                .isEqualTo(order(new AnswerPicker(new byte[32]), "dong", 0, Map.of()));
+    }
+
+    @Test
+    void 키나_모드나_순회가_바뀌면_순서가_달라진다() {
+        byte[] otherKey = new byte[32];
+        otherKey[0] = 1;
+        List<String> base = order(picker, "dong", 0, Map.of());
+        assertThat(order(new AnswerPicker(otherKey), "dong", 0, Map.of())).isNotEqualTo(base);
+        assertThat(order(picker, "world-countries", 0, Map.of())).isNotEqualTo(base);
+        assertThat(order(picker, "dong", 1, Map.of())).isNotEqualTo(base);
+    }
+
+    @Test
+    void 기존_정답을_고정해도_나머지_후보가_겹치지_않는다() {
+        Map<Integer, String> fixed = Map.of(0, "country-9", 3, "country-55", 17, "country-1");
+        List<String> result = order(picker, "world-countries", 0, fixed);
+        fixed.forEach((position, code) -> assertThat(result.get(position)).isEqualTo(code));
+        assertThat(result).containsExactlyInAnyOrderElementsOf(codes);
+    }
+
+    @Test
+    void 새로_출제한_답을_DB에_고정해도_다음_날_순서가_밀리지_않는다() {
+        Map<Integer, String> fixed = new HashMap<>(Map.of(0, "country-9", 3, "country-55"));
+        List<String> expected = order(picker, "world-countries", 0, fixed);
+        List<String> actual = new ArrayList<>();
+        for (int i = 0; i < codes.size(); i++) {
+            String answer = picker.pick("world-countries", 0, i, codes, fixed);
+            actual.add(answer);
+            fixed.put(i, answer);
         }
-
-        assertThat(picked).hasSize(count);
+        assertThat(actual).containsExactlyElementsOf(expected);
     }
 
     @Test
-    void 세계_모드는_20일마다_모든_나라가_한_번씩_나온다() {
-        for (int start = 0; start < 100; start += 20) {
-            Set<Integer> countries = new HashSet<>();
-            for (int day = start; day < start + 20; day++) {
-                countries.add(AnswerPicker.pickWorld(day, 20, i -> 500)[0]);
-            }
-            assertThat(countries).hasSize(20);
-        }
+    void 기존_답이_중복되거나_후보에서_사라졌으면_조용히_다시_뽑지_않는다() {
+        assertThatThrownBy(() -> picker.pick("dong", 0, 1, codes,
+                Map.of(0, "country-1", 2, "country-1"))).isInstanceOf(IllegalStateException.class);
+        assertThatThrownBy(() -> picker.pick("dong", 0, 1, codes,
+                Map.of(0, "removed"))).isInstanceOf(IllegalStateException.class);
     }
 
     @Test
-    void 세계_모드는_같은_나라가_다시_나올_때_다른_세부_지역을_고른다() {
-        int detailCount = 368;
-        Set<Integer> details = new HashSet<>();
-
-        for (int round = 0; round < detailCount; round++) {
-            int[] pick = AnswerPicker.pickWorld(round * 20L, 20, i -> detailCount);
-            details.add(pick[1]);
-        }
-
-        assertThat(details).hasSize(detailCount);
-    }
-
-    @Test
-    void 세계_모드_첫날은_열두번째_나라에서_고른다() {
-        int[] pick = AnswerPicker.pickWorld(0, 20, i -> 368);
-
-        assertThat(pick).containsExactly(11, 523 % 368);
-    }
-
-    @Test
-    void 첫날_이전_날짜도_범위_안의_순번을_돌려준다() {
-        assertThat(AnswerPicker.pick(-5, 3559, 1297, 2011)).isBetween(0, 3558);
-        assertThat(AnswerPicker.pickWorld(-5, 20, i -> 368)[0]).isBetween(0, 19);
-    }
-
-    @Test
-    void 나라_수가_바뀌어도_한_바퀴_안에서_모든_나라가_한_번씩_나온다() {
-        for (int count : new int[]{20, 21, 180, 183, 182}) {
-            Set<Integer> countries = new HashSet<>();
-            for (int day = 0; day < count; day++) {
-                countries.add(AnswerPicker.pickWorld(day, count, i -> 500)[0]);
-            }
-            assertThat(countries).as("나라 %d개", count).hasSize(count);
-        }
-    }
-
-    @Test
-    void 서로소가_아니면_서로소가_될_때까지_step을_늘린다() {
-        assertThat(AnswerPicker.coprimeStep(7, 20)).isEqualTo(7);
-        assertThat(AnswerPicker.coprimeStep(7, 21)).isEqualTo(8);
-        assertThat(AnswerPicker.coprimeStep(1297, 2594)).isEqualTo(1299);
-    }
-
-    @Test
-    void step이_개수와_서로소가_아니면_예외가_난다() {
-        assertThatThrownBy(() -> AnswerPicker.requireCoprime(4, 10))
-                .isInstanceOf(IllegalStateException.class);
+    void 빈_후보나_범위_밖_위치는_거부한다() {
+        assertThatThrownBy(() -> picker.pick("dong", 0, 0, List.of(), Map.of()))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> picker.pick("dong", 0, -1, codes, Map.of()))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

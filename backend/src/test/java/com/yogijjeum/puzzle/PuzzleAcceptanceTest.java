@@ -13,12 +13,16 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.yogijjeum.mode.GameMode;
+import java.time.LocalDate;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties =
+        "spring.datasource.url=jdbc:h2:mem:puzzle-acceptance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1")
 class PuzzleAcceptanceTest {
 
     // 2026-12-03 한국 시간 낮 = 두 모드 모두 1번 문제
@@ -38,9 +42,18 @@ class PuzzleAcceptanceTest {
     @Value("${local.server.port}")
     int port;
 
+    @Autowired
+    DailyPuzzleRepository puzzleRepository;
+
     @BeforeEach
     void setUp() {
         RestAssured.port = port;
+        // 선택 방식이 바뀌어도 이미 출제한 문제의 거리·방향·응답은 같아야 한다.
+        LocalDate date = LocalDate.of(2026, 12, 3);
+        puzzleRepository.findByModeAndPuzzleDate(GameMode.DONG, date)
+                .orElseGet(() -> puzzleRepository.saveAndFlush(new DailyPuzzle(GameMode.DONG, date, 1, DONG_ANSWER)));
+        puzzleRepository.findByModeAndPuzzleDate(GameMode.WORLD, date)
+                .orElseGet(() -> puzzleRepository.saveAndFlush(new DailyPuzzle(GameMode.WORLD, date, 1, WORLD_ANSWER)));
     }
 
     private static io.restassured.response.ValidatableResponse guess(String mode, String code) {

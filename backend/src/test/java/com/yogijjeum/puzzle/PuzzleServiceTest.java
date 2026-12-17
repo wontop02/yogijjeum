@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.yogijjeum.mode.GameMode;
@@ -32,7 +33,8 @@ class PuzzleServiceTest {
         DailyPuzzleRepository repository = mock(DailyPuzzleRepository.class);
         when(repository.findByModeAndPuzzleDate(eq(GameMode.DONG), any()))
                 .thenAnswer(inv -> Optional.of(new DailyPuzzle(GameMode.DONG, inv.getArgument(1), 1, "1219032000")));
-        PuzzleService service = new PuzzleService(new PuzzleCalendar(clock), catalog, repository);
+        AnswerSchedule schedule = mock(AnswerSchedule.class);
+        PuzzleService service = new PuzzleService(new PuzzleCalendar(clock), catalog, repository, schedule);
 
         service.today(GameMode.DONG);
         service.guess(GameMode.DONG, "1111051500", false);
@@ -42,5 +44,6 @@ class PuzzleServiceTest {
         now.set(Instant.parse("2026-12-03T15:00:00Z")); // 한국 시간 다음날 0시
         service.today(GameMode.DONG);
         verify(repository, times(1)).findByModeAndPuzzleDate(GameMode.DONG, LocalDate.of(2026, 12, 4));
+        verifyNoInteractions(schedule); // 저장된 답은 새 키가 있어도 다시 뽑지 않는다.
     }
 }
