@@ -8,8 +8,13 @@
 #   1-1. 스왑을 SWAP_ALERT_MB(기본 150MB) 이상 쓰는지. 메모리가 정말 모자라 디스크로 버티고 있다는 뜻이다
 #   2. 최근 LOOKBACK_MINUTES(기본 65분) 안에 서버가 스스로 죽은 적이 있는지 (OOM 이면 따로 표시)
 #   3. 지금 /actuator/health 가 UP 인지
-#   4. 지연: 최근 WINDOW_MINUTES(기본 60분) 서버 응답 p99 가 LATENCY_P99_ALERT_MS(기본 2000ms) 이상인지
-#      평소 p99 는 0.8초 안팎이다(DB 를 쓰는 요청이 0.2~1초). 요청이 MIN_REQUESTS(기본 50) 보다 적으면 건너뛴다
+#   4. 지연: 최근 WINDOW_MINUTES(기본 60분) 동안
+#      - 5초 넘게 걸린 요청이 한 건이라도 있거나
+#      - 1초 넘게 걸린 요청이 SLOW_MIN_COUNT(기본 5)건 이상이고 전체의 SLOW_ALERT_PERCENT(기본 5%) 이상인지
+#      p99 는 메시지에 같이 적기만 한다. 요청이 시간당 수십 건이라 p99 가 사실상 가장 느린 한 건이고,
+#      Fly 구간이 1초·5초로 넓어 1~5초 사이 한 건이 p99 2.4~4초로 부풀어 보인다(2026-12-16·18 오탐).
+#      Neon 이 5분 쉬면 잠들어서(PR #54) 쉬다 온 첫 요청은 DB 를 깨우느라 1~2초 걸린다. 몇 판마다 한 건이라 넘긴다
+#      요청이 MIN_REQUESTS(기본 50) 보다 적으면 비율 검사는 건너뛴다(5초 넘은 요청은 그래도 본다)
 #   5. 오류: 같은 시간 동안 5xx 비율이 ERROR_ALERT_PERCENT(기본 2%) 이상이고 MIN_ERRORS(기본 5)건 이상인지
 #      Fly 앞단(edge) 기준으로 센다. 서버가 죽어 있을 때 Fly 가 대신 돌려준 502 도 잡힌다
 #   6. CPU: 같은 시간 동안 CPU 스로틀(제한)이 한 번이라도 걸렸는지
@@ -33,7 +38,8 @@ THRESHOLD="${MEMORY_ALERT_PERCENT:-95}"
 SWAP_THRESHOLD_MB="${SWAP_ALERT_MB:-150}"
 LOOKBACK_MINUTES="${LOOKBACK_MINUTES:-65}"
 WINDOW_MINUTES="${WINDOW_MINUTES:-60}"
-LATENCY_P99_ALERT_MS="${LATENCY_P99_ALERT_MS:-2000}"
+SLOW_MIN_COUNT="${SLOW_MIN_COUNT:-5}"
+SLOW_ALERT_PERCENT="${SLOW_ALERT_PERCENT:-5}"
 ERROR_ALERT_PERCENT="${ERROR_ALERT_PERCENT:-2}"
 MIN_REQUESTS="${MIN_REQUESTS:-50}"
 MIN_ERRORS="${MIN_ERRORS:-5}"
@@ -122,11 +128,23 @@ if [ "$total_int" -gt 0 ]; then
     problems+=("5xx 오류 ${errors_int}건 / 요청 ${total_int}건 (${error_pct}%, 기준 ${ERROR_ALERT_PERCENT}%). 서버가 죽었거나 에러를 내고 있어요")
   fi
 fi
-if [ -n "$p99" ] && [ "$p99" != "NaN" ] && [ "$total_int" -ge "$MIN_REQUESTS" ]; then
+# 구간 경계(le)는 0.5·1·5·15초... 라서 1초·5초 넘은 요청 수를 센다
+over1=$(prom "sum(increase(fly_app_http_response_time_seconds_count{app=\"$APP\"}[$w])) - sum(increase(fly_app_http_response_time_seconds_bucket{app=\"$APP\",le=\"1\"}[$w]))")
+over5=$(prom "sum(increase(fly_app_http_response_time_seconds_count{app=\"$APP\"}[$w])) - sum(increase(fly_app_http_response_time_seconds_bucket{app=\"$APP\",le=\"5\"}[$w]))")
+over1_int=$(printf '%.0f' "${over1:-0}")
+over5_int=$(printf '%.0f' "${over5:-0}")
+p99_note=""
+if [ -n "$p99" ] && [ "$p99" != "NaN" ]; then
   p99_ms=$(awk -v s="$p99" 'BEGIN{printf "%.0f", s*1000}')
-  echo "응답 p99: ${p99_ms}ms"
-  if [ "$p99_ms" -ge "$LATENCY_P99_ALERT_MS" ]; then
-    problems+=("응답이 느려요: p99 ${p99_ms}ms (기준 ${LATENCY_P99_ALERT_MS}ms). DB·메모리(스왑)를 확인해 주세요")
+  p99_note=", p99 ${p99_ms}ms"
+fi
+echo "느린 요청: 1초 넘음 ${over1_int}건, 5초 넘음 ${over5_int}건${p99_note}"
+if [ "$over5_int" -gt 0 ]; then
+  problems+=("응답이 느려요: 5초 넘게 걸린 요청 ${over5_int}건 (최근 ${WINDOW_MINUTES}분 요청 ${total_int}건${p99_note}). DB·메모리(스왑)를 확인해 주세요")
+elif [ "$total_int" -ge "$MIN_REQUESTS" ] && [ "$over1_int" -ge "$SLOW_MIN_COUNT" ]; then
+  slow_pct=$(awk -v s="$over1_int" -v t="$total_int" 'BEGIN{printf "%.1f", s*100/t}')
+  if awk -v p="$slow_pct" -v th="$SLOW_ALERT_PERCENT" 'BEGIN{exit !(p >= th)}'; then
+    problems+=("응답이 느려요: 1초 넘게 걸린 요청 ${over1_int}건 / ${total_int}건 (${slow_pct}%, 기준 ${SLOW_MIN_COUNT}건·${SLOW_ALERT_PERCENT}%${p99_note}). DB·메모리(스왑)를 확인해 주세요")
   fi
 fi
 

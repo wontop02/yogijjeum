@@ -1,4 +1,4 @@
-# 1시간마다 백엔드 메모리(95%)·스왑(150MB)·재시작·상태·지연(p99 2초)·오류(5xx 2%)·CPU 스로틀을 보고, 문제가 있으면 디스코드로 알린다 (scripts/fly-memory-check.sh).
+# 1시간마다 백엔드 메모리(95%)·스왑(150MB)·재시작·상태·지연(5초 넘은 요청, 1초 넘은 요청 5건·5%)·오류(5xx 2%)·CPU 스로틀을 보고, 문제가 있으면 디스코드로 알린다 (scripts/fly-memory-check.sh).
 # 필요한 저장소 비밀값
 #   FLY_METRICS_TOKEN    fly tokens create readonly personal  (읽기 전용)
 #   DISCORD_WEBHOOK_URL  디스코드 채널 설정 > 연동 > 웹후크
@@ -18,8 +18,8 @@ on:
       swap_alert_mb:
         description: "스왑 경고 기준 MB (비우면 150)"
         required: false
-      latency_p99_alert_ms:
-        description: "응답 p99 경고 기준 ms (비우면 2000)"
+      slow_alert_percent:
+        description: "1초 넘은 요청 비율 경고 기준 % (비우면 5)"
         required: false
       error_alert_percent:
         description: "5xx 비율 경고 기준 % (비우면 2)"
@@ -45,5 +45,5 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MEMORY_ALERT_PERCENT: ${{ inputs.memory_alert_percent || '95' }}
           SWAP_ALERT_MB: ${{ inputs.swap_alert_mb || '150' }}
-          LATENCY_P99_ALERT_MS: ${{ inputs.latency_p99_alert_ms || '2000' }}
+          SLOW_ALERT_PERCENT: ${{ inputs.slow_alert_percent || '5' }}
           ERROR_ALERT_PERCENT: ${{ inputs.error_alert_percent || '2' }}
