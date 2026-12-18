@@ -188,6 +188,10 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
 .result .used { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .result h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .result .rank { color: var(--accent); white-space: nowrap; } /* 크기·굵기는 제목과 같고 색만 주황 */
+/* 순위를 받는 동안: 흐린 글씨가 천천히 깜빡여 기다리면 나온다는 걸 알린다. 잠든 DB 를 깨우면 2초쯤 걸린다 */
+.result .rank.wait { color: var(--muted); font-weight: 400; font-size: 15px; animation: rank-wait 1.2s ease-in-out infinite alternate; }
+@keyframes rank-wait { from { opacity: 1; } to { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .result .rank.wait { animation: none; } }
 .result .go { padding: 10px 16px; }
 /* 지금까지 기록: 이 브라우저에 남은 날마다 결과를 센다 */
 .rec { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -1416,7 +1420,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       : '';
     resultBox.hidden = false;
     resultBox.innerHTML = `<div class="result">
-      <h2><span>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</span>${state.rank ? `<span class="rank" title="오늘 찾은 사람 가운데 지금 순위. 열 때마다 새로 받아요">${rankText()}</span>` : ''}</h2>
+      <h2><span>${state.status === 'won' ? `${state.guesses.length}번 만에 찾았어요` : '오늘의 정답'}</span>${rankHtml()}</h2>
       <p class="ans"></p>
       ${marksLine()}
       ${guideUses() ? `<p class="used">방향 가이드 ${guideUses()}번 사용</p>` : ''}
@@ -1457,6 +1461,7 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
     const player = playerId();
     if (reporting || state.status !== 'won' || !player) return;
     reporting = true;
+    if (!state.rank) renderResult(); // 처음 받는 순위면 "순위 계산 중…" 을 띄운다. 받아 둔 게 있으면 그걸 보여 주며 새로 받는다
     try {
       const r = await api(apiPath('/results'), { playerId: player, number: puzzle.number, guesses: state.guesses.length, guideUses: guideUses() });
       const again = !!state.rank; // 다시 열어서 새로 받은 것인지
@@ -1465,7 +1470,14 @@ h1 { font-weight: 800; font-size: 26px; margin: 0; letter-spacing: -0.04em; disp
       save(); renderResult();
     } catch (e) {
       // 순위는 덤이라 실패해도 알리지 않는다. 받아 둔 순위가 있으면 그대로 보여 주고, 다음에 열 때 다시 받는다
+      reporting = false;
+      if (!state.rank) renderResult(); // "순위 계산 중…" 을 거둔다
     } finally { reporting = false; }
+  }
+  function rankHtml() {
+    if (state.rank) return `<span class="rank" title="오늘 찾은 사람 가운데 지금 순위. 열 때마다 새로 받아요">${rankText()}</span>`;
+    if (reporting && state.status === 'won') return '<span class="rank wait" role="status">순위 계산 중…</span>';
+    return '';
   }
   function rankText() {
     const r = state.rank;
