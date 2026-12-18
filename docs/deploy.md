@@ -59,7 +59,7 @@ fly tokens create deploy -a yogijjeum-api -x 8760h | gh secret set FLY_API_TOKEN
 토큰이 만료되면 같은 명령으로 다시 등록한다. 위의 `fly deploy --ha=false`는 첫 배포나 급할 때만 손으로 쓴다.
 
 - 서버는 항상 1대 켜 둔다(`min_machines_running = 1`). 매일 첫 접속이 느려지지 않게 하려고.
-- 상태 확인: `https://api.yogijjeum.com/actuator/health`
+- 상태 확인: `https://api.yogijjeum.com/actuator/health`. 서버가 응답하는지만 보고(`ping`) DB 는 검사하지 않는다. 30초마다 DB 를 건드리면 Neon 이 잠들지 못해 무료 사용량을 다 쓴다 (`docs/incidents/2026-12-18-neon-compute-exhausted.md`)
 - CORS 허용 주소는 `fly.toml`의 `CORS_ALLOWED_ORIGINS`
 
 ### 에러 추적 (Sentry)

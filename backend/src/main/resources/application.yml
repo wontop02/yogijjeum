@@ -80,8 +80,12 @@ management:
   endpoint:
     health:
       group:
+        # Fly 검사(30초마다)·매시 검사가 부르는 공개 상태 확인. DB 는 검사하지 않는다:
+        # DB 검사를 넣으면 30초마다 쿼리가 가서 Neon 이 한 번도 잠들지 못하고 무료 사용량(월 100 CU-hour)을
+        # 다 써 버린다 (docs/incidents/2026-12-18-neon-compute-exhausted.md). DB 문제는 5xx·Sentry 로 본다.
         public:
-          include: "*"
+          include: ping
+          show-components: always
           additional-path: "server:/actuator/health"
 
 sentry:
